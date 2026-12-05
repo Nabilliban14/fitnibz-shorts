@@ -1,0 +1,12 @@
+import sys; sys.path.insert(0, "tools")
+from sfxlib import *
+for t in range(4, 150, 16): ONE.append((rattle(0.25) * 0.5, F(t)))
+for t in [69, 91, 122]: ONE.append((pop(), F(t)))
+ONE.append((whoosh(0.4, True), F(158))); ONE.append((ding() * 0.6, F(198)))
+ONE.append((thump(60, 0.4), F(255))); ONE.append((pop(), F(256))); ONE.append((whoosh(0.35, True), F(293)))
+ONE.append((whoosh(0.4, True), F(331)))
+for t in [370, 390, 414, 443, 470, 492, 600]: ONE.append((tap(), F(t)))
+ONE.append((ding(), F(620)))
+ONE.append((clink() * 0.5, F(662))); ONE.append((flap(), F(738))); ONE.append((thump(90, 0.25), F(795)))
+ONE.append((whoosh(0.45, True, 500, 5000), F(846))); ONE.append((harp(True), F(861))); ONE.append((sparkle(0.8, 6), F(866)))
+save()

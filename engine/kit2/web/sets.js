@@ -36,8 +36,8 @@ export function makeHome(ox = 0, night = false) {
   box(G, mat('#ffffff', P.tiles('#ffffff', '#c9d3d8', 6)), -3.6, 0.93, -3.4, 4.2, 0.2, 0.04, 0.6, { cast: false });
   // window over the sink
   box(G, mat('#ffffff'), -1.6, 1.15, -3.4, 1.6, 1.2, 0.03, 0, { cast: false });
-  add(G, new THREE.PlaneGeometry(1.45, 1.05), flat('#ffffff', night ? P.cityNight() : P.cityDay()), -0.8, 1.75, -3.355, { cast: false, recv: false });
-  box(G, mat('#ffffff'), -0.83, 1.15, -3.355, 0.06, 1.2, 0.04, 0, { cast: false });
+  add(G, new THREE.PlaneGeometry(1.45, 1.05), flat('#ffffff', night ? P.cityNight() : P.cityDay()), -0.8, 1.75, -3.34, { cast: false, recv: false });
+  box(G, mat('#ffffff'), -0.83, 1.15, -3.31, 0.06, 1.2, 0.04, 0, { cast: false });
   box(G, mat('#b9c2c9'), -1.2, 0.89, -3.3, 0.7, 0.05, 0.45);
   cyl(G, 0.02, 0.02, 0.32, '#aeb6bd', -0.85, 0.91, -3.35);
   // fridge

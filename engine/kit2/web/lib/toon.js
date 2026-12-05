@@ -436,6 +436,21 @@ const FACE = {
         ],
         mouth: "dash"
     },
+    onebrow: {
+        eye: [
+            "lid",
+            "dot"
+        ],
+        brow: [
+            4,
+            -1
+        ],
+        brow2: [
+            -9,
+            -13
+        ],
+        mouth: "dash"
+    },
     stern: {
         eye: [
             "lid",
@@ -800,7 +815,7 @@ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache,
         const x = fx + side * ex;
         const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
         eye(p, kind, x, ey, u, side, look, skin);
-        const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
+        const [dI, dO] = (side > 0 && F.brow2) ? F.brow2 : F.brow, by = ey - (brim ? 17 : 20) * u;
         if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
         else taper(p, [
             x - side * 8.5 * u,
@@ -930,7 +945,7 @@ const hatBehind = (p, o, H, cx, hc, light, thick, ow, side)=>{
         egg: 0.04,
         seed: H.seed + 3
     });
-    p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H.a * 1.17);
+    p.shadedFill(bb, o.hatCol || BONNET, mul(o.hatCol || BONNET, SH_CLOTH), light, H.a * 1.17);
     p.inkRing(bb, ow * 0.85, thick);
 };
 const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
@@ -1161,7 +1176,7 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
                 crown + 0.16 * HH
             ]
         ])[0];
-        p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
+        p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, o.hatCol2 || BONNET_BRIM);
         p.arc(bx, by, 0.5 * W + 3.5 * u, 0.2 * HH + 3.5 * u, 200, 340, 1.2 * u);
         const cy = hc + H.b * 0.98;
         p.stroke([
@@ -1177,7 +1192,7 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
                 cx + 14 * u,
                 cy - 4 * u
             ]
-        ], 2 * u, BONNET_BRIM);
+        ], 2 * u, o.hatCol2 || BONNET_BRIM);
     }
 };
 const BUILD = {
@@ -1475,7 +1490,7 @@ export const bodyFront = (p, o, opts)=>{
                 ],
                 front: true
             });
-        } else if (["mug","donut","phone","cup","jerky","chips","juice","bowl","magnifier","bar","bagel","bag2","fork"].includes(prop)) {
+        } else if (["mug","donut","phone","cup","jerky","chips","juice","bowl","magnifier","bar","bagel","bag2","fork","spoon","baklava"].includes(prop)) {
             const S = sh(1), hi = prop === "donut" ? 0.4 : prop === "phone" ? 0.22 : 0.32;
             arms.push({
                 pts: [
@@ -1861,6 +1876,16 @@ export const bodyFront = (p, o, opts)=>{
         } else if (prop === "bowl") {
             for (const [a2, b2, c2] of [[-10, -12, "#56a85e"], [2, -16, "#7cc36a"], [12, -11, "#3f8f4f"], [-3, -8, "#e8483f"]]) p.ell(hx + a2 * u, hy + b2 * u, 9 * u, 7 * u, c2, 1.6 * u);
             p.poly([[hx - 24 * u, hy - 8 * u], [hx + 24 * u, hy - 8 * u], [hx + 14 * u, hy + 8 * u], [hx - 14 * u, hy + 8 * u]], "#ffffff", 2.4 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "baklava") {
+            p.poly([[hx, hy - 46 * u], [hx + 16 * u, hy - 24 * u], [hx, hy - 2 * u], [hx - 16 * u, hy - 24 * u]], "#d9a05a", 2.4 * u);
+            p.poly([[hx, hy - 40 * u], [hx + 10 * u, hy - 26 * u], [hx, hy - 12 * u], [hx - 10 * u, hy - 26 * u]], "#e9b96a", 0);
+            for (const [a2, b2] of [[-3, -28], [3, -22], [0, -34], [4, -30]]) p.ell(hx + a2 * u, hy + b2 * u, 2.4 * u, 2 * u, "#7cc36a", 0);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "spoon") {
+            p.band([[hx, hy + 4 * u], [hx + 2 * u, hy - 40 * u]], "#c9ccd2", 3 * u, 1.2 * u, "round");
+            p.ell(hx + 2 * u, hy - 47 * u, 8 * u, 6 * u, "#c9ccd2", 1.6 * u);
+            p.ell(hx + 2 * u, hy - 48 * u, 6 * u, 4 * u, "#7a4a2f", 0);
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "fork") {
             p.band([[hx, hy + 4 * u], [hx + 2 * u, hy - 40 * u]], "#c9ccd2", 3 * u, 1.2 * u, "round");
