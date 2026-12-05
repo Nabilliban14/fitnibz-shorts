@@ -1216,7 +1216,7 @@ export const bodyFront = (p, o, opts)=>{
     const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
     const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
     const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-    const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
+    const torsoBot = mode === "sit" ? sole - (opts.seat ? opts.seat / 0.00216 : 0.2 * HH) : sole - Bd.legs * HH + bob;
     const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
     const thick = thickAngle(light), ow = 5 * u;
     const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
@@ -1232,7 +1232,7 @@ export const bodyFront = (p, o, opts)=>{
                 hipY
             ], k = [
                 300 + side * 36 * u,
-                hipY + 0.2 * HH
+                hipY + Math.max(0.2 * HH, 0.3 * (sole - hipY))
             ], f = [
                 300 + side * 44 * u,
                 sole - 8 * u
@@ -1391,7 +1391,7 @@ export const bodyFront = (p, o, opts)=>{
     ];
     const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
     const arms = [];
-    if (mode === "sit") for (const side of [
+    if (mode === "sit" && !prop && !opts.hands) for (const side of [
         -1,
         1
     ])arms.push({
@@ -1475,7 +1475,7 @@ export const bodyFront = (p, o, opts)=>{
                 ],
                 front: true
             });
-        } else if (["mug","donut","phone","cup","jerky","chips","juice","bowl","magnifier","bar","bagel","bag2"].includes(prop)) {
+        } else if (["mug","donut","phone","cup","jerky","chips","juice","bowl","magnifier","bar","bagel","bag2","fork"].includes(prop)) {
             const S = sh(1), hi = prop === "donut" ? 0.4 : prop === "phone" ? 0.22 : 0.32;
             arms.push({
                 pts: [
@@ -1536,6 +1536,12 @@ export const bodyFront = (p, o, opts)=>{
             front: false
         });
     }
+    if (opts.hands) opts.hands.forEach((hd, i)=>{
+        if (!hd || !arms[i]) return;
+        const S = arms[i].pts[0], side = i ? 1 : -1;
+        arms[i].pts = [S, [(S[0] + hd[0]) / 2 + side * 16 * u, (S[1] + hd[1]) / 2 + 10 * u], hd];
+        arms[i].front = true;
+    });
     const drawArm = (a)=>{
         const ac = o.bare ? skin : armCol, mw = o.muscle || 0;
         const aw = (o.bare ? 8 : 5.2) + 9 * mw;
@@ -1747,8 +1753,9 @@ export const bodyFront = (p, o, opts)=>{
         }
         p.inkRing(tp, ow, thick);
     }
-    for (const a of arms)if (a.front) {
+    const drawFrontArms = ()=>{ for (const a of arms)if (a.front) {
         drawArm(a);
+        if (a === arms[0] && arms.length > 1) continue;
         const [hx, hy] = a.pts[2];
         if (prop === "icecream") {
             p.poly([
@@ -1855,6 +1862,11 @@ export const bodyFront = (p, o, opts)=>{
             for (const [a2, b2, c2] of [[-10, -12, "#56a85e"], [2, -16, "#7cc36a"], [12, -11, "#3f8f4f"], [-3, -8, "#e8483f"]]) p.ell(hx + a2 * u, hy + b2 * u, 9 * u, 7 * u, c2, 1.6 * u);
             p.poly([[hx - 24 * u, hy - 8 * u], [hx + 24 * u, hy - 8 * u], [hx + 14 * u, hy + 8 * u], [hx - 14 * u, hy + 8 * u]], "#ffffff", 2.4 * u);
             p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "fork") {
+            p.band([[hx, hy + 4 * u], [hx + 2 * u, hy - 40 * u]], "#c9ccd2", 3 * u, 1.2 * u, "round");
+            for (const k of [-4, 0, 4]) p.stroke([[hx + 2 * u + k * u, hy - 40 * u], [hx + 2 * u + k * u, hy - 50 * u]], 1.6 * u, "#c9ccd2");
+            p.ell(hx + 2 * u, hy - 50 * u, 7 * u, 5 * u, "#7cc36a", 1.6 * u);
+            p.dot(hx, hy, 5.5 * u);
         } else if (prop === "magnifier") {
             p.band([[hx, hy + 6 * u], [hx + 6 * u, hy - 22 * u]], "#5a3b2a", 4.5 * u, 1.4 * u, "round");
             p.ell(hx + 9 * u, hy - 38 * u, 17 * u, 17 * u, "rgba(190,230,255,0.75)", 3.4 * u);
@@ -1949,7 +1961,8 @@ export const bodyFront = (p, o, opts)=>{
             ]), "#7d848c", 2.2 * u);
             p.dot(hx, hy, 5.5 * u);
         }
-    }
+    } };
+    if (!opts.overHead) drawFrontArms();
     if (prop === "shako") {
         const [hx, hy] = arms[0].pts[2];
         p.poly([
@@ -2015,6 +2028,7 @@ export const bodyFront = (p, o, opts)=>{
         p.ell(mx + 2 * u, hc + 34 * u, 5 * u, 3.5 * u, "#f48fb1", 1.4 * u);
     }
     p.rot = null;
+    if (opts.overHead) drawFrontArms();
 };
 const ik = (hip, ank, l1, l2)=>{
     const dx = ank[0] - hip[0], dy = ank[1] - hip[1], d = clamp(Math.hypot(dx, dy), 1, l1 + l2 - 0.01);

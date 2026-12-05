@@ -22,3 +22,15 @@ export const walkX = (f, a, b, x0, x1) => x0 + (x1 - x0) * clamp01((f - a) / (b 
 export const blinkAt = (f, seed) => { const p = (f + seed * 37) % (45 + seed * 7); return p < 4 ? 1 : 0; };
 /** small alternating shake for n frames after f0 */
 export const jolt = (f, f0, n = 7) => (f >= f0 && f < f0 + n ? f - f0 : 0);
+
+/** hand target in card design units: dx metres right of the card centre, dy metres above the card origin (scale 1) */
+export const handAt = (dx, dy) => [300 + dx / 0.00216, 975 - dy / 0.00216];
+/** seat geometry: put a seated card at the seat's front edge on the floor, hips at seat height */
+export const SEAT = 0.51;
+/** eating cycle: 0 = hand down at the plate, 1 = food at the mouth; bites start at the given frames, each ~16 frames */
+export function biteK(f, starts, up = 5, hold = 5, down = 6) {
+  for (const s of starts) { const L = f - s; if (L >= 0 && L < up + hold + down) return L < up ? smooth(L / up) : L < up + hold ? 1 : 1 - smooth((L - up - hold) / down); }
+  return 0;
+}
+/** chewing after a bite: true on alternate 3-frame beats for ~20 frames after each bite */
+export const chewing = (f, starts) => starts.some((s) => f - s >= 8 && f - s < 28 && Math.floor((f - s) / 3) % 2 === 0);

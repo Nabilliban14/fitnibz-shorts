@@ -41,7 +41,7 @@ window.renderFrame = (f) => {
     const op = Object.fromEntries(Object.entries(a.op).map(([k, v]) => [k, q(v)]));
     cd.update(a.view + JSON.stringify(a.o) + JSON.stringify(op), (p) => (a.view === 'side' ? bodySide(p, a.o, op) : bodyFront(p, a.o, op)));
     let flip = !!a.flip;
-    if (a.view === 'side') flip = a.vx * right.x < 0;
+    if (a.view === 'side') flip = a.dir ? a.dir[0] * right.x + a.dir[1] * right.z < 0 : a.vx * right.x < 0;
     cd.place(a.x, a.y, a.z, camera, { flip, scale: a.scale ?? 1, tint: a.tint ?? SETS[st.set].light.tint, blob: a.blob ?? 0.55, blobY: a.blobY ?? null });
     if (a.rz) cd.mesh.rotation.z = a.rz; else cd.mesh.rotation.z = 0;
   }

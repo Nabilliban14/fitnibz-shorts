@@ -27,7 +27,7 @@ Work order: setup once → for each of the 5 videos do steps 1–7 → step 8 on
 ## 4. Build
 - Copy `web/story.js` / `web/overlay.js` as the pattern: SHOTS with frames from words.json, camera keys, actors, overlays (captions chunks, timestamps/labels, stamps, phone screen with real app wording). Reuse/extend sets in `web/world.js` (move niche sets into `web/sets/<niche>.js` as they grow). Characters: `web/lib/toon.ts` (+ compiled toon.js) bodyFront/bodySide with props mug, donut, phone, cup, offer.
 - Captions on, phone UI elegant and aligned (equal-width pills, no squished icons).
-- Pre-audit: `node tools/render.mjs stills/a "0-<N>:20,<key frames>"` + `python3 tools/sheet.py` → look at every still; fix framing (faces/labels never cut, nothing blocking faces, no empty halves, eating convincing).
+- Pre-audit: `node tools/render.mjs stills/a "0-<N>:20,<key frames>"` + `python3 tools/sheet.py` → look at every still; fix framing (faces/labels never cut, nothing blocking faces, no empty halves) AND the contact/seating/stability checklist in engine/docs/RULES.md (hands on whatever is shaken, pushed, lifted or read; real bites at the mouth; seated cards on the floor in front of a real seat with op.seat; no coplanar decals; phone gone before the cut).
 - Render: `node tools/render.mjs frames "0-<N-1>"` in ≤10-minute foreground chunks with RESUME=1 (≈2 s/frame).
 - End card: `python3 tools/endcard.py <N-1> web/assets/celebrate.png` (54 frames).
 
@@ -36,7 +36,7 @@ Work order: setup once → for each of the 5 videos do steps 1–7 → step 8 on
 
 ## 6. Encode + audit
 - ffmpeg compatible encode (libx264 main 4.1, yuv420p, CRF 18, AAC 192k 48 kHz, +faststart).
-- Post-audit: contact sheets of every 8th frame — look at every sheet; fix and re-render affected shots; freeze/black check.
+- Post-audit: contact sheets of every 8th frame — look at every sheet; fix and re-render affected shots; freeze/black check; `python3 tools/flicker.py frames 0 <N-1> audit/flicker.jpg` (engine/kit2/tools) and look at the heatmap — static set pieces must not flicker. Re-run the RULES.md contact checklist on the final frames.
 
 ## 7. Host + draft
 - Copy the MP4 to `videos/YYYY-MM-DD_<slot>_<slug>.mp4` in fitnibz-shorts, commit (attribution lines), push to main.

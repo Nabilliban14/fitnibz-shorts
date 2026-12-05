@@ -33,17 +33,17 @@ export function makeHome(ox = 0, night = false) {
   for (let i = 0; i < 7; i++) box(G, cab, -3.6 + i * 0.6, 0.08, -3.4, 0.6, 0.8, 0.6);
   box(G, top, -3.65, 0.88, -3.42, 4.3, 0.05, 0.66, 0.6);
   for (let i = 0; i < 3; i++) box(G, cab, -3.6 + i * 0.6, 1.62, -3.4, 0.6, 0.72, 0.36);
-  box(G, mat('#ffffff', P.tiles('#ffffff', '#c9d3d8', 6)), -3.6, 0.93, -3.41, 4.2, 0.69, 0.01, 0.6, { cast: false });
+  box(G, mat('#ffffff', P.tiles('#ffffff', '#c9d3d8', 6)), -3.6, 0.93, -3.4, 4.2, 0.2, 0.012, 0.6, { cast: false });
   // window over the sink
-  box(G, mat('#ffffff'), -1.6, 1.15, -3.42, 1.6, 1.2, 0.05, 0, { cast: false });
-  add(G, new THREE.PlaneGeometry(1.45, 1.05), flat('#ffffff', night ? P.cityNight() : P.cityDay()), -0.8, 1.75, -3.38, { cast: false, recv: false });
-  box(G, mat('#ffffff'), -0.83, 1.15, -3.37, 0.06, 1.2, 0.03, 0, { cast: false });
+  box(G, mat('#ffffff'), -1.6, 1.15, -3.4, 1.6, 1.2, 0.015, 0, { cast: false });
+  add(G, new THREE.PlaneGeometry(1.45, 1.05), flat('#ffffff', night ? P.cityNight() : P.cityDay()), -0.8, 1.75, -3.372, { cast: false, recv: false });
+  box(G, mat('#ffffff'), -0.83, 1.15, -3.36, 0.06, 1.2, 0.03, 0, { cast: false });
   box(G, mat('#b9c2c9'), -1.2, 0.89, -3.3, 0.7, 0.05, 0.45);
   cyl(G, 0.02, 0.02, 0.32, '#aeb6bd', -0.85, 0.91, -3.35);
   // fridge
   box(G, mat('#eef2f4'), 0.9, 0, -3.4, 0.9, 2.0, 0.75);
   box(G, mat('#a9b2b9'), 1.68, 0.95, -2.64, 0.04, 0.55, 0.04); box(G, mat('#a9b2b9'), 1.68, 1.45, -2.64, 0.04, 0.4, 0.04);
-  for (const [x, y, c] of [[1.1, 1.62, '#f2c14e'], [1.35, 1.5, '#4f8fd6'], [1.2, 1.25, '#e8483f'], [1.45, 1.75, '#7cc36a']]) box(G, mat(c), x, y, -2.645, 0.12, 0.1, 0.01, 0, { cast: false });
+  for (const [x, y, c] of [[1.1, 1.62, '#f2c14e'], [1.35, 1.5, '#4f8fd6'], [1.2, 1.25, '#e8483f'], [1.45, 1.75, '#7cc36a']]) box(G, mat(c), x, y, -2.64, 0.12, 0.1, 0.012, 0, { cast: false });
   // counter props
   cyl(G, 0.12, 0.1, 0.22, '#e8483f', -3.2, 0.93, -3.15); // kettle-ish canister
   cyl(G, 0.07, 0.07, 0.25, '#f2c14e', -2.85, 0.93, -3.2); cyl(G, 0.07, 0.07, 0.2, '#56a85e', -2.65, 0.93, -3.2);
@@ -53,15 +53,15 @@ export function makeHome(ox = 0, night = false) {
   box(G, mat('#ffffff', P.wood('#a87a52', '#4a3020', 'hshelf')), 2.3, 1.5, -3.5, 1.6, 0.05, 0.3);
   for (let i = 0; i < 5; i++) box(G, mat(['#e8483f', '#4f8fd6', '#f2c14e', '#2a9d8f', '#c39be0'][i]), 2.4 + i * 0.12, 1.55, -3.45, 0.09, 0.3 + (i % 2) * 0.05, 0.2);
   plant(G, 3.6, -3.35, 0.6);
-  add(G, new THREE.PlaneGeometry(0.7, 0.5), mat('#ffffff', P.poster('#f2c14e', '#2a9d8f', '#ffffff')), 3.1, 2.15, -3.48, { cast: false });
-  add(G, new THREE.PlaneGeometry(0.55, 0.72), mat('#ffffff', P.poster('#e8833a', '#4f8fd6', '#fff7e0')), -5.0, 1.75, -3.48, { cast: false });
+  add(G, new THREE.PlaneGeometry(0.7, 0.5), mat('#ffffff', P.poster('#f2c14e', '#2a9d8f', '#ffffff')), 3.1, 2.15, -3.385, { cast: false });
+  add(G, new THREE.PlaneGeometry(0.55, 0.72), mat('#ffffff', P.poster('#e8833a', '#4f8fd6', '#fff7e0')), -5.0, 1.75, -3.385, { cast: false });
   plant(G, -5.4, -2.9, 1);
   // rug + dining table + chairs
   box(G, mat('#ffffff', P.carpet(night ? '#8a4a6a' : '#d98a6a')), -1.6, 0, -1.3, 3.2, 0.008, 2.6, 1.5, { cast: false });
   const tw = mat('#ffffff', P.wood('#d9b28a', '#7a5532', 'htable'));
   box(G, tw, -0.85, 0.72, -0.5, 1.7, 0.05, 1.0, 0.8);
   for (const [x, z] of [[-0.78, -0.43], [0.72, -0.43], [-0.78, 0.37], [0.72, 0.37]]) box(G, mat('#7a5532'), x, 0, z, 0.06, 0.72, 0.06);
-  for (const x of [-0.45, 0.45]) { box(G, mat('#e08a4f'), x - 0.22, 0.45, -1.1, 0.44, 0.06, 0.44); box(G, mat('#e08a4f'), x - 0.22, 0.45, -1.14, 0.44, 0.55, 0.05); for (const [a, b] of [[-0.2, -1.08], [0.16, -1.08], [-0.2, -0.72], [0.16, -0.72]]) box(G, mat('#7a5532'), x + a, 0, b, 0.04, 0.45, 0.04); }
+  for (const x of [-0.55, 0, 0.55]) { box(G, mat('#e08a4f'), x - 0.22, 0.45, -1.1, 0.44, 0.06, 0.44); box(G, mat('#e08a4f'), x - 0.22, 0.45, -1.14, 0.44, 0.55, 0.05); for (const [a, b] of [[-0.2, -1.08], [0.16, -1.08], [-0.2, -0.72], [0.16, -0.72]]) box(G, mat('#7a5532'), x + a, 0, b, 0.04, 0.45, 0.04); }
   // pendant lamp
   add(G, new THREE.CylinderGeometry(0.01, 0.01, 0.9, 6), mat('#2b2e36'), 0, 2.55, -0.1);
   add(G, new THREE.CylinderGeometry(0.12, 0.32, 0.25, 20, 1, true), flat(night ? '#ffd98a' : '#f2c14e'), 0, 2.0, -0.1);
@@ -76,6 +76,9 @@ export function makeHome(ox = 0, night = false) {
     for (const [dx, dz] of [[-0.22, -0.05], [-0.06, 0.0]]) { const b = add(g2, new THREE.TorusGeometry(0.06, 0.03, 10, 24), mat('#d9a05a'), dx, T + 0.05, dz, { rx: -Math.PI / 2 }); }
     cyl(g2, 0.07, 0.07, 0.14, '#c98a4a', 0.22, T, -0.15); cyl(g2, 0.072, 0.072, 0.04, '#e8483f', 0.22, T + 0.14, -0.15);
     cyl(g2, 0.06, 0.06, 0.18, '#c9a36a', -0.45, T, -0.25); }
+  { const g2 = grp('meal'); plate(g2, 0, -0.05, 0.2); add(g2, new THREE.SphereGeometry(0.08, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat('#f6f1e4'), -0.06, T + 0.02, -0.08);
+    add(g2, new THREE.BoxGeometry(0.11, 0.035, 0.07), mat('#c98a4a'), 0.07, T + 0.04, -0.02, { ry: 0.4 });
+    for (let i = 0; i < 4; i++) sph(g2, 0.03, '#3f8f4f', -0.02 + 0.035 * i, T + 0.04, 0.07); }
   { const g2 = grp('protein'); for (const [x, z, c, h] of [[-0.3, -0.05, '#ffffff', 0.09], [-0.1, 0.05, '#ffffff', 0.07], [0.1, -0.05, '#9fb4c7', 0.03]]) cyl(g2, 0.055, 0.045, h, c, x, T, z);
     plate(g2, 0.32, 0.0, 0.11); for (let i = 0; i < 6; i++) add(g2, new THREE.CapsuleGeometry(0.012, 0.05, 4, 8), mat('#7cc36a'), 0.29 + 0.03 * (i % 3), T + 0.04, -0.03 + 0.03 * Math.floor(i / 3), { rz: Math.PI / 2 }); }
   { const g2 = grp('protein3'); for (let k = 0; k < 3; k++) for (const [x, z, c, h] of [[-0.3, -0.05, '#ffffff', 0.09], [-0.1, 0.05, '#ffffff', 0.07]]) cyl(g2, 0.055, 0.045, h, c, x + 0.5 + k * 0.03, T + 0, z - 0.15 + k * 0.18); }
@@ -93,20 +96,21 @@ export function makeGym(ox = 0) {
   box(G, mat('#ffffff', P.plaster('#9fb4c7', 'gw')), -7, 0, -3.6, 14, 3.2, 0.2, 2.5, { cast: false });
   box(G, mat('#ffffff', P.plaster('#8aa1b6', 'gw2')), -7.2, 0, -3.6, 0.2, 3.2, 9, 2.5, { cast: false });
   box(G, mat('#ffffff', P.plaster('#8aa1b6', 'gw2')), 7, 0, -3.6, 0.2, 3.2, 9, 2.5, { cast: false });
-  box(G, mat('#e8833a'), -7, 0.9, -3.41, 14, 0.12, 0.02, 0, { cast: false });
+  box(G, mat('#e8833a'), -7, 0.9, -3.4, 14, 0.12, 0.008, 0, { cast: false });
   // mirror strip
-  box(G, mat('#cfe3ef'), -3.2, 0.5, -3.42, 4.4, 1.9, 0.03, 0, { cast: false });
-  box(G, mat('#ffffff'), -3.25, 0.45, -3.43, 4.5, 2.0, 0.02, 0, { cast: false });
-  for (let i = 0; i < 5; i++) box(G, mat('#e6f2f8'), -3.0 + i * 0.9, 0.6, -3.38, 0.08, 1.7, 0.005, 0, { cast: false });
+  box(G, mat('#cfe3ef'), -3.2, 0.5, -3.388, 4.4, 1.9, 0.012, 0, { cast: false });
+  box(G, mat('#ffffff'), -3.25, 0.45, -3.4, 4.5, 2.0, 0.012, 0, { cast: false });
+  for (let i = 0; i < 5; i++) box(G, mat('#e6f2f8'), -3.0 + i * 0.9, 0.6, -3.372, 0.08, 1.7, 0.008, 0, { cast: false });
   // poster
-  add(G, new THREE.PlaneGeometry(1.2, 0.6), flat('#ffffff', label('LIFT. EAT. GROW.', '#2b2e36', '#f2a02c', 512, 256, 52)), 2.6, 2.1, -3.48, { cast: false, recv: false });
+  add(G, new THREE.PlaneGeometry(1.2, 0.6), flat('#ffffff', label('LIFT. EAT. GROW.', '#2b2e36', '#f2a02c', 512, 256, 52)), 2.6, 2.1, -3.385, { cast: false, recv: false });
   // squat rack with barbell
   const steel = mat('#4a4f5c'), red = mat('#d64545'), blk = mat('#22252b');
   for (const x of [1.4, 2.6]) for (const z of [-2.9, -2.1]) box(G, steel, x - 0.04, 0, z - 0.04, 0.08, 2.3, 0.08);
   for (const x of [1.4, 2.6]) box(G, steel, x - 0.04, 2.26, -2.94, 0.08, 0.08, 0.88);
-  add(G, new THREE.CylinderGeometry(0.018, 0.018, 1.9, 10), mat('#c9ccd2'), 2.0, 1.45, -2.5, { rz: Math.PI / 2 });
-  for (const x of [1.2, 2.8]) add(G, new THREE.CylinderGeometry(0.22, 0.22, 0.06, 24), red, x, 1.45, -2.5, { rz: Math.PI / 2 });
-  for (const x of [1.13, 2.87]) add(G, new THREE.CylinderGeometry(0.16, 0.16, 0.05, 24), blk, x, 1.45, -2.5, { rz: Math.PI / 2 });
+  const rackBar = new THREE.Group(); G.add(rackBar);
+  add(rackBar, new THREE.CylinderGeometry(0.018, 0.018, 1.9, 10), mat('#c9ccd2'), 2.0, 1.45, -2.5, { rz: Math.PI / 2 });
+  for (const x of [1.2, 2.8]) add(rackBar, new THREE.CylinderGeometry(0.22, 0.22, 0.06, 24), red, x, 1.45, -2.5, { rz: Math.PI / 2 });
+  for (const x of [1.13, 2.87]) add(rackBar, new THREE.CylinderGeometry(0.16, 0.16, 0.05, 24), blk, x, 1.45, -2.5, { rz: Math.PI / 2 });
   // dumbbell rack
   box(G, steel, -5.6, 0, -3.2, 2.2, 0.5, 0.5);
   for (let i = 0; i < 6; i++) { const x = -5.4 + i * 0.36, s = 0.08 + i * 0.012; add(G, new THREE.CylinderGeometry(0.02, 0.02, 0.32, 8), mat('#c9ccd2'), x, 0.6, -2.95, { rx: Math.PI / 2 }); for (const z of [-3.1, -2.8]) add(G, new THREE.CylinderGeometry(s, s, 0.07, 6), blk, x, 0.6, z, { rx: Math.PI / 2 }); }
@@ -120,7 +124,7 @@ export function makeGym(ox = 0) {
   // kettlebells
   for (let i = 0; i < 3; i++) { sph(G, 0.12, '#22252b', 0.2 + i * 0.35, 0.12, -2.8); add(G, new THREE.TorusGeometry(0.07, 0.02, 8, 16, Math.PI), mat('#22252b'), 0.2 + i * 0.35, 0.22, -2.8); }
   const L = { dir: [-0.45, 0.85, 0.5], tgt: [0, 0, -1.0], lit: [1.4, 1.4, 1.42], shade: [0.55, 0.6, 0.82], lift: [0.03, 0.035, 0.06], bg: '#b9c7d6', sat: 1.08, tint: '#ffffff' };
-  return { group: G, light: L, update() {} };
+  return { group: G, light: L, rackBar, update() {} };
 }
 
 // ---------------- CLINIC ----------------
@@ -130,7 +134,7 @@ export function makeClinic(ox = 0) {
   box(G, mat('#ffffff', P.plaster('#cfe8ee', 'cw')), -6, 0, -3.6, 12, 3, 0.2, 2.5, { cast: false });
   box(G, mat('#ffffff', P.plaster('#bfe0e6', 'cw2')), -6.2, 0, -3.6, 0.2, 3, 9, 2.5, { cast: false });
   box(G, mat('#ffffff', P.plaster('#bfe0e6', 'cw2')), 6, 0, -3.6, 0.2, 3, 9, 2.5, { cast: false });
-  box(G, mat('#7fb7c4'), -6, 0, -3.41, 12, 0.9, 0.02, 0, { cast: false });
+  box(G, mat('#7fb7c4'), -6, 0, -3.4, 12, 0.9, 0.012, 0, { cast: false });
   // exam table
   box(G, mat('#e9eef2'), -2.4, 0, -3.0, 1.8, 0.7, 0.7); box(G, mat('#4f8fd6'), -2.45, 0.7, -3.05, 1.9, 0.12, 0.8);
   box(G, mat('#f6f3ec'), -2.3, 0.82, -2.95, 1.2, 0.01, 0.6, 0, { cast: false });
@@ -140,10 +144,10 @@ export function makeClinic(ox = 0) {
   box(G, mat('#2b2e36'), 1.0, 0.92, -2.05, 0.6, 0.38, 0.03); box(G, mat('#2b2e36'), 1.27, 0.77, -2.05, 0.06, 0.16, 0.06);
   // posters: food plate + heart + eye chart
   const plateTex = ctex('plateP', 256, 340, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a9d8f'; g.fillRect(0, 0, w, 60); g.fillStyle = '#fff'; g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.fillText('MY PLATE', w / 2, 42); g.beginPath(); g.arc(w / 2, 200, 100, 0, 7); g.fillStyle = '#f4f1ea'; g.fill(); const cs = ['#7cc36a', '#e8833a', '#f2c14e', '#e8483f']; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(w / 2, 200); g.arc(w / 2, 200, 92, i * Math.PI / 2, (i + 1) * Math.PI / 2); g.closePath(); g.fillStyle = cs[i]; g.fill(); } g.strokeStyle = '#2a1630'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); });
-  add(G, new THREE.PlaneGeometry(0.7, 0.93), flat('#ffffff', plateTex), 1.4, 1.95, -3.48, { cast: false, recv: false });
+  add(G, new THREE.PlaneGeometry(0.7, 0.93), flat('#ffffff', plateTex), -0.15, 1.95, -3.385, { cast: false, recv: false });
   const chart = ctex('eyeC', 200, 300, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#111'; g.textAlign = 'center'; ['E', 'F P', 'T O Z', 'L P E D', 'P E C F D'].forEach((t, i) => { g.font = `bold ${70 - i * 13}px sans-serif`; g.fillText(t, w / 2, 70 + i * 52); }); g.strokeStyle = '#2a1630'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); });
-  add(G, new THREE.PlaneGeometry(0.5, 0.75), flat('#ffffff', chart), -1.5, 1.9, -3.48, { cast: false, recv: false });
-  add(G, new THREE.PlaneGeometry(0.55, 0.72), mat('#ffffff', P.poster('#e8483f', '#f4f1ea', '#ffffff')), -3.6, 1.95, -3.48, { cast: false });
+  add(G, new THREE.PlaneGeometry(0.5, 0.75), flat('#ffffff', chart), 3.3, 1.9, -3.385, { cast: false, recv: false });
+  add(G, new THREE.PlaneGeometry(0.55, 0.72), mat('#ffffff', P.poster('#e8483f', '#f4f1ea', '#ffffff')), -3.6, 1.95, -3.385, { cast: false });
   // cabinet + jar + sink
   box(G, mat('#ffffff', P.cabinet('#e9eef2')), 3.0, 0, -3.4, 1.6, 0.9, 0.55); box(G, mat('#cfd8dc'), 2.98, 0.9, -3.42, 1.64, 0.04, 0.6);
   cyl(G, 0.08, 0.08, 0.2, '#cfe8ee', 3.4, 0.94, -3.2); cyl(G, 0.05, 0.05, 0.16, '#e8483f', 3.8, 0.94, -3.2);
@@ -164,16 +168,17 @@ export function makeAisle(ox = 0) {
   const cols = [['#e8483f', '#ffd24a'], ['#4f8fd6', '#ffffff'], ['#f2a02c', '#7a3b1f'], ['#56a85e', '#ffffff'], ['#f06ea9', '#ffd24a'], ['#c39be0', '#2a1630'], ['#f2c14e', '#d17a22'], ['#2a9d8f', '#f2c14e'], ['#7a3b1f', '#f2c14e'], ['#ffffff', '#e8483f']];
   for (const sd of [-1, 1]) {
     const x0 = sd * 1.1;
-    box(G, mat('#dfe4e8'), sd < 0 ? x0 - 0.6 : x0, 0, -11, 0.6, 2.2, 16);
+    const back = sd < 0 ? -1.78 : 1.72;
+    box(G, mat('#dfe4e8'), back, 0, -11, 0.06, 2.25, 16);
+    box(G, mat('#c9d1d6'), sd < 0 ? -1.75 : 1.1, 0, -11, 0.65, 0.12, 16);
     for (let r = 0; r < 4; r++) {
       const y = 0.15 + r * 0.52;
-      box(G, mat('#b9c2c9'), sd < 0 ? x0 - 0.02 : x0 - 0.04, y, -11, 0.06, 0.04, 16);
-      box(G, mat('#ffffff'), sd < 0 ? x0 + 0.03 : x0 - 0.05, y - 0.05, -11, 0.02, 0.05, 16, 0, { cast: false });
+      box(G, mat('#b9c2c9'), sd < 0 ? -1.75 : 1.1, y, -11, 0.65, 0.04, 16);
+      box(G, mat('#ffffff'), sd < 0 ? -1.1 : 1.08, y - 0.05, -11, 0.02, 0.06, 16, 0, { cast: false });
       for (let i = 0; i < 40; i++) {
         const z = -10.8 + i * 0.4, [c1, c2] = cols[(i * 3 + r * 7 + (sd > 0 ? 5 : 0)) % cols.length], hh = 0.26 + ((i + r) % 3) * 0.05;
-        const tex = product(c1, c2, (i + r) % 3);
-        const m = mat('#ffffff', tex);
-        box(G, m, sd < 0 ? x0 - 0.3 : x0 + 0.02, y + 0.04, z - 0.15, 0.26, hh, 0.3);
+        const m = mat('#ffffff', product(c1, c2, (i + r) % 3));
+        box(G, m, sd < 0 ? -1.42 : 1.14, y + 0.04, z - 0.15, 0.28, hh, 0.3);
       }
     }
     // aisle sign hanging
@@ -182,7 +187,7 @@ export function makeAisle(ox = 0) {
   add(G, new THREE.PlaneGeometry(1.4, 0.44), flat('#ffffff', sign), 0, 2.85, -6, { cast: false, recv: false });
   add(G, new THREE.CylinderGeometry(0.008, 0.008, 0.4, 6), mat('#4a4f5c'), -0.5, 3.17, -6); add(G, new THREE.CylinderGeometry(0.008, 0.008, 0.4, 6), mat('#4a4f5c'), 0.5, 3.17, -6);
   // shopping cart
-  const cart = new THREE.Group(); G.add(cart); cart.position.set(0.45, 0, 1.2);
+  const cart = new THREE.Group(); G.add(cart); cart.position.set(0.45, 0, 1.2); cart.rotation.y = Math.PI;
   const wire = mat('#c9ccd2');
   box(cart, wire, -0.28, 0.45, -0.4, 0.56, 0.04, 0.8); box(cart, wire, -0.28, 0.45, -0.4, 0.04, 0.4, 0.8); box(cart, wire, 0.24, 0.45, -0.4, 0.04, 0.4, 0.8); box(cart, wire, -0.28, 0.45, -0.42, 0.56, 0.4, 0.04); box(cart, wire, -0.28, 0.45, 0.38, 0.56, 0.4, 0.04);
   box(cart, mat('#e8483f'), -0.3, 0.95, 0.45, 0.6, 0.05, 0.05);
