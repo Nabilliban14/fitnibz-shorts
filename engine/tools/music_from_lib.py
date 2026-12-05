@@ -1,6 +1,6 @@
 # Build work/music.wav from library tracks: each segment loudness-matched (-16 LUFS), cut to its span, faded.
 import subprocess, re, numpy as np, wave
-SR = 48000; N = int(round(974 / 30 * SR)); L = 'music/'
+SR = 48000; N = int(round(974 / 30 * SR)); L = __import__('os').environ.get('MUSIC_DIR', '/home/claude/fitnibz-shorts/engine/music') + '/'
 def load(p):
     raw = subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     return np.frombuffer(raw, np.float32).astype(float)

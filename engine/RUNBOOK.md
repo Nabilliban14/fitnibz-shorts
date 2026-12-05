@@ -4,7 +4,7 @@ Each run makes ONE finished, audited video for the next posting slot (9:00 AM, 1
 
 ## 0. Setup (every run starts fresh)
 1. Attach repos: add_repo Nabilliban14/fitnibz-shorts (access "push") and Nabilliban14/fitnibz (read); shallow-clone both to /home/claude/.
-2. Read the rules. If the Projects tool is available, read the project docs: `claude/README - new chat starter.md`, `claude/niche-guide.md`, `claude/posting-playbook.md`, `claude/music-library.md`. If the Projects tool isn't available in this run, notify Nabil and stop — don't guess the rules. The README and the skill's rules both apply; the README wins where they differ.
+2. Read the rules. If the Projects tool is available, read the project docs: `claude/README - new chat starter.md`, `claude/niche-guide.md`, `claude/posting-playbook.md`, `claude/music-library.md`. If the Projects tool isn't available in this run, use `engine/docs/RULES.md` (digest of the same docs) and say in your summary that you worked from the digest. The README and the skill's rules both apply; the README wins where they differ.
 3. Load the cartoon-audio-short skill (Skill tool) and follow its stages from script onward.
 4. Project: `mkdir -p ~/shorts/<slug>` and copy `engine/web`, `engine/tools`, `engine/package.json` into it; `npm i` (three@0.160.0, playwright, @fontsource fonts are already vendored/converted in web/assets); `pip install --break-system-packages pocketsphinx scipy fonttools brotli`; install fonts for the end card (copy web/assets/ArchivoBlack-Regular.ttf to /usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ and Inter-ExtraBold.otf to /usr/share/fonts/opentype/inter/). Serve `web/` with `python3 -m http.server 8765` in the background.
 
@@ -29,7 +29,7 @@ Each run makes ONE finished, audited video for the next posting slot (9:00 AM, 1
 - End card: `python3 tools/endcard.py <N-1> web/assets/celebrate.png` (54 frames).
 
 ## 5. Sound
-- Music only from the Fitnibz Music Library artifact (slug cfc3038a-9d1b-43fc-8e12-e99b2be37d48): claude-artifacts read_file with paths ["music/<file>.mp3"]; pick by niche mood, avoid the last tracks used on that channel. Pattern: `tools/music_from_lib.py` (−16 LUFS per segment, cut, fades). SFX: `tools/audio.py` cue pattern (stems only). Mix: `python3 tools/mix.py` (music ≈ −6 dB under voice, final −14.5 LUFS, TP ≤ −1 dBFS).
+- Music only from the library: `engine/music/*.mp3` in this repo (same files as the Fitnibz Music Library artifact cfc3038a-9d1b-43fc-8e12-e99b2be37d48); pick by niche mood, avoid the last tracks used on that channel. Pattern: `tools/music_from_lib.py` (−16 LUFS per segment, cut, fades). SFX: `tools/audio.py` cue pattern (stems only). Mix: `python3 tools/mix.py` (music ≈ −6 dB under voice, final −14.5 LUFS, TP ≤ −1 dBFS).
 
 ## 6. Encode + audit
 - ffmpeg compatible encode (libx264 main 4.1, yuv420p, CRF 18, AAC 192k 48 kHz, +faststart).
