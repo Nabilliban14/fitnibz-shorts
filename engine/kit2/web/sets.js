@@ -33,17 +33,17 @@ export function makeHome(ox = 0, night = false) {
   for (let i = 0; i < 7; i++) box(G, cab, -3.6 + i * 0.6, 0.08, -3.4, 0.6, 0.8, 0.6);
   box(G, top, -3.65, 0.88, -3.42, 4.3, 0.05, 0.66, 0.6);
   for (let i = 0; i < 3; i++) box(G, cab, -3.6 + i * 0.6, 1.62, -3.4, 0.6, 0.72, 0.36);
-  box(G, mat('#ffffff', P.tiles('#ffffff', '#c9d3d8', 6)), -3.6, 0.93, -3.4, 4.2, 0.2, 0.012, 0.6, { cast: false });
+  box(G, mat('#ffffff', P.tiles('#ffffff', '#c9d3d8', 6)), -3.6, 0.93, -3.4, 4.2, 0.2, 0.04, 0.6, { cast: false });
   // window over the sink
-  box(G, mat('#ffffff'), -1.6, 1.15, -3.4, 1.6, 1.2, 0.015, 0, { cast: false });
-  add(G, new THREE.PlaneGeometry(1.45, 1.05), flat('#ffffff', night ? P.cityNight() : P.cityDay()), -0.8, 1.75, -3.372, { cast: false, recv: false });
-  box(G, mat('#ffffff'), -0.83, 1.15, -3.36, 0.06, 1.2, 0.03, 0, { cast: false });
+  box(G, mat('#ffffff'), -1.6, 1.15, -3.4, 1.6, 1.2, 0.03, 0, { cast: false });
+  add(G, new THREE.PlaneGeometry(1.45, 1.05), flat('#ffffff', night ? P.cityNight() : P.cityDay()), -0.8, 1.75, -3.355, { cast: false, recv: false });
+  box(G, mat('#ffffff'), -0.83, 1.15, -3.355, 0.06, 1.2, 0.04, 0, { cast: false });
   box(G, mat('#b9c2c9'), -1.2, 0.89, -3.3, 0.7, 0.05, 0.45);
   cyl(G, 0.02, 0.02, 0.32, '#aeb6bd', -0.85, 0.91, -3.35);
   // fridge
   box(G, mat('#eef2f4'), 0.9, 0, -3.4, 0.9, 2.0, 0.75);
   box(G, mat('#a9b2b9'), 1.68, 0.95, -2.64, 0.04, 0.55, 0.04); box(G, mat('#a9b2b9'), 1.68, 1.45, -2.64, 0.04, 0.4, 0.04);
-  for (const [x, y, c] of [[1.1, 1.62, '#f2c14e'], [1.35, 1.5, '#4f8fd6'], [1.2, 1.25, '#e8483f'], [1.45, 1.75, '#7cc36a']]) box(G, mat(c), x, y, -2.64, 0.12, 0.1, 0.012, 0, { cast: false });
+  for (const [x, y, c] of [[1.1, 1.62, '#f2c14e'], [1.35, 1.5, '#4f8fd6'], [1.2, 1.25, '#e8483f'], [1.45, 1.75, '#7cc36a']]) box(G, mat(c), x, y, -2.65, 0.12, 0.1, 0.025, 0, { cast: false });
   // counter props
   cyl(G, 0.12, 0.1, 0.22, '#e8483f', -3.2, 0.93, -3.15); // kettle-ish canister
   cyl(G, 0.07, 0.07, 0.25, '#f2c14e', -2.85, 0.93, -3.2); cyl(G, 0.07, 0.07, 0.2, '#56a85e', -2.65, 0.93, -3.2);
@@ -53,8 +53,8 @@ export function makeHome(ox = 0, night = false) {
   box(G, mat('#ffffff', P.wood('#a87a52', '#4a3020', 'hshelf')), 2.3, 1.5, -3.5, 1.6, 0.05, 0.3);
   for (let i = 0; i < 5; i++) box(G, mat(['#e8483f', '#4f8fd6', '#f2c14e', '#2a9d8f', '#c39be0'][i]), 2.4 + i * 0.12, 1.55, -3.45, 0.09, 0.3 + (i % 2) * 0.05, 0.2);
   plant(G, 3.6, -3.35, 0.6);
-  add(G, new THREE.PlaneGeometry(0.7, 0.5), mat('#ffffff', P.poster('#f2c14e', '#2a9d8f', '#ffffff')), 3.1, 2.15, -3.385, { cast: false });
-  add(G, new THREE.PlaneGeometry(0.55, 0.72), mat('#ffffff', P.poster('#e8833a', '#4f8fd6', '#fff7e0')), -5.0, 1.75, -3.385, { cast: false });
+  add(G, new THREE.PlaneGeometry(0.7, 0.5), mat('#ffffff', P.poster('#f2c14e', '#2a9d8f', '#ffffff')), 3.1, 2.15, -3.365, { cast: false });
+  add(G, new THREE.PlaneGeometry(0.55, 0.72), mat('#ffffff', P.poster('#e8833a', '#4f8fd6', '#fff7e0')), -5.0, 1.75, -3.365, { cast: false });
   plant(G, -5.4, -2.9, 1);
   // rug + dining table + chairs
   box(G, mat('#ffffff', P.carpet(night ? '#8a4a6a' : '#d98a6a')), -1.6, 0, -1.3, 3.2, 0.008, 2.6, 1.5, { cast: false });
@@ -96,13 +96,13 @@ export function makeGym(ox = 0) {
   box(G, mat('#ffffff', P.plaster('#9fb4c7', 'gw')), -7, 0, -3.6, 14, 3.2, 0.2, 2.5, { cast: false });
   box(G, mat('#ffffff', P.plaster('#8aa1b6', 'gw2')), -7.2, 0, -3.6, 0.2, 3.2, 9, 2.5, { cast: false });
   box(G, mat('#ffffff', P.plaster('#8aa1b6', 'gw2')), 7, 0, -3.6, 0.2, 3.2, 9, 2.5, { cast: false });
-  box(G, mat('#e8833a'), -7, 0.9, -3.4, 14, 0.12, 0.008, 0, { cast: false });
+  box(G, mat('#e8833a'), -7, 0.9, -3.4, 14, 0.12, 0.05, 0, { cast: false });
   // mirror strip
-  box(G, mat('#cfe3ef'), -3.2, 0.5, -3.388, 4.4, 1.9, 0.012, 0, { cast: false });
-  box(G, mat('#ffffff'), -3.25, 0.45, -3.4, 4.5, 2.0, 0.012, 0, { cast: false });
-  for (let i = 0; i < 5; i++) box(G, mat('#e6f2f8'), -3.0 + i * 0.9, 0.6, -3.372, 0.08, 1.7, 0.008, 0, { cast: false });
+  box(G, mat('#cfe3ef'), -3.2, 0.5, -3.38, 4.4, 1.9, 0.05, 0, { cast: false });
+  box(G, mat('#ffffff'), -3.25, 0.45, -3.4, 4.5, 2.0, 0.02, 0, { cast: false });
+  for (let i = 0; i < 5; i++) box(G, mat('#e6f2f8'), -3.0 + i * 0.9, 0.6, -3.33, 0.08, 1.7, 0.012, 0, { cast: false });
   // poster
-  add(G, new THREE.PlaneGeometry(1.2, 0.6), flat('#ffffff', label('LIFT. EAT. GROW.', '#2b2e36', '#f2a02c', 512, 256, 52)), 2.6, 2.1, -3.385, { cast: false, recv: false });
+  add(G, new THREE.PlaneGeometry(1.2, 0.6), flat('#ffffff', label('LIFT. EAT. GROW.', '#2b2e36', '#f2a02c', 512, 256, 52)), 2.6, 2.1, -3.365, { cast: false, recv: false });
   // squat rack with barbell
   const steel = mat('#4a4f5c'), red = mat('#d64545'), blk = mat('#22252b');
   for (const x of [1.4, 2.6]) for (const z of [-2.9, -2.1]) box(G, steel, x - 0.04, 0, z - 0.04, 0.08, 2.3, 0.08);
@@ -134,7 +134,7 @@ export function makeClinic(ox = 0) {
   box(G, mat('#ffffff', P.plaster('#cfe8ee', 'cw')), -6, 0, -3.6, 12, 3, 0.2, 2.5, { cast: false });
   box(G, mat('#ffffff', P.plaster('#bfe0e6', 'cw2')), -6.2, 0, -3.6, 0.2, 3, 9, 2.5, { cast: false });
   box(G, mat('#ffffff', P.plaster('#bfe0e6', 'cw2')), 6, 0, -3.6, 0.2, 3, 9, 2.5, { cast: false });
-  box(G, mat('#7fb7c4'), -6, 0, -3.4, 12, 0.9, 0.012, 0, { cast: false });
+  box(G, mat('#7fb7c4'), -6, 0, -3.4, 12, 0.9, 0.04, 0, { cast: false });
   // exam table
   box(G, mat('#e9eef2'), -2.4, 0, -3.0, 1.8, 0.7, 0.7); box(G, mat('#4f8fd6'), -2.45, 0.7, -3.05, 1.9, 0.12, 0.8);
   box(G, mat('#f6f3ec'), -2.3, 0.82, -2.95, 1.2, 0.01, 0.6, 0, { cast: false });
@@ -144,10 +144,10 @@ export function makeClinic(ox = 0) {
   box(G, mat('#2b2e36'), 1.0, 0.92, -2.05, 0.6, 0.38, 0.03); box(G, mat('#2b2e36'), 1.27, 0.77, -2.05, 0.06, 0.16, 0.06);
   // posters: food plate + heart + eye chart
   const plateTex = ctex('plateP', 256, 340, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a9d8f'; g.fillRect(0, 0, w, 60); g.fillStyle = '#fff'; g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.fillText('MY PLATE', w / 2, 42); g.beginPath(); g.arc(w / 2, 200, 100, 0, 7); g.fillStyle = '#f4f1ea'; g.fill(); const cs = ['#7cc36a', '#e8833a', '#f2c14e', '#e8483f']; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(w / 2, 200); g.arc(w / 2, 200, 92, i * Math.PI / 2, (i + 1) * Math.PI / 2); g.closePath(); g.fillStyle = cs[i]; g.fill(); } g.strokeStyle = '#2a1630'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); });
-  add(G, new THREE.PlaneGeometry(0.7, 0.93), flat('#ffffff', plateTex), -0.15, 1.95, -3.385, { cast: false, recv: false });
+  add(G, new THREE.PlaneGeometry(0.7, 0.93), flat('#ffffff', plateTex), -0.15, 1.95, -3.365, { cast: false, recv: false });
   const chart = ctex('eyeC', 200, 300, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#111'; g.textAlign = 'center'; ['E', 'F P', 'T O Z', 'L P E D', 'P E C F D'].forEach((t, i) => { g.font = `bold ${70 - i * 13}px sans-serif`; g.fillText(t, w / 2, 70 + i * 52); }); g.strokeStyle = '#2a1630'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); });
-  add(G, new THREE.PlaneGeometry(0.5, 0.75), flat('#ffffff', chart), 3.3, 1.9, -3.385, { cast: false, recv: false });
-  add(G, new THREE.PlaneGeometry(0.55, 0.72), mat('#ffffff', P.poster('#e8483f', '#f4f1ea', '#ffffff')), -3.6, 1.95, -3.385, { cast: false });
+  add(G, new THREE.PlaneGeometry(0.5, 0.75), flat('#ffffff', chart), 3.3, 1.9, -3.365, { cast: false, recv: false });
+  add(G, new THREE.PlaneGeometry(0.55, 0.72), mat('#ffffff', P.poster('#e8483f', '#f4f1ea', '#ffffff')), -3.6, 1.95, -3.365, { cast: false });
   // cabinet + jar + sink
   box(G, mat('#ffffff', P.cabinet('#e9eef2')), 3.0, 0, -3.4, 1.6, 0.9, 0.55); box(G, mat('#cfd8dc'), 2.98, 0.9, -3.42, 1.64, 0.04, 0.6);
   cyl(G, 0.08, 0.08, 0.2, '#cfe8ee', 3.4, 0.94, -3.2); cyl(G, 0.05, 0.05, 0.16, '#e8483f', 3.8, 0.94, -3.2);

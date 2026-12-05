@@ -75,7 +75,7 @@ function chipFlow(g, x, y, w, labels, sel, f, prefix) {
 export function drawPhone(g, f, P) {
   if (f < P.f0 || f > P.f1 + 12) return;
   const up = easeOut((f - P.f0) / 12), down = smooth((f - P.f1) / 10);
-  const pw = 640, ph = 1080, px = W / 2 - pw / 2, py = (P.y ?? 250) + (1 - up) * 1500 + down * 1500;
+  const pw = 640, ph = 1080, px = W / 2 - pw / 2, py = (P.y ?? 250) + (1 - up) * 1500 + down * 1800;
   const S = stateAt(P, f);
   g.save();
   g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 50; g.fillStyle = '#16171c'; rr(g, px, py, pw, ph, 78); g.fill(); g.shadowBlur = 0;
@@ -122,7 +122,7 @@ export function drawPhone(g, f, P) {
     const hi = S.hi === p.name;
     g.fillStyle = hi ? '#fff7ed' : '#ffffff'; rr(g, cx, cy, sw - 52, 112, 20); g.fill(); g.lineWidth = hi ? 5 : 3; g.strokeStyle = hi ? ORANGE : '#e5e7eb'; g.stroke();
     productIcon(g, p.kind, cx + 62, cy + 56);
-    g.fillStyle = INKT; g.font = '700 27px Manrope'; { const mw = sw - 52 - 140, tw = g.measureText(p.name).width; if (tw > mw) g.font = `700 ${Math.floor(27 * mw / tw)}px Manrope`; } g.fillText(p.name, cx + 120, cy + 40);
+    g.fillStyle = INKT; g.font = '700 27px Manrope'; g.fillText(p.name, cx + 120, cy + 40);
     g.fillStyle = ORANGE; g.font = '700 24px Manrope'; g.fillText(p.a, cx + 120, cy + 80);
     if (p.b) { g.fillStyle = GREY; g.font = '600 24px Manrope'; g.fillText('· ' + p.b, cx + 120 + g.measureText(p.a).width + 14, cy + 80); }
     g.restore();
@@ -180,7 +180,7 @@ export function drawPhone(g, f, P) {
     g.fillStyle = '#ffffff'; rr(g, sx, top, sw, 600, 44); g.fill();
     g.fillStyle = '#d1d5db'; rr(g, sx + sw / 2 - 40, top + 18, 80, 10, 5); g.fill();
     productIcon(g, D.kind, sx + 90, top + 110, 1.15);
-    g.fillStyle = INKT; g.font = '700 32px Manrope'; g.textBaseline = 'middle'; { const mw = sw - 190, tw = g.measureText(D.name).width; if (tw > mw) g.font = `700 ${Math.floor(32 * mw / tw)}px Manrope`; } g.fillText(D.name, sx + 160, top + 92);
+    g.fillStyle = INKT; g.font = '700 32px Manrope'; g.textBaseline = 'middle'; g.fillText(D.name, sx + 160, top + 92);
     g.fillStyle = GREY; g.font = '600 25px Manrope'; g.fillText(D.sub, sx + 160, top + 136);
     if (D.extra) { g.fillStyle = GREY; g.font = '600 25px Manrope'; g.fillText(D.extra, sx + 160, top + 172); }
     if (f >= S.verdictF && S.verdictF > 0) {
