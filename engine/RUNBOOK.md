@@ -1,6 +1,8 @@
-# Scheduled run: make one Fitnibz short and draft it for its slot
+# Scheduled run: make today's batch of 5 Fitnibz shorts and draft them for their slots
 
-Each run makes ONE finished, audited video for the next posting slot (9:00 AM, 12:00 PM, 5:00 PM or 10:00 PM America/Chicago), drafts it to TikTok + Instagram + YouTube in vidIQ for that slot, and asks Nabil to approve. Never publish without Nabil's explicit "post it" (or similar) in the run's conversation. If he doesn't answer before the slot, leave the draft unpublished and say so.
+Each morning run makes FIVE finished, audited videos, one per slot today (America/Chicago): **9:00 AM, 12:00 PM, 5:00 PM, 7:00 PM, 10:00 PM**. It drafts each to TikTok + Instagram (+ YouTube for 3 of them) in vidIQ for its slot, then asks Nabil ONCE to approve the whole batch. Never publish without Nabil's explicit approval in this run's conversation ("post all", "post all five", "post 1, 3, 5", etc.); publish only the ones he names. If he answers after some slots have passed, publish only the remaining slots and ask before rescheduling any missed one. Unanswered drafts stay unpublished.
+
+Work order: setup once → for each of the 5 videos do steps 1–7 → step 8 once. Make the videos one after another; if one video fails (connector down, render bug you can't fix), skip it, carry on with the rest, and say which slot is empty.
 
 ## 0. Setup (every run starts fresh)
 1. Attach repos: add_repo Nabilliban14/fitnibz-shorts (access "push") and Nabilliban14/fitnibz (read); shallow-clone both to /home/claude/.
@@ -9,7 +11,7 @@ Each run makes ONE finished, audited video for the next posting slot (9:00 AM, 1
 4. Project: `mkdir -p ~/shorts/<slug>` and copy `engine/web`, `engine/tools`, `engine/package.json` into it; `npm i` (three@0.160.0, playwright, @fontsource fonts are already vendored/converted in web/assets); `pip install --break-system-packages pocketsphinx scipy fonttools brotli`; install fonts for the end card (copy web/assets/ArchivoBlack-Regular.ttf to /usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ and Inter-ExtraBold.otf to /usr/share/fonts/opentype/inter/). Serve `web/` with `python3 -m http.server 8765` in the background.
 
 ## 1. Pick niche + slot
-- Read `engine/state/rotation.json`: `next` index into the rotation list, `slots` already filled per date. Take the next niche and the next unfilled slot (today, or tomorrow if today's are all past/filled).
+- Read `engine/state/rotation.json`: `next` index into the rotation list, `slots` already filled per date. Take the next niche (advance `next` per video) and the next unfilled slot today in order 9 AM, 12 PM, 5 PM, 7 PM, 10 PM. Five different niches per day, never two of the same niche back to back.
 - Check `engine/state/posted.json` so the story idea, characters' situation and music track aren't repeats of the last ~10 for that niche.
 
 ## 2. Script
@@ -38,8 +40,10 @@ Each run makes ONE finished, audited video for the next posting slot (9:00 AM, 1
 ## 7. Host + draft
 - Copy the MP4 to `videos/YYYY-MM-DD_<slot>_<slug>.mp4` in fitnibz-shorts, commit (attribution lines), push to main.
 - vidiq_video_upload with url https://raw.githubusercontent.com/Nabilliban14/fitnibz-shorts/main/videos/<file>.
-- vidiq_social_post_draft_create per posting-playbook.md: TikTok (PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, brandOrganic false), Instagram (rotate Texas store locationId), YouTube (title "<witty title> #Shorts", public, category 24) — YouTube only if today's 3 vidIQ YouTube uploads aren't used up. Casual human caption, max 5 hashtags. publishAt = the slot. Check every destination's scheduledFor before asking.
+- vidiq_social_post_draft_create per posting-playbook.md: TikTok (PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, brandOrganic false), Instagram (rotate Texas store locationId), YouTube (title "<witty title> #Shorts", public, category 24) — YouTube only for the 12 PM, 5 PM and 7 PM videos (vidIQ free plan: 3 YouTube uploads/day, resets midnight Pacific); 9 AM and 10 PM go to TikTok + Instagram only. Casual human caption, max 5 hashtags. publishAt = the slot. Check every destination's scheduledFor before asking.
 - Update `engine/state/rotation.json` and `posted.json` (niche, title, music, slot, postId), commit + push.
 
-## 8. Ask for approval
-- Send the MP4 to Nabil (SendUserFile) and a message with the caption, slot and accounts, and push-notify him (PushNotification if available). Publish with vidiq_social_post_publish only after he approves in this conversation; then check vidiq_social_post_status after the slot and share the links.
+## 8. Ask for approval (once, for the whole batch)
+- Send all five MP4s (SendUserFile) and ONE message (SendUserMessage) listing, numbered 1–5: slot, niche, witty title, caption, location, which accounts. End with: reply "post all" or name the numbers to post.
+- Push-notify him (PushNotification if available): "5 Fitnibz shorts ready for today — tap to approve".
+- After approval, vidiq_social_post_publish each approved draft (re-check YouTube publishAt is still set before publishing); confirm each destination's scheduledFor matches its slot, and report what's scheduled. Don't publish any post he didn't approve.
