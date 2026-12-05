@@ -1,3 +1,98 @@
 [
-  {"date": "2026-12-04", "slot": "19:00", "niche": "cutting", "title": "Operation: Break Room Donuts", "voice": "Brady J", "music": ["heist_sneak-and-sting", "flashback_memory-haze", "sting_triumphant-tiny-fanfare-a", "cute-lofi_pocketful-of-sugar"], "ig_location": "140515962794149", "postId": "3b396768-de93-4d02-9bac-0743845ae342"}
+ {
+  "date": "2026-12-04",
+  "slot": "19:00",
+  "niche": "cutting",
+  "title": "Operation: Break Room Donuts",
+  "voice": "Brady J",
+  "music": [
+   "heist_sneak-and-sting",
+   "flashback_memory-haze",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_pocketful-of-sugar"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "3b396768-de93-4d02-9bac-0743845ae342"
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "09:00",
+  "niche": "cutting",
+  "title": "Dana vs. the Vending Machine",
+  "voice": "Brady J",
+  "music": [
+   "game-show_big-ta-da-a",
+   "flashback_memory-drift",
+   "cute-lofi_candy-sky-bounce",
+   "sting_triumphant-tiny-fanfare-b",
+   "toy-box_toybox-afternoon-a"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "da0e256f-8a0c-4024-a520-5c9d42f5e5cf",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "12:00",
+  "niche": "bulking",
+  "title": "He's Not Bulking, He's Grazing",
+  "voice": "Adam - Radio Announcer",
+  "music": [
+   "heist_midnight-misdirection",
+   "game-show_big-ta-da-b",
+   "sting_triumphant-tiny-fanfare-a",
+   "toy-box_toybox-afternoon-b"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "4ee8f34d-bb71-4d66-b0a2-2aeb03ba1fea",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "17:00",
+  "niche": "glp1",
+  "title": "Tiny Lunch, Mighty Protein",
+  "voice": "Lauren",
+  "music": [
+   "cozy-vlog_cozy-vlog-stroll",
+   "cute-lofi_tiny-tea-dreams",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_bunny-cloud-drift"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "8b777660-041f-4391-88bc-29a1ad116635",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "19:00",
+  "niche": "vegan",
+  "title": "The 10-Minute Vegan Pit Stop",
+  "voice": "Lauren",
+  "music": [
+   "midnight-sneak_tiptoe-after-dark-a",
+   "safari_savanna-sunrise",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_puffy-pop-parade"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "30042654-2e19-427c-8f07-0c6b073e0da6",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "22:00",
+  "niche": "diabetes",
+  "title": "The Case of the Sneaky Sugar",
+  "voice": "Brady J",
+  "music": [
+   "spooky-cute_moonlit-trinkets",
+   "cute-lofi_sugar-cloud-groove",
+   "sting_triumphant-tiny-fanfare-a",
+   "spooky-cute_moonlit-jack-in-the-box"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "33d9274b-29d4-475a-8da3-20b83d0cd57d",
+  "status": "drafted, awaiting approval"
+ }
 ]
