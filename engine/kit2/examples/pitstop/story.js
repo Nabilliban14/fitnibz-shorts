@@ -1,5 +1,5 @@
 // The 10-Minute Vegan Pit Stop — shot plan.
-import { clamp01, smooth, easeOut, backOut, V, camKeys, blinkAt, jolt, walkX } from './kit.js';
+import { clamp01, smooth, easeOut, backOut, V, camKeys, blinkAt, jolt, walkX, handAt } from './kit.js';
 export const TOTAL = 1061;
 const JESS = { jacket: '#56a85e', pants: '#3b3f52', boots: '#f4f1ea', hat: 'pony', hair: '#c9853a', skin: '#f1c9a5' };
 const F1 = { jacket: '#4f8fd6', pants: '#2f3448', boots: '#ffffff', hat: 'cap', cap: '#e8483f', skin: '#c99067' };
@@ -55,9 +55,9 @@ export function frameState(f) {
       st.focus = st.cam.pos.distanceTo(V(-0.1, 1.4, -1.6)); st.cInf = f < 590 ? 8 : 8 + 9 * smooth((f - 590) / 12); break;
     case 9: { // pushing the cart up the aisle toward the camera, with a minute to spare
       const z = walkX(f, 863, 925, -2.4, -0.6);
-      st.cartX = 0.0; st.cartZ = z + 0.75;
+      st.cartX = 0.0; st.cartZ = z + 0.62; // handle (on the cart's -z side) sits just in front of Jess
       st.cam = camKeys([{ f: 863, pos: V(1.0, 1.5, 2.8), look: V(0, 0.95, -1.2), fov: 48 }, { f: 925, pos: V(0.9, 1.48, 2.5), look: V(0, 0.98, -0.8), fov: 47 }], f, 0);
-      P('jess', JESS, 0.0, z, { mode: 'march', phase: (f / 30) * 1.1, expr: 'laugh', seed: 2 });
+      P('jess', JESS, 0.0, z, { mode: 'march', phase: (f / 30) * 1.1, expr: 'laugh', seed: 2, hands: [handAt(-0.2, 0.98), handAt(0.2, 0.98)] });
       st.focus = st.cam.pos.distanceTo(V(0, 1.2, z)); st.cInf = 3; st.flash = f < 869 ? 1 - (f - 863) / 6 : 0; break;
     }
     case 10: { // friends finished everything

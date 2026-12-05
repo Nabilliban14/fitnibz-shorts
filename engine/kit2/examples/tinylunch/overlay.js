@@ -21,7 +21,7 @@ const PHONE = {
   ],
 };
 export function drawOverlay(g, f, st, proj) {
-  if (st.shot === 1 && f > 30) { const p = proj(100, 0.95, -0.85); callout(g, f, 33, 100, p, 'appetite: quiet mode', { dx: 230, dy: 150, size: 50, col: '#ffffff', txt: '#9a3412', accent: '#e07a9a' }); }
+  if (st.shot === 1) banner(g, f, 33, 100, 'APPETITE: QUIET MODE', { bg: '#e07a9a', size: 64, y: 300 });
   if (st.shot === 2) {
     [113, 121, 129].forEach((t0, i) => { const k = backOut((f - t0) / 6, 2); if (k <= 0 || f > 160) return; g.save(); g.translate(W / 2 + (i - 1) * 190, 250); g.scale(k, k); g.beginPath(); g.arc(0, 0, 72, 0, 7); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 10; g.strokeStyle = PLUM; g.stroke(); g.font = '88px Archivo'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#e07a9a'; g.fillText(String(i + 1), 0, 6); g.restore(); });
     stamp(g, f, 139, 165, W / 2 + 230, 1120, 'DONE!', { size: 140, fill: '#ffffff', rot: -0.08 });

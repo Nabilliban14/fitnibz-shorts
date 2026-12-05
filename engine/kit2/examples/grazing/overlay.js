@@ -36,7 +36,7 @@ export function drawOverlay(g, f, st, proj) {
   if (st.shot === 6) stamp(g, f, 346, 375, W / 2 + 160, 420, 'MOO.', { size: 150, fill: '#ffffff', rot: 0.1 });
   if (st.shot === 10) {
     if (f >= 800) for (const sd of [-1, 1]) { const p = proj(MX + sd * 0.3, 1.42, MZ); wiggle(g, f, p.x, p.y, 60, 4, '#ffd84a'); }
-    stamp(g, f, 836, 860, W / 2, 400, 'RIIIP!', { size: 170, fill: '#ffd84a', rot: -0.1 });
+    stamp(g, f, 836, 860, W / 2 + 170, 1060, 'RIIIP!', { size: 140, fill: '#ffd84a', rot: -0.1 });
   }
   if (st.shot === 11) { const p = proj(100.42, 0.9, 0.05); callout(g, f, 897, 942, p, 'SIDE DISH', { dx: 40, dy: -480, col: '#ffffff', txt: '#2a9d8f', size: 70, accent: '#56a85e' }); }
   drawPhone(g, f, PHONE);

@@ -147,13 +147,13 @@ let clockMesh = null;
   const G = vend, body = mat('#c0392b'), dark = mat('#2b2e36');
   box(G, body, -0.5, 0, 0, 1.0, 1.95, 0.8);
   box(G, mat('#a8322a'), -0.52, 1.85, -0.02, 1.04, 0.12, 0.84);
-  box(G, dark, -0.42, 0.72, 0.79, 0.7, 1.08, 0.03, 0, { cast: false });
-  add(G, new THREE.PlaneGeometry(0.66, 1.04), flat('#ffffff', P.vendWindow()), -0.07, 1.26, 0.826, { cast: false, recv: false });
-  box(G, mat('#e9eef2'), 0.31, 1.15, 0.79, 0.14, 0.5, 0.03, 0, { cast: false });
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) box(G, mat('#3b3f4a'), 0.325 + c * 0.04, 1.52 - r * 0.07, 0.815, 0.03, 0.05, 0.01, 0, { cast: false });
-  box(G, mat('#1d1a20'), 0.33, 1.2, 0.815, 0.1, 0.03, 0.01, 0, { cast: false });
-  box(G, mat('#1d1a20'), -0.42, 0.22, 0.79, 0.7, 0.3, 0.03, 0, { cast: false });
-  box(G, mat('#ffd24a'), -0.42, 1.82, 0.81, 0.86, 0.02, 0.01, 0, { cast: false });
+  box(G, dark, -0.42, 0.72, 0.8, 0.7, 1.08, 0.04, 0, { cast: false });
+  add(G, new THREE.PlaneGeometry(0.66, 1.04), flat('#ffffff', P.vendWindow()), -0.07, 1.26, 0.875, { cast: false, recv: false });
+  box(G, mat('#e9eef2'), 0.31, 1.15, 0.8, 0.14, 0.5, 0.04, 0, { cast: false });
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) box(G, mat('#3b3f4a'), 0.325 + c * 0.04, 1.52 - r * 0.07, 0.84, 0.03, 0.05, 0.03, 0, { cast: false });
+  box(G, mat('#1d1a20'), 0.33, 1.2, 0.84, 0.1, 0.03, 0.03, 0, { cast: false });
+  box(G, mat('#1d1a20'), -0.42, 0.22, 0.8, 0.7, 0.3, 0.04, 0, { cast: false });
+  box(G, mat('#ffd24a'), -0.42, 1.8, 0.8, 0.86, 0.03, 0.05, 0, { cast: false });
   box(G, dark, -0.48, 0, 0.1, 0.06, 0.06, 0.6);
 }
 
