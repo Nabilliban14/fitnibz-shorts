@@ -110,7 +110,7 @@
     ],
     "ig_location": "140515962794149",
     "postId": "39f60015-9dca-46ff-9070-bd329809255e",
-    "status": "drafted, awaiting approval"
+    "status": "scheduled (approved \"post all\")"
   },
   {
     "date": "2026-12-06",
@@ -126,7 +126,8 @@
     ],
     "ig_location": "2430399500433474",
     "postId": "1f8e9088-6ae8-431d-b3a5-546ac08eb880",
-    "status": "drafted, awaiting approval"
+    "status": "scheduled (approved \"post all\")",
+    "youtube": "PjGfZFT7JBM"
   },
   {
     "date": "2026-12-06",
@@ -142,7 +143,8 @@
     ],
     "ig_location": "651478941569464",
     "postId": "4bc38366-a3ab-4aed-85ac-944b306de672",
-    "status": "drafted, awaiting approval"
+    "status": "scheduled (approved \"post all\")",
+    "youtube": "G9zb1c0bdi8"
   },
   {
     "date": "2026-12-06",
@@ -158,7 +160,8 @@
     ],
     "ig_location": "140515962794149",
     "postId": "5821f374-02f7-47f3-a3cd-7100623298d1",
-    "status": "drafted, awaiting approval"
+    "status": "scheduled (approved \"post all\")",
+    "youtube": "r-jEofKLZBw"
   },
   {
     "date": "2026-12-06",
@@ -175,6 +178,6 @@
     ],
     "ig_location": "2430399500433474",
     "postId": "a6f00a48-55f3-4cf5-846e-53c2bd7e870f",
-    "status": "drafted, awaiting approval"
+    "status": "scheduled (approved \"post all\")"
   }
 ]
