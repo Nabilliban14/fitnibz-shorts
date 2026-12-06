@@ -200,8 +200,7 @@
     "ig_location": "651478941569464",
     "postId": "15361763-3871-4378-b62b-3c7b999e722e",
     "video": "2026-12-07_0900_shaker.mp4",
-    "status": "drafted, awaiting Nabil's approval",
-    "youtube_draft": false
+    "status": "scheduled (approved \"post all\")"
   },
   {
     "date": "2026-12-07",
@@ -218,8 +217,8 @@
     "ig_location": "140515962794149",
     "postId": "8b75a9a2-9e27-424e-9fa9-2ff5636d72bd",
     "video": "2026-12-07_1200_healthy-ish-granola.mp4",
-    "status": "drafted, awaiting Nabil's approval",
-    "youtube_draft": true
+    "status": "scheduled (approved \"post all\")",
+    "youtube": "SThllYPMl-k"
   },
   {
     "date": "2026-12-07",
@@ -237,8 +236,8 @@
     "ig_location": "2430399500433474",
     "postId": "89b3ae66-e57c-4f76-9627-05316d111a3c",
     "video": "2026-12-07_1700_checkout-candy.mp4",
-    "status": "drafted, awaiting Nabil's approval",
-    "youtube_draft": true
+    "status": "scheduled (approved \"post all\")",
+    "youtube": "m_nCIsdk1qY"
   },
   {
     "date": "2026-12-07",
@@ -256,8 +255,8 @@
     "ig_location": "651478941569464",
     "postId": "de56f9a5-f8bc-40c6-9751-730da817b9e8",
     "video": "2026-12-07_1900_pantry-layoff.mp4",
-    "status": "drafted, awaiting Nabil's approval",
-    "youtube_draft": true
+    "status": "scheduled (approved \"post all\")",
+    "youtube": "tl8LTy0kr9U"
   },
   {
     "date": "2026-12-07",
@@ -274,7 +273,6 @@
     "ig_location": "140515962794149",
     "postId": "0a214a01-8bb7-4c4a-87dd-30964fc00bab",
     "video": "2026-12-07_2200_seitan-seconds.mp4",
-    "status": "drafted, awaiting Nabil's approval",
-    "youtube_draft": false
+    "status": "scheduled (approved \"post all\")"
   }
 ]

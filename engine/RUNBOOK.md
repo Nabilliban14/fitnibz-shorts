@@ -6,7 +6,7 @@ Work order: setup once → for each of the 5 videos do steps 1–7 → step 8 on
 
 ## 0. Setup (every run starts fresh)
 1. Attach repos: add_repo Nabilliban14/fitnibz-shorts (access "push") and Nabilliban14/fitnibz (read); shallow-clone both to /home/claude/.
-2. Read the rules. If the Projects tool is available, read the project docs: `claude/README - new chat starter.md`, `claude/niche-guide.md`, `claude/posting-playbook.md`, `claude/music-library.md`. If the Projects tool isn't available in this run, use `engine/docs/RULES.md` (digest of the same docs) and say in your summary that you worked from the digest. The README and the skill's rules both apply; the README wins where they differ.
+2. Read the rules. If the Projects tool is available, read the project docs: `claude/README - new chat starter.md`, `claude/story-rules.md`, `claude/niche-guide.md`, `claude/posting-playbook.md`, `claude/music-library.md`. If the Projects tool isn't available in this run, use `engine/docs/RULES.md` (digest of the same docs) and say in your summary that you worked from the digest. The README and the skill's rules both apply; the README wins where they differ.
 3. Load the cartoon-audio-short skill (Skill tool) and follow its stages from script onward.
 4. Project: `mkdir -p ~/shorts/<slug>` and copy `engine/web`, `engine/tools`, `engine/package.json` into it; `npm i` (three@0.160.0, playwright, @fontsource fonts are already vendored/converted in web/assets); `pip install --break-system-packages pocketsphinx scipy fonttools brotli`; install fonts for the end card (copy web/assets/ArchivoBlack-Regular.ttf to /usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ and Inter-ExtraBold.otf to /usr/share/fonts/opentype/inter/). Serve `web/` with `python3 -m http.server 8765` in the background.
 
@@ -16,7 +16,7 @@ Work order: setup once → for each of the 5 videos do steps 1–7 → step 8 on
 - Check `engine/state/posted.json` so the story idea, characters' situation and music track aren't repeats of the last ~10 for that niche.
 
 ## 2. Script
-- Fresh, original idea for the niche (see niche-guide.md). ~70-80 words ≈ 30 s. Problem first, escalation, app moment with real filter wording, twist last line. Nutrition must make sense; no pork; no health promises.
+- Fresh, original idea for the niche (see niche-guide.md). Follow the story rules (project `claude/story-rules.md` / RULES.md "Story"): like-for-like swaps (candy bar → high-protein candy bar, not Greek yogurt), and condition niches name the condition in the first line. ~70-80 words ≈ 30 s. Problem first, escalation, app moment with real filter wording, twist last line. Nutrition must make sense; no pork; no health promises.
 - Witty title (also the post's first line).
 
 ## 3. Voice (ElevenLabs connector)
