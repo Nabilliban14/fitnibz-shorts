@@ -21,6 +21,7 @@ Check every shot for these BEFORE the full render; they are part of the pre-audi
 
 ## Story: like-for-like swaps, condition up front (Nabil, Dec 6: "usually ppl want to replace stuff with similar stuff" / "worth making that start by mentioning that the girl has PCOS")
 - The app moment swaps the tempting food for a better version of the SAME kind of food: candy bar → high-protein candy/protein bar; chips → protein chips; cake/cookies → protein cookies or snack cake; ice cream → high-protein ice cream; cereal/granola → high-protein low-sugar cereal; soda → zero-sugar soda. Greek yogurt, cottage cheese, string cheese and tuna are fallbacks, never the default; vary products between videos. Real product types sold at H-E-B/Walmart/Whole Foods with believable numbers; if the PlanetScale MCP is connected, look them up there (read-only).
+- Product DB = ideas + believable macros only (Nabil, Dec 6: "I don't want you to make super long label names or change the cute pictures to match the db pictures"): never paste full DB product names or copy DB images. Use short shorthand names that fit one phone row ("Protein Candy Bar", "Protein Chips"), keep the cute drawn icons and the current animation style; small experiments welcome within that look.
 - Condition niches (PCOS, diabetes/prediabetes, heart, GLP-1, gut, gluten-free): the first line says the character has or is managing the condition ("Maya has PCOS, and breakfast is a minefield."). No outcome promises.
 
 ## App wording (packages/mobile in Nabilliban14/fitnibz)
