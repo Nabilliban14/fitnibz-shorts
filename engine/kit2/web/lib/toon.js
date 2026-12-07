@@ -1858,6 +1858,54 @@ export const bodyFront = (p, o, opts)=>{
             p.poly(rrect(hx - 13 * u, hy - 44 * u, hx + 13 * u, hy + 4 * u, 4 * u), "#2c2f38", 2.4 * u);
             p.dot(hx - 6 * u, hy - 36 * u, 2.6 * u, "#555b66");
             p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "cereal") {
+            p.poly([[hx - 17 * u, hy - 66 * u], [hx + 17 * u, hy - 66 * u], [hx + 17 * u, hy + 6 * u], [hx - 17 * u, hy + 6 * u]], "#4f8fd6", 2.4 * u);
+            p.poly([[hx - 17 * u, hy - 50 * u], [hx + 17 * u, hy - 50 * u], [hx + 17 * u, hy - 36 * u], [hx - 17 * u, hy - 36 * u]], "#ffd24a", 0);
+            p.ell(hx, hy - 16 * u, 10 * u, 8 * u, "#ffffff", 1.6 * u);
+            p.ell(hx - 4 * u, hy - 17 * u, 3 * u, 2.4 * u, "#f2c14e", 0); p.ell(hx + 4 * u, hy - 15 * u, 3 * u, 2.4 * u, "#f2c14e", 0);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "cerealz") {
+            p.poly([[hx - 17 * u, hy - 66 * u], [hx + 17 * u, hy - 66 * u], [hx + 17 * u, hy + 6 * u], [hx - 17 * u, hy + 6 * u]], "#ffffff", 2.4 * u);
+            p.poly([[hx - 17 * u, hy - 50 * u], [hx + 17 * u, hy - 50 * u], [hx + 17 * u, hy - 36 * u], [hx - 17 * u, hy - 36 * u]], "#e8483f", 0);
+            p.ell(hx, hy - 16 * u, 10 * u, 8 * u, "#f2a02c", 1.6 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "pint" || prop === "pintq") {
+            const c1 = prop === "pint" ? "#6b3e22" : "#ffffff", c2 = prop === "pint" ? "#f4f1ea" : "#4f8fd6";
+            p.poly([[hx - 15 * u, hy - 34 * u], [hx + 15 * u, hy - 34 * u], [hx + 13 * u, hy + 6 * u], [hx - 13 * u, hy + 6 * u]], c1, 2.4 * u);
+            p.poly([[hx - 14.5 * u, hy - 22 * u], [hx + 14.5 * u, hy - 22 * u], [hx + 14 * u, hy - 10 * u], [hx - 14 * u, hy - 10 * u]], c2, 0);
+            p.ell(hx, hy - 35 * u, 16 * u, 4 * u, c2, 2 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "noodle") {
+            p.poly([[hx - 16 * u, hy - 36 * u], [hx + 16 * u, hy - 36 * u], [hx + 12 * u, hy + 6 * u], [hx - 12 * u, hy + 6 * u]], "#ffffff", 2.4 * u);
+            p.poly([[hx - 15 * u, hy - 24 * u], [hx + 15 * u, hy - 24 * u], [hx + 14 * u, hy - 12 * u], [hx - 14 * u, hy - 12 * u]], "#e8483f", 0);
+            p.ell(hx, hy - 37 * u, 17 * u, 4 * u, "#f2c14e", 2 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "nugbox") {
+            p.poly([[hx - 20 * u, hy - 50 * u], [hx + 20 * u, hy - 50 * u], [hx + 20 * u, hy + 6 * u], [hx - 20 * u, hy + 6 * u]], "#f2a02c", 2.4 * u);
+            p.poly([[hx - 20 * u, hy - 38 * u], [hx + 20 * u, hy - 38 * u], [hx + 20 * u, hy - 26 * u], [hx - 20 * u, hy - 26 * u]], "#2a9d8f", 0);
+            for (const [a2, b2] of [[-8, -12], [6, -14], [-1, -6]]) p.ell(hx + a2 * u, hy + b2 * u, 6 * u, 4.5 * u, "#e0a24a", 1.4 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "qchips") {
+            p.poly([[hx - 18 * u, hy - 44 * u], [hx + 18 * u, hy - 44 * u], [hx + 20 * u, hy + 6 * u], [hx - 20 * u, hy + 6 * u]], "#c39be0", 2.4 * u);
+            p.poly([[hx - 18.5 * u, hy - 32 * u], [hx + 18.5 * u, hy - 32 * u], [hx + 19 * u, hy - 22 * u], [hx - 19 * u, hy - 22 * u]], "#2a1630", 0);
+            p.ell(hx, hy - 10 * u, 9 * u, 6 * u, "#f2c14e", 1.6 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "noodfork") {
+            p.band([[hx, hy + 4 * u], [hx + 2 * u, hy - 40 * u]], "#c9ccd2", 3 * u, 1.2 * u, "round");
+            for (const k of [-4, 0, 4]) p.stroke([[hx + 2 * u + k * u, hy - 40 * u], [hx + 2 * u + k * u, hy - 50 * u]], 1.6 * u, "#c9ccd2");
+            for (const k of [-6, 0, 6]) p.stroke([[hx + 2 * u + k * u, hy - 50 * u], [hx + 2 * u + k * 1.4 * u, hy - 30 * u]], 2.2 * u, "#f2c14e");
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "spoonv") {
+            p.band([[hx, hy + 4 * u], [hx + 2 * u, hy - 40 * u]], "#c9ccd2", 3 * u, 1.2 * u, "round");
+            p.ell(hx + 2 * u, hy - 47 * u, 8 * u, 6 * u, "#c9ccd2", 1.6 * u);
+            p.ell(hx + 2 * u, hy - 48 * u, 6 * u, 4 * u, "#f4ecd8", 0);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "chip1") {
+            p.ell(hx + 2 * u, hy - 12 * u, 9 * u, 7 * u, "#f2c14e", 1.8 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "nug1") {
+            p.ell(hx + 2 * u, hy - 12 * u, 10 * u, 7 * u, "#e0a24a", 1.8 * u);
+            p.dot(hx, hy, 5.5 * u);
         } else if (prop === "jerky") {
             p.poly([[hx - 4 * u, hy - 40 * u], [hx + 6 * u, hy - 40 * u], [hx + 9 * u, hy - 66 * u], [hx - 1 * u, hy - 68 * u]], "#8a4a2a", 2.2 * u);
             p.poly([[hx - 17 * u, hy - 44 * u], [hx + 17 * u, hy - 44 * u], [hx + 18 * u, hy + 8 * u], [hx - 18 * u, hy + 8 * u]], "#c0392b", 2.4 * u);

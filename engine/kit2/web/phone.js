@@ -17,7 +17,7 @@ const ICONS = {
   banana: ['bag', '#ffd84a', '#7a5532'], avocado: ['jar', '#56a85e', '#3f8f4f'], scheese: ['pouch', '#ffffff', '#f2c14e'], bread: ['box', '#e9c46a', '#c98a4a'], pasta: ['box', '#f2c14e', '#2f6fb3'],
   pudding: ['cup', '#ffffff', '#7a4a2f'], cake: ['box', '#f8bbd0', '#ffffff'], dates: ['box', '#7a3b1f', '#f2c14e'], baklava: ['box', '#7cc36a', '#d9a05a'], mallow: ['bag', '#ffffff', '#f06ea9'],
   kombucha: ['bottle', '#f2a02c', '#56a85e'], cookie: ['box', '#c98a4a', '#7a3b1f'], soda2: ['can', '#4f8fd6', '#ffffff'],
-  kefir: ['bottle', '#ffffff', '#c39be0'], kimchi: ['jar', '#e8483f', '#56a85e'], sardine: ['can', '#9fb4c7', '#e8483f'],
+  cereal: ['box', '#4f8fd6', '#ffd24a'], cerealz: ['box', '#ffffff', '#e8483f'], cereal2: ['box', '#f2c14e', '#7a3b1f'], cereal3: ['box', '#7a3b1f', '#f2c14e'], noodle: ['cup', '#ffffff', '#e8483f'], noodle2: ['cup', '#f2c14e', '#e8483f'], soupc: ['can', '#ffffff', '#e8483f'], soupc2: ['can', '#e8483f', '#ffffff'], qchips: ['bag', '#c39be0', '#2a1630'], pchips: ['bag', '#4f8fd6', '#f2c14e'], pint: ['tub', '#6b3e22', '#f4f1ea'], pintq: ['tub', '#ffffff', '#4f8fd6'], pint2: ['tub', '#f8bbd0', '#ffffff'], pint3: ['tub', '#ffffff', '#e8483f'], nug: ['box', '#f2a02c', '#4f8fd6'], nugh: ['box', '#2a9d8f', '#ffffff'], nugb: ['box', '#e8483f', '#ffd24a'], nugc: ['box', '#c98a4a', '#2a9d8f'], kefir: ['bottle', '#ffffff', '#c39be0'], kimchi: ['jar', '#e8483f', '#56a85e'], sardine: ['can', '#9fb4c7', '#e8483f'],
 };
 export function productIcon(g, kind, x, y, s = 1) {
   const [shape, c1, c2] = ICONS[kind] || ['box', '#cccccc', '#999999'];
