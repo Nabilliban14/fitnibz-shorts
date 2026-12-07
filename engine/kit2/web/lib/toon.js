@@ -1900,15 +1900,12 @@ export const bodyFront = (p, o, opts)=>{
             p.ell(hx, hy - 10 * u, 9 * u, 6 * u, "#f2c14e", 1.6 * u);
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "noodfork") {
-            p.band([[hx, hy + 4 * u], [hx + 2 * u, hy - 40 * u]], "#c9ccd2", 3 * u, 1.2 * u, "round");
-            for (const k of [-4, 0, 4]) p.stroke([[hx + 2 * u + k * u, hy - 40 * u], [hx + 2 * u + k * u, hy - 50 * u]], 1.6 * u, "#c9ccd2");
-            for (const k of [-6, 0, 6]) p.stroke([[hx + 2 * u + k * u, hy - 50 * u], [hx + 2 * u + k * 1.4 * u, hy - 30 * u]], 2.2 * u, "#f2c14e");
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            p.band([R(0, 4), R(2, -40)], "#c9ccd2", 3 * u, 1.2 * u, "round");
+            for (const k of [-4, 0, 4]) p.stroke([R(2 + k, -40), R(2 + k, -50)], 1.6 * u, "#c9ccd2");
+            for (const k of [-5, 0, 5]) { const t = R(2 + k, -48); p.stroke([t, [t[0] + k * 0.3 * u, t[1] + 20 * u]], 2.2 * u, "#f2c14e"); }
             p.dot(hx, hy, 5.5 * u);
-        } else if (prop === "spoonv") {
-            p.band([[hx, hy + 4 * u], [hx + 2 * u, hy - 40 * u]], "#c9ccd2", 3 * u, 1.2 * u, "round");
-            p.ell(hx + 2 * u, hy - 47 * u, 8 * u, 6 * u, "#c9ccd2", 1.6 * u);
-            p.ell(hx + 2 * u, hy - 48 * u, 6 * u, 4 * u, "#f4ecd8", 0);
-            p.dot(hx, hy, 5.5 * u);
+
         } else if (prop === "chip1") {
             p.ell(hx + 2 * u, hy - 12 * u, 9 * u, 7 * u, "#f2c14e", 1.8 * u);
             p.dot(hx, hy, 5.5 * u);
@@ -1939,15 +1936,18 @@ export const bodyFront = (p, o, opts)=>{
             p.poly([[hx, hy - 40 * u], [hx + 10 * u, hy - 26 * u], [hx, hy - 12 * u], [hx - 10 * u, hy - 26 * u]], "#e9b96a", 0);
             for (const [a2, b2] of [[-3, -28], [3, -22], [0, -34], [4, -30]]) p.ell(hx + a2 * u, hy + b2 * u, 2.4 * u, 2 * u, "#7cc36a", 0);
             p.dot(hx, hy, 5.5 * u);
-        } else if (prop === "spoon") {
-            p.band([[hx, hy + 4 * u], [hx + 2 * u, hy - 40 * u]], "#c9ccd2", 3 * u, 1.2 * u, "round");
-            p.ell(hx + 2 * u, hy - 47 * u, 8 * u, 6 * u, "#c9ccd2", 1.6 * u);
-            p.ell(hx + 2 * u, hy - 48 * u, 6 * u, 4 * u, "#7a4a2f", 0);
+        } else if (prop === "spoon" || prop === "spoonv") {
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            p.band([R(0, 4), R(2, -40)], "#c9ccd2", 3 * u, 1.2 * u, "round");
+            const b = R(2, -47), c = R(2, -48);
+            p.ell(b[0], b[1], 8 * u, 6 * u, "#c9ccd2", 1.6 * u);
+            p.ell(c[0], c[1], 6 * u, 4 * u, prop === "spoon" ? "#7a4a2f" : "#f4ecd8", 0);
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "fork") {
-            p.band([[hx, hy + 4 * u], [hx + 2 * u, hy - 40 * u]], "#c9ccd2", 3 * u, 1.2 * u, "round");
-            for (const k of [-4, 0, 4]) p.stroke([[hx + 2 * u + k * u, hy - 40 * u], [hx + 2 * u + k * u, hy - 50 * u]], 1.6 * u, "#c9ccd2");
-            p.ell(hx + 2 * u, hy - 50 * u, 7 * u, 5 * u, "#7cc36a", 1.6 * u);
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            p.band([R(0, 4), R(2, -40)], "#c9ccd2", 3 * u, 1.2 * u, "round");
+            for (const k of [-4, 0, 4]) p.stroke([R(2 + k, -40), R(2 + k, -50)], 1.6 * u, "#c9ccd2");
+            const c = R(2, -50); p.ell(c[0], c[1], 7 * u, 5 * u, "#7cc36a", 1.6 * u);
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "magnifier") {
             p.band([[hx, hy + 6 * u], [hx + 6 * u, hy - 22 * u]], "#5a3b2a", 4.5 * u, 1.4 * u, "round");

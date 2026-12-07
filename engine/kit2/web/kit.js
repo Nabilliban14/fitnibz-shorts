@@ -41,9 +41,11 @@ import { mouthAnchor } from './lib/toon.js';
 export const BITE = { fork: [2, -45], noodfork: [2, -45], spoon: [2, -47], spoonv: [2, -47], chip1: [2, -12], nug1: [2, -12], bar: [0, -40], mug: [-1, -26], cup: [0, -30], bagel: [0, -30], donut: [0, -18], icecream: [0, -19], baklava: [0, -40] };
 /** mouth position of a front card in metres relative to the card origin: { dx, dy, u } */
 export function mouthAt(o, op) { const m = mouthAnchor(o, op); return { dx: (m.x - 300) * 0.00216, dy: (975 - m.y) * 0.00216, u: m.u * 0.00216, card: m }; }
+/** EAT_ANG: utensils come in at an angle from the hand side (Nabil, Dec 7: "it should go at an angle, it looks weird going straight up"); pass it as op.propAng and draw the arm over the head (overHead: true) for the whole eating shot so nothing slips behind the head */
+export const EAT_ANG = -0.75;
 /** hand target (card units) for a bite cycle: k = 0 rest hand [dx, dy] in metres, k = 1 the prop's bite point exactly at the mouth */
-export function biteHand(o, op, k, rest, prop = op.prop) {
-  const m = mouthAnchor(o, op), b = BITE[prop] || [0, -30];
+export function biteHand(o, op, k, rest, prop = op.prop, ang = op.propAng || 0) {
+  const m = mouthAnchor(o, op), b0 = BITE[prop] || [0, -30], b = [b0[0] * Math.cos(ang) - b0[1] * Math.sin(ang), b0[0] * Math.sin(ang) + b0[1] * Math.cos(ang)];
   const at = [m.x - b[0] * m.u, m.y - b[1] * m.u], r = handAt(rest[0], rest[1]);
   return [r[0] + (at[0] - r[0]) * k, r[1] + (at[1] - r[1]) * k];
 }
