@@ -1,5 +1,5 @@
 // The Noodle Cup Intervention — shot plan (30 fps). Home at x 0, clinic at x 100.
-import { clamp01, smooth, easeOut, V, camKeys, blinkAt, jolt, handAt, biteK, chewing } from './kit.js';
+import { clamp01, smooth, easeOut, V, camKeys, blinkAt, jolt, handAt, biteK, chewing, biteHand, mouthAt } from './kit.js';
 export const TOTAL = 970;
 const JOE = { jacket: '#2a9d8f', pants: '#4a4f5c', boots: '#5a3b2a', hat: 'bald', hair: '#dedee3', skin: '#e0b088', build: 'stout', moustache: '#e6e6ea', glasses: true, collar: '#ffffff', buttons: true };
 const GMA = { jacket: '#9b7fd1', pants: '#4a4f5c', boots: '#7a4a2f', hat: 'hair', hair: '#dedee3', skin: '#c99067', glasses: true, collar: '#fff1d6' };
@@ -18,7 +18,8 @@ export function frameState(f) {
   const gma = (op, x, z = SEATZ) => st.actors.push({ id: 'gma', o: GMA, view: 'front', x, y: 0, z, blob: 0.4, op: { mode: 'sit', seat: SEAT, seed: 21, blink: blinkAt(f, 4), ...op } });
   const cam = (a, b, p0, p1, l, fov = 46) => camKeys([{ f: a, pos: p0, look: l, fov }, { f: b, pos: p1, look: l.clone(), fov }], f, 0);
   // noodle eating: fork from the cup to the mouth
-  const slurp = (bites) => { const k = biteK(f, bites, 6, 7, 7); return { k, op: { prop: 'noodfork', hands: [handAt(-0.12, 0.8), handAt(0.06 - 0.03 * k, 0.9 + 0.17 * k)], overHead: k > 0.05, expr: k > 0.6 ? 'shock' : chewing(f, bites) ? 'smile' : 'grin' } }; };
+  const JOP = { mode: 'sit', seat: SEAT, seed: 9, facing: 0 };
+  const slurp = (bites) => { const k = biteK(f, bites, 6, 7, 7); return { k, op: { prop: 'noodfork', hands: [handAt(-0.12, 0.8), biteHand(JOE, JOP, k, [0.08, 0.9], 'noodfork')], overHead: k > 0.05, expr: k > 0.6 ? 'shock' : chewing(f, bites) ? 'smile' : 'grin' } }; };
   switch (s.id) {
     case 1: // the doctor: watch your blood pressure
       st.cam = cam(0, 101, V(C + 0.1, 1.5, 3.2), V(C + 0.1, 1.49, 3.0), V(C + 0.1, 1.05, -1.0), 48);
@@ -39,9 +40,11 @@ export function frameState(f) {
     }
     case 5: { // "a light snack": drinks the broth
       st.cam = cam(379, 435, V(0.15, 1.47, 2.55), V(0.15, 1.46, 2.4), V(0.02, 1.05, -0.4), 45);
-      const up = smooth((f - 383) / 8) * (1 - smooth((f - 420) / 8));
-      const hx = 0.1 - 0.06 * up, hy = 0.82 + 0.33 * up;
-      st.cup = { p: [hx, hy - 0.06, SEATZ + 0.12], rz: 0.9 * up };
+      const up = smooth((f - 383) / 8) * (1 - smooth((f - 420) / 8)), m = mouthAt(JOE, JOP), rz = 0.6 * up;
+      // cup base sits low-right of the mouth; tilted so the rim's inner edge meets the lips; hand on the cup body
+      const base = [0.13 + (m.dx + 0.085 - 0.13) * up, T + (m.dy - 0.075 - T) * up];
+      st.cup = { p: [base[0], base[1], SEATZ + 0.1 + 0.05 * up], rz };
+      const hx = base[0] - Math.sin(rz) * 0.05, hy = base[1] + Math.cos(rz) * 0.05;
       joe({ expr: up > 0.6 ? 'shock' : 'grin', facing: 0, look: 0.2, hands: [handAt(-0.12, 0.8), handAt(hx, hy)], overHead: up > 0.05 });
       st.focus = st.cam.pos.distanceTo(V(0, 1.05, -0.5)); st.cInf = 5; break;
     }
@@ -61,7 +64,7 @@ export function frameState(f) {
     case 8: { // still noodles, still slurpable
       st.cam = cam(791, 867, V(0.15, 1.47, 2.6), V(0.15, 1.46, 2.45), V(0.02, 1.0, -0.4), 45);
       st.bowl = { p: [0, T, -0.15] }; const bites = [800, 836], k = biteK(f, bites, 6, 7, 7);
-      joe({ prop: 'noodfork', hands: [handAt(-0.12, 0.8), handAt(0.06 - 0.03 * k, 0.9 + 0.17 * k)], overHead: k > 0.05, expr: k > 0.6 ? 'shock' : chewing(f, bites) ? 'smile' : 'grin', facing: 0, look: 0.1 });
+      joe({ prop: 'noodfork', hands: [handAt(-0.12, 0.8), biteHand(JOE, JOP, k, [0.08, 0.9], 'noodfork')], overHead: k > 0.05, expr: k > 0.6 ? 'shock' : chewing(f, bites) ? 'smile' : 'grin', facing: 0, look: 0.1 });
       st.focus = st.cam.pos.distanceTo(V(0, 1.0, -0.4)); st.cInf = 5; st.flash = f < 796 ? 0.6 * (1 - (f - 791) / 5) : 0; break;
     }
     case 9: { // approves; asks if it comes in a cup (holds up the old cup)

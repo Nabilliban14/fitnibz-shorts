@@ -1225,6 +1225,15 @@ const footStroke = (p, a, b, w, col)=>{
         b
     ], w, col);
 };
+/** Mouth anchor of a front card in card design units (x right, y down; sole at 975) plus the unit u.
+ *  Use it to put a held food's bite point exactly at the mouth (see kit.js biteHand). */
+export const mouthAnchor = (o, opts = {})=>{
+    const { mode = "march", facing = 0, seed = 1 } = opts;
+    const Bd = BUILD[o.build ?? "adult"], H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975;
+    const torsoBot = mode === "sit" ? sole - (opts.seat ? opts.seat / 0.00216 : 0.2 * HH) : sole - Bd.legs * HH;
+    const chin = torsoBot - Bd.torso * HH, hc = chin - H.b;
+    return { x: 300 + 8 * u * facing, y: hc + 20 * u, u };
+};
 export const bodyFront = (p, o, opts)=>{
     const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);

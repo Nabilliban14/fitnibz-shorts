@@ -34,3 +34,16 @@ export function biteK(f, starts, up = 5, hold = 5, down = 6) {
 }
 /** chewing after a bite: true on alternate 3-frame beats for ~20 frames after each bite */
 export const chewing = (f, starts) => starts.some((s) => f - s >= 8 && f - s < 28 && Math.floor((f - s) / 3) % 2 === 0);
+
+// ---- eating / drinking contact (Nabil, Dec 7: "the fork goes past his mouth or behind his head") ----
+import { mouthAnchor } from './lib/toon.js';
+/** where each held prop's bite point / rim sits relative to the hand, in card u (x right, y down) */
+export const BITE = { fork: [2, -45], noodfork: [2, -45], spoon: [2, -47], spoonv: [2, -47], chip1: [2, -12], nug1: [2, -12], bar: [0, -40], mug: [-1, -26], cup: [0, -30], bagel: [0, -30], donut: [0, -18], icecream: [0, -19], baklava: [0, -40] };
+/** mouth position of a front card in metres relative to the card origin: { dx, dy, u } */
+export function mouthAt(o, op) { const m = mouthAnchor(o, op); return { dx: (m.x - 300) * 0.00216, dy: (975 - m.y) * 0.00216, u: m.u * 0.00216, card: m }; }
+/** hand target (card units) for a bite cycle: k = 0 rest hand [dx, dy] in metres, k = 1 the prop's bite point exactly at the mouth */
+export function biteHand(o, op, k, rest, prop = op.prop) {
+  const m = mouthAnchor(o, op), b = BITE[prop] || [0, -30];
+  const at = [m.x - b[0] * m.u, m.y - b[1] * m.u], r = handAt(rest[0], rest[1]);
+  return [r[0] + (at[0] - r[0]) * k, r[1] + (at[1] - r[1]) * k];
+}
