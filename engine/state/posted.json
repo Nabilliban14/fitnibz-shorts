@@ -290,7 +290,7 @@
   "postId": "5af0d49b-3438-4312-9302-e11597ab63b6",
   "voice": "Brady J",
   "video": "2026-12-08_0900_ray-cereal.mp4",
-  "status": "drafted, awaiting approval"
+  "status": "scheduled (approved \"post all\")"
  },
  {
   "date": "2026-12-08",
@@ -306,8 +306,9 @@
   "ig_location": "651478941569464",
   "postId": "856cdcc7-bc92-42f8-96ef-b3ce71da21e3",
   "voice": "Evan",
-  "video": "2026-12-08_1200_noodle-cup.mp4",
-  "status": "drafted, awaiting approval"
+  "video": "2026-12-08_1200_noodle-cup_v2.mp4",
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "aqOZGW5ZvBA"
  },
  {
   "date": "2026-12-08",
@@ -324,7 +325,8 @@
   "postId": "06f9496c-a83f-4e5d-840f-900cd70a44e5",
   "voice": "Mike",
   "video": "2026-12-08_1700_kev-chips.mp4",
-  "status": "drafted, awaiting approval"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "8udF-8GT5z8"
  },
  {
   "date": "2026-12-08",
@@ -341,7 +343,8 @@
   "postId": "0f2ee073-9994-4df7-bcdf-690a53289b79",
   "voice": "Brady J",
   "video": "2026-12-08_1900_freezer-aisle.mp4",
-  "status": "drafted, awaiting approval"
+  "status": "scheduled (approved \"post all\"); X draft left unpublished (not approved)",
+  "youtube": "Cd7D3j5KPmo"
  },
  {
   "date": "2026-12-08",
@@ -358,6 +361,6 @@
   "postId": "42d29f76-9536-46e8-9242-855fed72f46c",
   "voice": "Lauren",
   "video": "2026-12-08_2200_nugget-night.mp4",
-  "status": "drafted, awaiting approval"
+  "status": "scheduled (approved \"post all\")"
  }
 ]
