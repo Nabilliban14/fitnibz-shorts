@@ -380,7 +380,7 @@
   "ig_location": "140515962794149",
   "postId": "a4471fd3-872f-4ce5-9bb2-9923d022b42f",
   "video": "2026-12-09_0900_gerald-jealous.mp4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")"
  },
  {
   "date": "2026-12-09",
@@ -398,7 +398,8 @@
   "ig_location": "2430399500433474",
   "postId": "4a0d1893-98d6-4bc0-92a2-1bd889f27e3e",
   "video": "2026-12-09_1200_eating-air.mp4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "hS0S97E41H4"
  },
  {
   "date": "2026-12-09",
@@ -416,7 +417,8 @@
   "ig_location": "651478941569464",
   "postId": "239c84e7-139e-40b0-a257-435e29bf4b3a",
   "video": "2026-12-09_1700_candy-meeting.mp4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "57M3-UW7Hfk"
  },
  {
   "date": "2026-12-09",
@@ -434,7 +436,8 @@
   "ig_location": "140515962794149",
   "postId": "e3ed3e5e-c3d1-4286-b558-6b9dbe602e91",
   "video": "2026-12-09_1900_cookie-jar.mp4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\"); X scheduled (5 credits)",
+  "youtube": "RCaD3sEb-mo"
  },
  {
   "date": "2026-12-09",
@@ -452,6 +455,6 @@
   "ig_location": "2430399500433474",
   "postId": "bb0a152c-67b4-44c3-9f75-36497575015f",
   "video": "2026-12-09_2200_tiny-tank.mp4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")"
  }
 ]
