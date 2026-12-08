@@ -362,5 +362,96 @@
   "voice": "Lauren",
   "video": "2026-12-08_2200_nugget-night.mp4",
   "status": "scheduled (approved \"post all\")"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "09:00",
+  "niche": "gut",
+  "title": "Gerald Is Jealous",
+  "voice": "Lauren",
+  "music": [
+   "cute-lofi_pocketful-of-sugar",
+   "spooky-cute_mischief-box",
+   "cute-lofi_bunny-cloud-drift",
+   "toy-box_toybox-afternoon-a",
+   "sting_triumphant-tiny-fanfare-b",
+   "spooky-cute_moonlit-trinkets"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "a4471fd3-872f-4ce5-9bb2-9923d022b42f",
+  "video": "2026-12-09_0900_gerald-jealous.mp4",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "12:00",
+  "niche": "bulking",
+  "title": "Marcus Is Eating Air",
+  "voice": "Adam - Radio Announcer",
+  "music": [
+   "toy-box_toybox-afternoon-b",
+   "game-show_big-ta-da-a",
+   "cute-lofi_candy-sky-bounce",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_puffy-pop-parade"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "4a0d1893-98d6-4bc0-92a2-1bd889f27e3e",
+  "video": "2026-12-09_1200_eating-air.mp4",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "17:00",
+  "niche": "pcos",
+  "title": "The 3 PM Candy Bar Meeting",
+  "voice": "Lauren",
+  "music": [
+   "cute-lofi_tiny-tea-dreams",
+   "heist_midnight-misdirection",
+   "cute-lofi_sugar-cloud-groove",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_candy-sky-bounce"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "239c84e7-139e-40b0-a257-435e29bf4b3a",
+  "video": "2026-12-09_1700_candy-meeting.mp4",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "19:00",
+  "niche": "cutting",
+  "title": "Dana and the Cookie Jar",
+  "voice": "Brady J",
+  "music": [
+   "midnight-sneak_tiptoe-after-dark-b",
+   "spooky-cute_moonlit-jack-in-the-box",
+   "cute-lofi_sugar-cloud-afternoon",
+   "sting_triumphant-tiny-fanfare-a",
+   "spooky-cute_mischief-box"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "e3ed3e5e-c3d1-4286-b558-6b9dbe602e91",
+  "video": "2026-12-09_1900_cookie-jar.mp4",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "22:00",
+  "niche": "glp1",
+  "title": "Rosa's Tiny Tank",
+  "voice": "Lauren",
+  "music": [
+   "cozy-vlog_cozy-vlog-stroll",
+   "flashback_memory-drift",
+   "cute-lofi_puffy-pop-parade",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_pocketful-of-sugar"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "bb0a152c-67b4-44c3-9f75-36497575015f",
+  "video": "2026-12-09_2200_tiny-tank.mp4",
+  "status": "drafted, awaiting Nabil approval"
  }
 ]
