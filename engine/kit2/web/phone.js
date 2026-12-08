@@ -6,6 +6,11 @@ const ORANGE = '#ea580c', INKT = '#111827', GREY = '#6b7280';
 const POS = {};
 // ---------------- product icons ----------------
 const ICONS = {
+  olipop: ['can', '#3fb3a3', '#f6e7c8'], poppi: ['can', '#f06ea9', '#ffd24a'], sprite: ['can', '#56a85e', '#ffffff'], cola: ['can', '#d63a3a', '#ffffff'],
+  mwbar: ['bar', '#20243a', '#4f8fd6'], bbar: ['bar', '#f4ecd8', '#c0392b'], qbar: ['bar', '#3b3f52', '#f2c14e'], kitkat: ['bar', '#d63a3a', '#ffffff'],
+  ahoy: ['bag', '#2f6fb3', '#d9a05a'], oreo: ['bag', '#2f3f8f', '#ffffff'], qcookie: ['box', '#3b3f52', '#d9a05a'], llcookie: ['box', '#f2a02c', '#7a3b1f'],
+  nesq: ['bottle', '#ffd24a', '#7a4a2f'], fshake: ['bottle', '#ffffff', '#2f6fb3'], tmoo: ['bottle', '#f4f1ea', '#7a4a2f'], mmilk: ['bottle', '#2a1630', '#e8483f'],
+  krisp: ['box', '#4f8fd6', '#ffd24a'], pgran: ['bag', '#2a1630', '#e9c46a'], pegran: ['bag', '#f4ecd8', '#56a85e'], nvgran: ['bag', '#56a85e', '#e9c46a'],
   jerky: ['pouch', '#8a4a2a', '#f2c14e'], chips: ['bag', '#f2a02c', '#e8483f'], candy: ['bar', '#7a3b1f', '#e8483f'], cracker: ['box', '#f08a2c', '#ffd24a'],
   gummy: ['bag', '#f06ea9', '#ffd24a'], yogurt: ['cup', '#ffffff', '#5fb3a6'], cottage: ['tub', '#ffffff', '#4f8fd6'], tuna: ['pouch', '#9fb4c7', '#2f6fb3'],
   edamame: ['pod'], pb: ['jar', '#c98a4a', '#e8483f'], trail: ['bag', '#c9a36a', '#7a4a2f'], granola: ['box', '#e9c46a', '#7a4a2f'], bagel: ['bagel'],
