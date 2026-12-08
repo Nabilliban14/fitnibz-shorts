@@ -16,7 +16,7 @@ Work order: setup once → for each of the 5 videos do steps 1–7 → step 8 on
 - Check `engine/state/posted.json` so the story idea, characters' situation and music track aren't repeats of the last ~10 for that niche.
 
 ## 2. Script
-- Plan all five together first: at least 2 brand-new leads (new name + look), at least 2 app moments that are not just filters/sort (barcode scanner, product locator aisle, Nibz AI chat, price drop alerts, lists, recipes), and no callbacks to other videos — each short stands alone (RULES.md "Fresh casts").
+- Plan all five together first: at least 2 brand-new leads (new name + look), at least 2 app moments that are not just filters/sort (barcode scanner, product locator aisle, Nibz AI chat only; no price drop alerts, store reminders, lists or recipes yet), and no callbacks to other videos — each short stands alone (RULES.md "Fresh casts").
 - Fresh, original idea for the niche (see niche-guide.md). Follow the story rules (project `claude/story-rules.md` / RULES.md "Story"): like-for-like swaps (candy bar → high-protein candy bar, not Greek yogurt), and condition niches name the condition in the first line. ~70-80 words ≈ 30 s. Problem first, escalation, app moment with real filter wording, twist last line. Nutrition must make sense; no pork; no health promises.
 - Witty title (also the post's first line).
 
