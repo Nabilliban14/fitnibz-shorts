@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0, 'tools')
+from sfxlib import *
+for f in [111,230,324,411,750,815]: ONE.append((whoosh(0.35, True), F(f)))
+for f in [474,508,528,550,613]: ONE.append((tap(), F(f)))
+for f in [92,146,248,258,266,756,783,850]: ONE.append((pop() * 0.7, F(f)))
+for f in [207,290,359]: ONE.append((thump(60, 0.3), F(f)))
+ONE.append((ding(), F(690)))
+for f in [36, 70, 131, 176, 211, 768, 796]: ONE.append((pop() * 0.35, F(f)))
+ONE.append((whoosh(0.4, True, 500, 6000), F(877))); ONE.append((pop(), F(877 + 5))); ONE.append((sparkle(0.9, 8), F(877 + 12)))
+save()
