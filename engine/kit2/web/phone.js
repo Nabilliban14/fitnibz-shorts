@@ -22,6 +22,11 @@ const ICONS = {
   banana: ['bag', '#ffd84a', '#7a5532'], avocado: ['jar', '#56a85e', '#3f8f4f'], scheese: ['pouch', '#ffffff', '#f2c14e'], bread: ['box', '#e9c46a', '#c98a4a'], pasta: ['box', '#f2c14e', '#2f6fb3'],
   pudding: ['cup', '#ffffff', '#7a4a2f'], cake: ['box', '#f8bbd0', '#ffffff'], dates: ['box', '#7a3b1f', '#f2c14e'], baklava: ['box', '#7cc36a', '#d9a05a'], mallow: ['bag', '#ffffff', '#f06ea9'],
   kombucha: ['bottle', '#f2a02c', '#56a85e'], cookie: ['box', '#c98a4a', '#7a3b1f'], soda2: ['can', '#4f8fd6', '#ffffff'],
+  pintcc: ['tub', '#f7f3ea', '#2a1630'], brey: ['tub', '#6b3e22', '#ffffff'], brey2: ['tub', '#f4ecd8', '#6b3e22'], enl: ['tub', '#2a1630', '#f2c14e'],
+  nocow: ['bar', '#f4ecd8', '#56a85e'], wheybar: ['bar', '#2f6fb3', '#ffffff'], milkchoc: ['bar', '#6b3e22', '#e8483f'], honeybar: ['bar', '#e9c46a', '#7a4a2f'], cliff: ['bar', '#f2a02c', '#2a1630'],
+  pnut: ['jar', '#e8483f', '#f2c14e'], pnutu: ['jar', '#f4f1ea', '#2a9d8f'], pnutl: ['jar', '#f4f1ea', '#4f8fd6'], cashew: ['jar', '#f4f1ea', '#e9c46a'],
+  duds: ['box', '#f2c14e', '#7a3b1f'], czcar: ['box', '#2a1630', '#e9c46a'], czgum: ['bag', '#f06ea9', '#ffffff'], hzero: ['bag', '#3b2a24', '#c0c4cc'],
+  eggo: ['box', '#f2c14e', '#e8483f'], kodiak: ['box', '#7a4a2f', '#f4ecd8'], kodiak2: ['box', '#2a6f5a', '#f4ecd8'], waffle2: ['box', '#4f8fd6', '#f2c14e'],
   cereal: ['box', '#4f8fd6', '#ffd24a'], cerealz: ['box', '#ffffff', '#e8483f'], cereal2: ['box', '#f2c14e', '#7a3b1f'], cereal3: ['box', '#7a3b1f', '#f2c14e'], noodle: ['cup', '#ffffff', '#e8483f'], noodle2: ['cup', '#f2c14e', '#e8483f'], soupc: ['can', '#ffffff', '#e8483f'], soupc2: ['can', '#e8483f', '#ffffff'], qchips: ['bag', '#c39be0', '#2a1630'], pchips: ['bag', '#4f8fd6', '#f2c14e'], pint: ['tub', '#6b3e22', '#f4f1ea'], pintq: ['tub', '#ffffff', '#4f8fd6'], pint2: ['tub', '#f8bbd0', '#ffffff'], pint3: ['tub', '#ffffff', '#e8483f'], nug: ['box', '#f2a02c', '#4f8fd6'], nugh: ['box', '#2a9d8f', '#ffffff'], nugb: ['box', '#e8483f', '#ffd24a'], nugc: ['box', '#c98a4a', '#2a9d8f'], kefir: ['bottle', '#ffffff', '#c39be0'], kimchi: ['jar', '#e8483f', '#56a85e'], sardine: ['can', '#9fb4c7', '#e8483f'],
 };
 export function productIcon(g, kind, x, y, s = 1) {
@@ -45,9 +50,10 @@ export function productIcon(g, kind, x, y, s = 1) {
 }
 
 // ---------------- state from steps ----------------
+function screenAt(P, f) { let s = 'list'; for (const st of P.screens || []) { if (st.f > f) break; s = st.screen; } return s; }
 function stateAt(P, f) {
   const s = { filters: false, filtersF: -99, tab: 'Macros', tabF: -99, sel: {}, sort: null, sortF: -99, hi: null, sheet: null, sheetF: -99, verdictF: -99 };
-  for (const st of P.steps) {
+  for (const st of P.steps || []) {
     if (st.f > f) break;
     if ('filters' in st) { s.filters = st.filters; s.filtersF = st.f; }
     if (st.tab) { s.tab = st.tab; s.tabF = st.f; }
@@ -78,6 +84,103 @@ function chipFlow(g, x, y, w, labels, sel, f, prefix) {
     cx += cw + gap;
   }
   return cy + h;
+}
+
+
+// ---------------- extra screens (Dec 10): bottom tab bar, barcode scanner, Nibz chat, store/aisle row ----------------
+const NAV = ['Home', 'Search', 'Scan', 'Chat', 'You'];
+function navIcon(g, name, x, y, col) {
+  g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (name === 'Home') { g.beginPath(); g.moveTo(x - 16, y); g.lineTo(x, y - 15); g.lineTo(x + 16, y); g.moveTo(x - 12, y - 3); g.lineTo(x - 12, y + 14); g.lineTo(x + 12, y + 14); g.lineTo(x + 12, y - 3); g.stroke(); }
+  else if (name === 'Search') { g.beginPath(); g.arc(x - 3, y - 3, 11, 0, 7); g.moveTo(x + 5, y + 5); g.lineTo(x + 15, y + 15); g.stroke(); }
+  else if (name === 'Scan') { for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { g.beginPath(); g.moveTo(x + a * 15, y + b * 6); g.lineTo(x + a * 15, y + b * 15); g.lineTo(x + a * 6, y + b * 15); g.stroke(); } g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x + 9, y); g.stroke(); }
+  else if (name === 'Chat') { rr(g, x - 16, y - 13, 32, 22, 8); g.stroke(); g.beginPath(); g.moveTo(x - 6, y + 9); g.lineTo(x - 10, y + 16); g.lineTo(x + 1, y + 9); g.stroke(); }
+  else { g.beginPath(); g.arc(x, y - 6, 8, 0, 7); g.stroke(); g.beginPath(); g.arc(x, y + 16, 15, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  g.restore();
+}
+export function drawNav(g, sx, sy, sw, sh, active) {
+  const h = 118, y = sy + sh - h;
+  g.fillStyle = '#ffffff'; g.fillRect(sx, y, sw, h); g.fillStyle = '#f1e4d8'; g.fillRect(sx, y, sw, 2);
+  const cw = sw / NAV.length;
+  NAV.forEach((n, i) => { const cx = sx + cw * (i + 0.5), on = n === active, col = on ? ORANGE : '#9ca3af';
+    navIcon(g, n, cx, y + 40, col); g.fillStyle = col; g.font = '600 21px Manrope'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, cx, y + 80); g.textAlign = 'left';
+    POS['nav:' + n] = [cx, y + 48]; });
+  return y;
+}
+/** barcode scanner camera view (like BarcodeScannerModal): dark camera feed, frame corners, a barcode sliding in, scan line, hint text */
+export function drawScanner(g, sx, sy, sw, sh, f, C) {
+  const t = f - C.a, hit = f >= C.hit;
+  g.save(); g.beginPath(); g.rect(sx, sy, sw, sh); g.clip();
+  const gr = g.createLinearGradient(sx, sy, sx, sy + sh); gr.addColorStop(0, '#2b2f3a'); gr.addColorStop(0.5, '#3a3f4b'); gr.addColorStop(1, '#22252d'); g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
+  // blurred shelf feed
+  g.globalAlpha = 0.35; for (let r = 0; r < 5; r++) for (let i = 0; i < 6; i++) { g.fillStyle = ['#e8483f', '#4f8fd6', '#f2c14e', '#56a85e', '#f06ea9', '#f2a02c'][(i + r * 2) % 6]; rr(g, sx + 14 + i * 100 + (r % 2) * 30, sy + 210 + r * 170, 80, 120, 10); g.fill(); }
+  g.globalAlpha = 1;
+  // the product with its barcode drifting into the frame
+  const fw = 460, fh = 300, fx = sx + sw / 2 - fw / 2, fy = sy + 330;
+  const settle = easeOut(clamp01(t / 26)), px = sx + sw / 2 + (1 - settle) * 160, py = fy + fh / 2 + (1 - settle) * 90 + Math.sin(f * 0.3) * (hit ? 0 : 3);
+  g.save(); g.translate(px, py); g.rotate((1 - settle) * 0.25);
+  g.fillStyle = C.pack || '#f4ecd8'; rr(g, -260, -200, 520, 400, 24); g.fill(); g.lineWidth = 6; g.strokeStyle = PLUM; g.stroke();
+  g.fillStyle = C.band || '#56a85e'; g.fillRect(-260, -200 + 60, 520, 70);
+  g.fillStyle = '#ffffff'; rr(g, -170, -40, 340, 190, 14); g.fill(); g.lineWidth = 4; g.stroke();
+  g.fillStyle = '#111'; let bx = -145; for (let i = 0; i < 38; i++) { const w = [3, 6, 3, 9, 3, 4][(i * 7) % 6]; g.fillRect(bx, -20, w, 120); bx += w + 4; if (bx > 140) break; }
+  g.font = '600 22px Manrope'; g.textAlign = 'center'; g.fillText(C.code || '0 22 1 49 50 1 2 0 3 1', 0, 130); g.restore();
+  // dim outside the frame
+  g.fillStyle = 'rgba(0,0,0,0.42)'; g.fillRect(sx, sy, sw, fy - sy); g.fillRect(sx, fy + fh, sw, sy + sh - fy - fh); g.fillRect(sx, fy, fx - sx, fh); g.fillRect(fx + fw, fy, sx + sw - fx - fw, fh);
+  // corners (green flash on hit)
+  const cc = hit ? '#22c55e' : '#ffffff', L = 56; g.strokeStyle = cc; g.lineWidth = 9; g.lineCap = 'round';
+  for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const x = fx + a * fw, y = fy + b * fh, dx = a ? -1 : 1, dy = b ? -1 : 1; g.beginPath(); g.moveTo(x, y + dy * L); g.lineTo(x, y); g.lineTo(x + dx * L, y); g.stroke(); }
+  if (!hit && t > 10) { const ly = fy + 20 + ((t * 9) % (fh - 40)); g.strokeStyle = 'rgba(234,88,12,0.9)'; g.lineWidth = 4; g.beginPath(); g.moveTo(fx + 20, ly); g.lineTo(fx + fw - 20, ly); g.stroke(); }
+  if (hit) { const k = clamp01((f - C.hit) / 8); g.fillStyle = `rgba(34,197,94,${0.25 * (1 - k)})`; g.fillRect(fx, fy, fw, fh); }
+  // header + hint + type-the-code pill
+  g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.arc(sx + 70, sy + 120, 30, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(sx + 60, sy + 110); g.lineTo(sx + 80, sy + 130); g.moveTo(sx + 80, sy + 110); g.lineTo(sx + 60, sy + 130); g.stroke();
+  g.fillStyle = '#fff'; g.font = '700 32px Manrope'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('Scan a barcode', sx + 120, sy + 121);
+  g.textAlign = 'center'; g.font = '700 27px Manrope'; g.fillText('Line up the barcode inside the frame', sx + sw / 2, fy + fh + 50);
+  g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = '600 24px Manrope'; g.fillText('It scans automatically', sx + sw / 2, fy + fh + 90);
+  g.fillStyle = 'rgba(0,0,0,0.5)'; rr(g, sx + sw / 2 - 165, sy + sh - 120, 330, 64, 32); g.fill(); g.fillStyle = '#fff'; g.font = '700 24px Manrope'; g.fillText('Type the code instead', sx + sw / 2, sy + sh - 87);
+  g.textAlign = 'left'; g.restore();
+}
+/** Nibz chat screen (Chat tab): greeting, typed question, thinking dots, answer + product cards */
+export function drawChat(g, sx, sy, sw, sh, f, C) {
+  g.fillStyle = '#fffaf5'; g.fillRect(sx, sy + 70, sw, sh - 70);
+  g.drawImage(ICON, sx + 34, sy + 80, 64, 64); g.fillStyle = '#1f2937'; g.font = '700 36px Manrope'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('Nibz', sx + 112, sy + 112);
+  g.fillStyle = '#6b7280'; g.font = '600 22px Manrope'; g.fillText('Talk to Nibz about groceries', sx + 112, sy + 146);
+  g.fillStyle = '#f1e4d8'; g.fillRect(sx, sy + 176, sw, 2);
+  let y = sy + 210; const pad = 30;
+  const bubble = (text, me, k, size = 26) => { g.font = `600 ${size}px Manrope`; const lines = wrap(g, text, sw * 0.62); const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 48, h = lines.length * (size + 12) + 30;
+    const x = me ? sx + sw - pad - w : sx + pad; g.save(); g.globalAlpha = k; g.translate(0, (1 - k) * 20);
+    g.fillStyle = me ? ORANGE : '#ffffff'; rr(g, x, y, w, h, 26); g.fill(); if (!me) { g.lineWidth = 2; g.strokeStyle = '#fed7aa'; g.stroke(); }
+    g.fillStyle = me ? '#ffffff' : '#431407'; lines.forEach((l, i) => g.fillText(l, x + 24, y + 30 + i * (size + 12) + size / 2 - 8)); g.restore(); y += h + 18; };
+  bubble(C.greeting || 'Hi there', false, 1);
+  if (f >= C.sendF) bubble(C.text, true, easeOut((f - C.sendF) / 6));
+  if (f >= C.sendF + 6 && f < C.replyF) { g.fillStyle = '#ffffff'; rr(g, sx + pad, y, 150, 64, 26); g.fill(); g.lineWidth = 2; g.strokeStyle = '#fed7aa'; g.stroke();
+    for (let i = 0; i < 3; i++) { g.fillStyle = '#fb923c'; g.beginPath(); g.arc(sx + pad + 45 + i * 30, y + 32 - 6 * Math.max(0, Math.sin(f * 0.5 - i)), 8, 0, 7); g.fill(); } }
+  if (f >= C.replyF) { bubble(C.reply, false, easeOut((f - C.replyF) / 6));
+    (C.cards || []).forEach((c, i) => { const k = easeOut((f - C.replyF - 8 - i * 6) / 8); if (k <= 0) return; const x = sx + pad, w = sw - 2 * pad, h = 104;
+      g.save(); g.globalAlpha = k; g.translate((1 - k) * 30, 0); const hi = C.hiF && f >= C.hiF && i === 0;
+      g.fillStyle = hi ? '#fff7ed' : '#ffffff'; rr(g, x, y, w, h, 20); g.fill(); g.lineWidth = hi ? 5 : 3; g.strokeStyle = hi ? ORANGE : '#fed7aa'; g.stroke();
+      g.fillStyle = '#fff7ed'; rr(g, x + 14, y + 14, 76, 76, 14); g.fill(); productIcon(g, c.kind, x + 52, y + 52, 0.85);
+      g.fillStyle = '#431407'; g.font = '700 26px Manrope'; g.fillText(c.name, x + 106, y + 36); g.fillStyle = '#c2410c'; g.font = '600 22px Manrope'; g.fillText(c.sub, x + 106, y + 72);
+      g.fillStyle = ORANGE; g.font = '700 25px Manrope'; g.textAlign = 'right'; g.fillText(c.price || '', x + w - 20, y + 36); g.textAlign = 'left'; g.restore();
+      POS['card:' + c.name] = [x + w / 2, y + h / 2]; y += h + 14; }); }
+  // input bar (typing animation)
+  const iy = sy + sh - 120 - 96; g.fillStyle = '#ffffff'; rr(g, sx + 24, iy, sw - 48, 76, 38); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fed7aa'; g.stroke();
+  const typed = f >= C.typeA && f < C.sendF ? C.text.slice(0, Math.round(C.text.length * clamp01((f - C.typeA) / (C.typeB - C.typeA)))) : '';
+  g.font = '600 25px Manrope'; g.fillStyle = typed ? '#1f2937' : '#9ca3af'; g.fillText(typed || 'Talk to Nibz about groceries', sx + 54, iy + 39);
+  if (typed && (f % 16) < 9) { const cw = g.measureText(typed).width; g.fillStyle = ORANGE; g.fillRect(sx + 56 + cw, iy + 22, 3, 34); }
+  g.fillStyle = ORANGE; g.beginPath(); g.arc(sx + sw - 64, iy + 38, 28, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(sx + sw - 64, iy + 50); g.lineTo(sx + sw - 64, iy + 26); g.moveTo(sx + sw - 75, iy + 36); g.lineTo(sx + sw - 64, iy + 26); g.lineTo(sx + sw - 53, iy + 36); g.stroke();
+  POS.send = [sx + sw - 64, iy + 38]; POS.input = [sx + sw / 2, iy + 38];
+}
+function wrap(g, text, max) { const out = []; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
+/** store row under the verdict in the product sheet: store, distance, price, aisle (product locator) */
+function storeRow(g, x, y, w, D, f) {
+  const R = D.store; g.fillStyle = '#ffffff'; rr(g, x, y, w, 128, 20); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fed7aa'; g.stroke();
+  g.fillStyle = INKT; g.font = '700 28px Manrope'; g.textBaseline = 'middle'; g.fillText(R.name, x + 24, y + 34);
+  g.fillStyle = GREY; g.font = '600 22px Manrope'; g.fillText(R.addr, x + 24, y + 66);
+  const hi = R.hiF && f >= R.hiF ? clamp01((f - R.hiF) / 6) : 0;
+  if (hi) { g.fillStyle = `rgba(255,237,213,${hi})`; rr(g, x + 14, y + 82, g.measureText(R.aisle).width + 34, 38, 12); g.fill(); }
+  g.fillStyle = '#c2410c'; g.font = '700 24px Manrope'; g.fillText(R.aisle, x + 26, y + 102);
+  g.textAlign = 'right'; g.fillStyle = GREY; g.font = '600 22px Manrope'; g.fillText(R.dist, x + w - 24, y + 34); g.fillStyle = ORANGE; g.font = '700 30px Manrope'; g.fillText(R.price, x + w - 24, y + 72); g.textAlign = 'left';
+  POS.aisle = [x + 140, y + 102];
 }
 
 /** P: { f0, f1, y=250, time, steps, taps:[{f,id}], products, sortBar(bool), detail:{name,kind,sub,extra,verdict}, dietary, attributes, health, macroRows, chipsLabel(sel)->[] } */
@@ -116,8 +219,9 @@ export function drawPhone(g, f, P) {
     pills.forEach((p, i) => pill(g, 'sort:' + p, bx + 20 + i * (pwid + gp), y + 70, pwid, 50, p, S.sort === p, 21));
     y += 160;
   }
+  const scr = screenAt(P, f);
   // product rows: sort interpolation + filtered rows collapse
-  const prods = P.products, key = { Calories: 'cal', Protein: 'protein', Carbs: 'carbs', Fat: 'fat', Price: 'price' }[S.sort];
+  const prods = scr === 'list' ? (P.products || []) : [], key = { Calories: 'cal', Protein: 'protein', Carbs: 'carbs', Fat: 'fat', Price: 'price' }[S.sort];
   const order1 = key ? [...prods].sort((a, b) => (S.sort === 'Price' || S.sort === 'Carbs' ? a[key] - b[key] : b[key] - a[key])) : prods;
   const k = key ? smooth((f - S.sortF - 2) / 12) : 0;
   const wgt = (p) => { let w = 1; for (const id of p.fails || []) if (S.sel[id] !== undefined) w = Math.min(w, 1 - smooth((f - S.sel[id] - 2) / 10)); return w; };
@@ -137,6 +241,9 @@ export function drawPhone(g, f, P) {
     g.restore();
     POS['row:' + p.name] = [cx + (sw - 52) / 2, cy + 56];
   }
+  if (scr === 'scan') drawScanner(g, sx, sy, sw, sh, f, P.scan);
+  if (scr === 'chat') drawChat(g, sx, sy, sw, sh, f, P.chat);
+  if (P.nav && scr !== 'scan') drawNav(g, sx, sy, sw, sh, scr === 'chat' ? 'Chat' : scr === 'scan' ? 'Scan' : (P.navActive || 'Search'));
   // filters sheet
   const open = S.filters ? easeOut((f - S.filtersF) / 10) : 1 - smooth((f - S.filtersF) / 10);
   if (open > 0.001) {
@@ -184,14 +291,15 @@ export function drawPhone(g, f, P) {
   }
   // product sheet + verdict
   if (S.sheet) {
-    const D = P.detail, s = easeOut((f - S.sheetF) / 10), top = sy + sh - s * 470;
+    const D = P.detail, s = easeOut((f - S.sheetF) / 10), top = sy + sh - s * (D.store ? 620 : 470);
     g.fillStyle = `rgba(0,0,0,${0.25 * s})`; g.fillRect(sx, sy, sw, sh);
-    g.fillStyle = '#ffffff'; rr(g, sx, top, sw, 600, 44); g.fill();
+    g.fillStyle = '#ffffff'; rr(g, sx, top, sw, 760, 44); g.fill();
     g.fillStyle = '#d1d5db'; rr(g, sx + sw / 2 - 40, top + 18, 80, 10, 5); g.fill();
     productIcon(g, D.kind, sx + 90, top + 110, 1.15);
     g.fillStyle = INKT; g.font = '700 32px Manrope'; g.textBaseline = 'middle'; g.fillText(D.name, sx + 160, top + 92);
     g.fillStyle = GREY; g.font = '600 25px Manrope'; g.fillText(D.sub, sx + 160, top + 136);
     if (D.extra) { g.fillStyle = GREY; g.font = '600 25px Manrope'; g.fillText(D.extra, sx + 160, top + 172); }
+    if (D.store) storeRow(g, sx + 30, top + 360, sw - 60, D, f);
     if (f >= S.verdictF && S.verdictF > 0) {
       const a = backOut((f - S.verdictF) / 8, 1.8), bw2 = sw - 60;
       g.save(); g.translate(sx + sw / 2, top + 280); g.scale(a, a);

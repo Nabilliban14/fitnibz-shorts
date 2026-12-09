@@ -38,7 +38,7 @@ export const chewing = (f, starts) => starts.some((s) => f - s >= 8 && f - s < 2
 // ---- eating / drinking contact (Nabil, Dec 7: "the fork goes past his mouth or behind his head") ----
 import { mouthAnchor } from './lib/toon.js';
 /** where each held prop's bite point / rim sits relative to the hand, in card u (x right, y down) */
-export const BITE = { fork: [2, -45], noodfork: [2, -45], spoon: [2, -47], spoonv: [2, -47], chip1: [2, -12], nug1: [2, -12], bar: [0, -40], mug: [-1, -26], cup: [0, -30], bagel: [0, -30], donut: [0, -18], icecream: [0, -19], baklava: [0, -40], cola: [0, -40], olipop: [0, -40], mwbar: [0, -42], bbar: [0, -42], nesq: [0, -48], fshake: [0, -48], cookie: [2, -16], qcookie: [2, -16] };
+export const BITE = { fork: [2, -45], noodfork: [2, -45], spoon: [2, -47], spoonv: [2, -47], chip1: [2, -12], nug1: [2, -12], bar: [0, -40], mug: [-1, -26], cup: [0, -30], bagel: [0, -30], donut: [0, -18], icecream: [0, -19], baklava: [0, -40], cola: [0, -40], olipop: [0, -40], mwbar: [0, -42], bbar: [0, -42], nesq: [0, -48], fshake: [0, -48], cookie: [2, -16], qcookie: [2, -16], waffle: [0, -18], kwaffle: [0, -18], bar1: [0, -42], bar2: [0, -42], bar3: [0, -42], bar4: [0, -42], caramel: [1, -10], dud: [1, -10] };
 /** mouth position of a front card in metres relative to the card origin: { dx, dy, u } */
 export function mouthAt(o, op) { const m = mouthAnchor(o, op); return { dx: (m.x - 300) * 0.00216, dy: (975 - m.y) * 0.00216, u: m.u * 0.00216, card: m }; }
 /** EAT_ANG: utensils come in at an angle from the hand side (Nabil, Dec 7: "it should go at an angle, it looks weird going straight up"); pass it as op.propAng and draw the arm over the head (overHead: true) for the whole eating shot so nothing slips behind the head */
