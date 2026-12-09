@@ -1,22 +1,42 @@
 {
-  "rotation": [
+  "_how": "Every day = 1 cutting + 1 bulking (always) + 3 niches taken in order from pool (pool_next advances by 3; wrap around). Never two of the same niche back to back across days. At least 1 (max 2) of the 5 videos uses a signature format from formats (format_next advances per use); no format repeats within 7 days. Nabil, Dec 9.",
+  "daily_fixed": [
     "cutting",
-    "bulking",
-    "glp1",
-    "vegan",
-    "diabetes",
+    "bulking"
+  ],
+  "pool": [
     "heart",
-    "keto",
-    "cutting",
-    "halal",
-    "gut",
-    "bulking",
-    "pcos"
-  ],
-  "weekly_extras": [
+    "dairy-free",
+    "glp1",
+    "mediterranean",
+    "nut-allergy",
+    "pcos",
     "gluten-free",
-    "budget"
+    "kosher",
+    "gut",
+    "budget",
+    "acid-reflux",
+    "diabetes",
+    "pescatarian",
+    "halal",
+    "ibs",
+    "vegan",
+    "iron",
+    "keto"
   ],
+  "pool_next": 1,
+  "formats": [
+    "wild-doc",
+    "standoff",
+    "road-trip",
+    "heist",
+    "courtroom",
+    "game-show",
+    "noir-detective",
+    "sports-commentary",
+    "time-loop"
+  ],
+  "format_next": 0,
   "next": 8,
   "slots": {
     "2026-12-05": {
