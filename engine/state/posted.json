@@ -472,7 +472,7 @@
   "ig_location": "651478941569464",
   "postId": "84a6dad4-c9b7-49b1-8ee6-1c1665c532af",
   "video": "2026-12-10_0900_jules-scan.mp4",
-  "status": "drafted, awaiting approval (TikTok+IG)"
+  "status": "scheduled (approved \"post all\")"
  },
  {
   "date": "2026-12-10",
@@ -490,7 +490,8 @@
   "ig_location": "2430399500433474",
   "postId": "859842ca-758a-42e8-8e43-cc5014fdf729",
   "video": "2026-12-10_1200_carton.mp4",
-  "status": "drafted, awaiting approval (TikTok+IG+YouTube)"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "yHHgT6MF1Ig"
  },
  {
   "date": "2026-12-10",
@@ -508,7 +509,8 @@
   "ig_location": "140515962794149",
   "postId": "41dc57a8-2db8-45a2-bde3-cee0a4840246",
   "video": "2026-12-10_1700_aisle-nine.mp4",
-  "status": "drafted, awaiting approval (TikTok+IG+YouTube)"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "cIex0DZasyU"
  },
  {
   "date": "2026-12-10",
@@ -525,7 +527,8 @@
   "ig_location": "651478941569464",
   "postId": "15e93633-9c6b-4977-b25a-1a966f34c3f2",
   "video": "2026-12-10_1900_movie-night.mp4",
-  "status": "drafted, awaiting approval (TikTok+IG+YouTube+X)"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "31yHeeJOGgw"
  },
  {
   "date": "2026-12-10",
@@ -542,6 +545,6 @@
   "ig_location": "2430399500433474",
   "postId": "4d68485d-b133-46bf-a0c3-4dabbd31dfe1",
   "video": "2026-12-10_2200_waffles.mp4",
-  "status": "drafted, awaiting approval (TikTok+IG)"
+  "status": "scheduled (approved \"post all\")"
  }
 ]
