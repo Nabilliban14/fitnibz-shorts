@@ -456,5 +456,92 @@
   "postId": "bb0a152c-67b4-44c3-9f75-36497575015f",
   "video": "2026-12-09_2200_tiny-tank.mp4",
   "status": "scheduled (approved \"post all\")"
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "09:00",
+  "niche": "vegan",
+  "title": "Jules Reads Every Label",
+  "voice": "Lauren",
+  "music": [
+   "cute-lofi_sugar-cloud-groove",
+   "toy-box_toybox-afternoon-a",
+   "sting_triumphant-tiny-fanfare-b",
+   "safari_savanna-sunrise"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "84a6dad4-c9b7-49b1-8ee6-1c1665c532af",
+  "video": "2026-12-10_0900_jules-scan.mp4",
+  "status": "drafted, awaiting approval (TikTok+IG)"
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "12:00",
+  "niche": "diabetes",
+  "title": "Cookies and Cream Got Replaced",
+  "voice": "Brady J",
+  "music": [
+   "spooky-cute_moonlit-trinkets",
+   "cozy-vlog_cozy-vlog-stroll",
+   "sting_triumphant-tiny-fanfare-b",
+   "flashback_memory-haze",
+   "cute-lofi_sugar-cloud-afternoon"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "859842ca-758a-42e8-8e43-cc5014fdf729",
+  "video": "2026-12-10_1200_carton.mp4",
+  "status": "drafted, awaiting approval (TikTok+IG+YouTube)"
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "17:00",
+  "niche": "heart",
+  "title": "Walt Found Aisle 9",
+  "voice": "Evan",
+  "music": [
+   "cozy-vlog_cozy-vlog-stroll",
+   "nature-doc_great-tiny-wonder",
+   "cute-lofi_bunny-cloud-drift",
+   "sting_triumphant-tiny-fanfare-a",
+   "toy-box_toybox-afternoon-b"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "41dc57a8-2db8-45a2-bde3-cee0a4840246",
+  "video": "2026-12-10_1700_aisle-nine.mp4",
+  "status": "drafted, awaiting approval (TikTok+IG+YouTube)"
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "19:00",
+  "niche": "keto",
+  "title": "Kev Brought His Own Candy",
+  "voice": "Mike",
+  "music": [
+   "game-show_big-ta-da-b",
+   "heist_midnight-misdirection",
+   "sting_triumphant-tiny-fanfare-b",
+   "spooky-cute_mischief-box"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "15e93633-9c6b-4977-b25a-1a966f34c3f2",
+  "video": "2026-12-10_1900_movie-night.mp4",
+  "status": "drafted, awaiting approval (TikTok+IG+YouTube+X)"
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "22:00",
+  "niche": "cutting",
+  "title": "Dana vs. the Toaster",
+  "voice": "Brady J",
+  "music": [
+   "midnight-sneak_tiptoe-after-dark-a",
+   "heist_sneak-and-sting",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_puffy-pop-parade"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "4d68485d-b133-46bf-a0c3-4dabbd31dfe1",
+  "video": "2026-12-10_2200_waffles.mp4",
+  "status": "drafted, awaiting approval (TikTok+IG)"
  }
 ]
