@@ -42,7 +42,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 1,
+  "pool_next": 5,
   "formats": [
     "wild-doc",
     "standoff",
@@ -54,7 +54,7 @@
     "sports-commentary",
     "time-loop"
   ],
-  "format_next": 0,
+  "format_next": 1,
   "next": 8,
   "slots": {
     "2026-12-05": {
@@ -98,6 +98,19 @@
       "17:00": "heart",
       "19:00": "keto",
       "22:00": "cutting"
+    },
+    "2026-12-11": {
+      "09:00": "mediterranean",
+      "12:00": "cutting",
+      "17:00": "bulking",
+      "19:00": "high-fiber",
+      "22:00": "dairy-free"
     }
-  }
+  },
+  "format_log": {
+    "2026-12-11": {
+      "09:00": "wild-doc"
+    }
+  },
+  "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09)."
 }
