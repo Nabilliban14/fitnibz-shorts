@@ -1906,7 +1906,7 @@ export const bodyFront = (p, o, opts)=>{
             for (const k of [-5, 0, 5]) { const t = R(2 + k, -48); p.stroke([t, [t[0] + k * 0.3 * u, t[1] + 20 * u]], 2.2 * u, "#f2c14e"); }
             p.dot(hx, hy, 5.5 * u);
 
-        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud"].includes(prop)) {
+        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip"].includes(prop)) {
             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
             const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
             const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"] }[prop] || ["#e0a24a", "#6b3e22"];
@@ -1928,6 +1928,18 @@ export const bodyFront = (p, o, opts)=>{
                 Q([[-12, -30], [12, -30], [12, -4], [-12, -4]], body, 2.2 * u);
                 for (const k of [-6, 0, 6]) { p.band([R(k, -29), R(k, -5)], line, 1.6 * u, 0, "round"); }
                 for (const k of [-24, -17, -10]) { p.band([R(-11, k), R(11, k)], line, 1.6 * u, 0, "round"); }
+            } else if (prop === "brownie" || prop === "pbrown") {
+                const body = prop === "pbrown" ? "#8a5a36" : "#4a2a18", top = prop === "pbrown" ? "#5a3420" : "#6b3e22";
+                Q([[-12, -26], [12, -26], [12, -2], [-12, -2]], body, 2.2 * u);
+                Q([[-12, -26], [12, -26], [12, -20], [-12, -20]], top, 0);
+                if (prop === "pbrown") { for (const k of [-15, -9]) p.band([R(-10, k), R(10, k - 2)], "#f4ecd8", 1.6 * u, 0, "round"); }
+                else { for (const [a2, b2] of [[-5, -14], [4, -9], [-2, -7], [6, -17]]) { const c = R(a2, b2); p.ell(c[0], c[1], 1.8 * u, 1.4 * u, "#2a1610", 0); } }
+            } else if (prop === "crisp") {
+                Q([[-11, -24], [11, -24], [11, -2], [-11, -2]], "#e3b96a", 2 * u);
+                for (const [a2, b2] of [[-5, -18], [3, -18], [-5, -9], [3, -9], [-1, -13.5]]) { const c = R(a2, b2); p.ell(c[0], c[1], 1.6 * u, 1.6 * u, "#b07a34", 0); }
+            } else if (prop === "nchip") {
+                const c = R(1, -12); p.ell(c[0], c[1], 11 * u, 8 * u, "#ff7a1a", 1.8 * u);
+                for (const [a2, b2] of [[-4, -2], [3, 2], [0, -4]]) p.ell(c[0] + a2 * u, c[1] + b2 * u, 1.6 * u, 1.2 * u, "#ffb347", 0);
             } else if (prop === "caramel" || prop === "dud") {
                 const c = R(1, -10); p.ell(c[0], c[1], 9 * u, 7 * u, prop === "dud" ? "#6b3e22" : "#d9a05a", 1.8 * u);
                 if (prop === "caramel") { const d = R(-1, -12); p.ell(d[0], d[1], 1.6 * u, 1.2 * u, "#ffffff", 0); }

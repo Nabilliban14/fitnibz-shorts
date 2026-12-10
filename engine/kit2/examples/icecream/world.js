@@ -1,0 +1,37 @@
+// Tessa vs. Ice Cream Night — freezer aisle (pints) at x 0, living room at night (couch facing +z) at x 100; hero pints.
+import * as THREE from 'three';
+import { scene, mat, flat, add, box } from './engine.js';
+import * as P from './paint.js';
+import { makeFreezer, HERO } from './freezerset.js';
+import { pint, pose } from './props.js';
+const aisle = makeFreezer(0, 'pints');
+const G = new THREE.Group(); G.position.set(100, 0, 0); scene.add(G);
+box(G, mat('#ffffff', P.plaster('#3d4a7a', 'mnwall')), -5, 0, -3.4, 10, 3, 0.2, 2.5, { cast: false });
+box(G, mat('#ffffff', P.plaster('#34406b', 'mnwall2')), -5.2, 0, -3.4, 0.2, 3, 8, 2.5, { cast: false });
+box(G, mat('#ffffff', P.plaster('#34406b', 'mnwall2')), 4.8, 0, -3.4, 0.2, 3, 8, 2.5, { cast: false });
+box(G, mat('#2b3158'), -5, 3.0, -3.4, 10, 0.1, 9, 0, { cast: false });
+box(G, mat('#ffffff', P.wood('#7d5a45', '#3b2a20', 'mnfloor')), -5, -0.1, -3.2, 10, 0.1, 8, 1.2, { cast: false });
+box(G, mat('#ffffff', P.carpet('#5a7ac2')), -2.0, 0, -2.0, 4.0, 0.008, 2.4, 1.5, { cast: false });
+box(G, mat('#2a2f52'), 1.6, 0.9, -3.2, 2.0, 1.5, 0.04, 0, { cast: false });
+add(G, new THREE.PlaneGeometry(1.8, 1.3), flat('#ffffff', P.cityNight()), 2.6, 1.65, -3.12, { cast: false, recv: false });
+const couch = mat('#2a9d8f');
+box(G, couch, -1.6, 0.12, -2.9, 3.2, 0.35, 0.9);
+box(G, couch, -1.6, 0.12, -3.1, 3.2, 0.95, 0.25);
+box(G, couch, -1.8, 0.12, -2.9, 0.22, 0.65, 0.9); box(G, couch, 1.58, 0.12, -2.9, 0.22, 0.65, 0.9);
+for (const x of [-1.15, 0, 1.15]) box(G, mat('#4fb8a8'), x - 0.5, 0.47, -2.88, 1.0, 0.04, 0.82);
+box(G, mat('#f2c14e'), -1.5, 0.5, -2.86, 0.4, 0.32, 0.12);
+for (const x of [-1.7, 1.6]) box(G, mat('#3b2a20'), x, 0, -2.2, 0.08, 0.12, 0.08);
+add(G, new THREE.CylinderGeometry(0.02, 0.02, 1.5, 8), mat('#2b2e36'), -2.4, 0.75, -2.8);
+add(G, new THREE.CylinderGeometry(0.18, 0.26, 0.32, 20, 1, true), flat('#ffd98a'), -2.4, 1.6, -2.8);
+add(G, new THREE.CylinderGeometry(0.2, 0.2, 0.02, 16), mat('#2b2e36'), -2.4, 0.01, -2.8);
+add(G, new THREE.PlaneGeometry(0.8, 0.55), mat('#ffffff', P.poster('#e8483f', '#1b2148', '#f2c14e')), -0.2, 1.85, -3.16, { cast: false });
+box(G, mat('#ffffff', P.wood('#a87a52', '#4a3020', 'mnct')), -1.0, 0.36, -1.55, 2.0, 0.05, 0.55, 0.8);
+for (const [x, z] of [[-0.95, -1.5], [0.9, -1.5], [-0.95, -1.06], [0.9, -1.06]]) box(G, mat('#4a3020'), x, 0, z, 0.05, 0.36, 0.05);
+add(G, new THREE.SphereGeometry(0.14, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat('#e8483f'), 0.55, 0.55, -1.3);
+for (let i = 0; i < 14; i++) add(G, new THREE.SphereGeometry(0.035, 8, 6), mat('#fff6dc'), 0.55 + 0.09 * Math.cos(i * 2.1) * (i % 3 ? 1 : 0.4), 0.56 + 0.02 * (i % 3), -1.3 + 0.09 * Math.sin(i * 2.1) * (i % 3 ? 1 : 0.4));
+const room = { group: G, light: { dir: [-0.6, 0.55, 0.45], tgt: [0, 0, -1.8], lit: [1.12, 0.9, 0.7], shade: [0.26, 0.29, 0.52], lift: [0.02, 0.02, 0.07], bg: '#1b2148', sat: 1.0, tint: '#d6cbe6' } };
+const P1 = pint('cdough'), P2 = pint('rroad'), P3 = pint('chcake'), SD = pint('sodel'), E1 = pint('cdough'), E2 = pint('rroad');
+scene.add(P1, P2, P3, SD, E1, E2);
+export const SETS = { aisle, room };
+export function setWorld(st) { aisle.update(st); for (const [o, k] of [[P1, 'p1'], [P2, 'p2'], [P3, 'p3'], [SD, 'sd'], [E1, 'e1'], [E2, 'e2']]) pose(o, st[k]?.p, st[k] || {}); }
+export { HERO };

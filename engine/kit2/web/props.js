@@ -18,8 +18,9 @@ export const panel = (key, base, band, badge, word = '', wc = '#ffffff', w = 256
 /** cereal box centred at its middle (so it can be held / tilted around the hand) */
 export function cerealBox(kind) {
   const g = new THREE.Group();
-  const [base, band, badge, word] = kind === 'zero' ? ['#ffffff', '#e8483f', '#f2a02c', 'ZERO'] : ['#4f8fd6', '#ffd24a', '#f7f1e1', 'FROSTED'];
-  const front = flat('#ffffff', panel('cb' + kind, base, band, badge, word, kind === 'zero' ? '#ffffff' : INK));
+  const K = { zero: ['#ffffff', '#e8483f', '#f2a02c', 'ZERO'], mallow: ['#f06ea9', '#ffffff', '#ffd24a', 'MALLOWS'], bran: ['#c9a36a', '#7a4a2f', '#f4ecd8', 'BRAN'], kashi: ['#7a3b1f', '#e8833a', '#f4ecd8', '10g'], flour: ['#ffffff', '#c9a36a', '#f4ecd8', 'FLOUR'] };
+  const [base, band, badge, word] = K[kind] || ['#4f8fd6', '#ffd24a', '#f7f1e1', 'FROSTED'];
+  const front = flat('#ffffff', panel('cb' + kind, base, band, badge, word, kind === 'zero' || kind === 'mallow' || kind === 'kashi' ? '#ffffff' : INK));
   const side = mat(base);
   add(g, new THREE.BoxGeometry(0.2, 0.3, 0.07), [side, side, mat(band), side, front, front], 0, 0, 0);
   return g;
@@ -42,8 +43,9 @@ export function cerealBowl(flakes = '#f2c14e') {
 /** ice-cream pint (origin at base centre) */
 export function pint(kind) {
   const g = new THREE.Group();
-  const [c1, c2, word] = kind === 'protein' ? ['#ffffff', '#4f8fd6', '40g'] : ['#6b3e22', '#f4f1ea', 'CHOC'];
-  const tex = ctex('pint' + kind, 512, 128, (q, w, h) => { q.fillStyle = c1; q.fillRect(0, 0, w, h); q.fillStyle = c2; q.fillRect(0, h * 0.3, w, h * 0.4); q.fillStyle = kind === 'protein' ? '#ffffff' : '#6b3e22'; q.font = 'bold 44px sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; for (const x of [0.125, 0.375, 0.625, 0.875]) q.fillText(word, w * x, h * 0.5 + 2); });
+  const K = { protein: ['#ffffff', '#4f8fd6', '40g'], sodel: ['#3b2a24', '#c39be0', 'DF'], cdough: ['#f4ecd8', '#c98a4a', 'DOUGH'], rroad: ['#6b3e22', '#f4ecd8', 'ROAD'], chcake: ['#fff1c9', '#e8483f', 'CHEESE'] };
+  const [c1, c2, word] = K[kind] || ['#6b3e22', '#f4f1ea', 'CHOC'];
+  const tex = ctex('pint' + kind, 512, 128, (q, w, h) => { q.fillStyle = c1; q.fillRect(0, 0, w, h); q.fillStyle = c2; q.fillRect(0, h * 0.3, w, h * 0.4); q.fillStyle = kind === 'protein' ? '#ffffff' : c1; q.font = word.length > 6 ? 'bold 26px sans-serif' : 'bold 44px sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; for (const x of [0.125, 0.375, 0.625, 0.875]) q.fillText(word, w * x, h * 0.5 + 2); });
   add(g, new THREE.CylinderGeometry(0.052, 0.045, 0.11, 24), [flat('#ffffff', tex), mat(c1), mat(c1)], 0, 0.055, 0);
   add(g, new THREE.CylinderGeometry(0.055, 0.055, 0.018, 24), mat(c2), 0, 0.118, 0);
   return g;
