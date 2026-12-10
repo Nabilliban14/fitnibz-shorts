@@ -546,5 +546,105 @@
   "postId": "4d68485d-b133-46bf-a0c3-4dabbd31dfe1",
   "video": "2026-12-10_2200_waffles.mp4",
   "status": "scheduled (approved \"post all\")"
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "09:00",
+  "niche": "mediterranean",
+  "format": "wild-doc",
+  "title": "The Wild Mediterranean",
+  "voice": "Romeo",
+  "lead": "Nico (new)",
+  "music": [
+   "safari_sunrise-over-the-savanna",
+   "nature-doc_great-tiny-wonder",
+   "cute-lofi_sugar-cloud-afternoon",
+   "sting_triumphant-tiny-fanfare-a",
+   "safari_savanna-sunrise"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "da86c46b-1bec-4468-8b19-b9218a20f8fb",
+  "video": "2026-12-11_0900_wild-med.mp4",
+  "app": "Tags → Dietary: Mediterranean",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "12:00",
+  "niche": "cutting",
+  "title": "His Roommate Stress-Bakes",
+  "voice": "Brady J",
+  "lead": "Andre (new)",
+  "music": [
+   "midnight-sneak_tiptoe-after-dark-b",
+   "heist_midnight-misdirection",
+   "cute-lofi_candy-sky-bounce",
+   "sting_triumphant-tiny-fanfare-b",
+   "spooky-cute_moonlit-jack-in-the-box"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "3cf8f475-829a-4831-a8f8-1e0240b91bbe",
+  "video": "2026-12-11_1200_stress-bakes.mp4",
+  "app": "Goal Presets → Cutting, Sort → Protein",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "17:00",
+  "niche": "bulking",
+  "title": "Marcus Got Lost in H-E-B",
+  "voice": "Adam - Radio Announcer",
+  "lead": "Marcus",
+  "music": [
+   "game-show_big-ta-da-b",
+   "toy-box_toybox-afternoon-a",
+   "heist_sneak-and-sting",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_sugar-cloud-groove"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "039bcadd-42f8-48c8-b17f-ccc628182afc",
+  "video": "2026-12-11_1700_lost-heb.mp4",
+  "app": "Bulking preset + Sort Calories + product locator (Aisle 8 · A19)",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "19:00",
+  "niche": "high-fiber",
+  "title": "Her Cereal Has One Gram of Fiber",
+  "voice": "Liz",
+  "lead": "Rina (new)",
+  "music": [
+   "cute-lofi_puffy-pop-parade",
+   "toy-box_toybox-afternoon-a",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_bunny-cloud-drift"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "879688aa-a987-458f-944f-a78ef833b6ed",
+  "video": "2026-12-11_1900_one-gram.mp4",
+  "app": "Nibz chat",
+  "status": "drafted, awaiting approval (incl. X, 5 credits)"
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "22:00",
+  "niche": "dairy-free",
+  "title": "Tessa vs. Ice Cream Night",
+  "voice": "Lauren",
+  "lead": "Tessa (new)",
+  "music": [
+   "cute-lofi_tiny-tea-dreams",
+   "flashback_memory-haze",
+   "toy-box_toybox-afternoon-b",
+   "sting_triumphant-tiny-fanfare-b",
+   "spooky-cute_mischief-box"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "dda5f409-8c76-4eaf-bb5c-ee76746167da",
+  "video": "2026-12-11_2200_ice-cream-night.mp4",
+  "app": "Tags → Avoid allergens: Dairy, Dietary: Dairy-Free",
+  "status": "drafted, awaiting approval"
  }
 ]
