@@ -566,7 +566,7 @@
   "postId": "da86c46b-1bec-4468-8b19-b9218a20f8fb",
   "video": "2026-12-11_0900_wild-med_v2.mp4",
   "app": "Tags → Dietary: Mediterranean",
-  "status": "drafted, awaiting approval; v2 after Nabil audit notes (cart rails, stir spoon, held props, thieves reach, no squints)"
+  "status": "scheduled (approved \"post all\", v2)"
  },
  {
   "date": "2026-12-11",
@@ -586,7 +586,8 @@
   "postId": "3cf8f475-829a-4831-a8f8-1e0240b91bbe",
   "video": "2026-12-11_1200_stress-bakes_v2.mp4",
   "app": "Goal Presets → Cutting, Sort → Protein",
-  "status": "drafted, awaiting approval; v2 after Nabil audit notes (cart rails, stir spoon, held props, thieves reach, no squints)"
+  "status": "scheduled (approved \"post all\", v2)",
+  "youtube": "_5n4i269kW8"
  },
  {
   "date": "2026-12-11",
@@ -606,7 +607,8 @@
   "postId": "039bcadd-42f8-48c8-b17f-ccc628182afc",
   "video": "2026-12-11_1700_lost-heb_v2.mp4",
   "app": "Bulking preset + Sort Calories + product locator (Aisle 8 · A19)",
-  "status": "drafted, awaiting approval; v2 after Nabil audit notes (cart rails, stir spoon, held props, thieves reach, no squints)"
+  "status": "scheduled (approved \"post all\", v2)",
+  "youtube": "092MXc3GQhY"
  },
  {
   "date": "2026-12-11",
@@ -625,7 +627,8 @@
   "postId": "879688aa-a987-458f-944f-a78ef833b6ed",
   "video": "2026-12-11_1900_one-gram_v2.mp4",
   "app": "Nibz chat",
-  "status": "drafted, awaiting approval (incl. X, 5 credits); v2 after Nabil audit notes (cart rails, stir spoon, held props, thieves reach, no squints)"
+  "status": "scheduled (approved \"post all\", v2); X scheduled (5 credits)",
+  "youtube": "NQ-7Fx9_9ew"
  },
  {
   "date": "2026-12-11",
@@ -645,6 +648,6 @@
   "postId": "dda5f409-8c76-4eaf-bb5c-ee76746167da",
   "video": "2026-12-11_2200_ice-cream-night_v2.mp4",
   "app": "Tags → Avoid allergens: Dairy, Dietary: Dairy-Free",
-  "status": "drafted, awaiting approval; v2 after Nabil audit notes (cart rails, stir spoon, held props, thieves reach, no squints)"
+  "status": "scheduled (approved \"post all\", v2)"
  }
 ]
