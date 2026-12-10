@@ -14,12 +14,12 @@ export function frameState(f) {
   const s = shotAt(f);
   const st = { shot: s.id, set: 'aisle', actors: [], cInf: 0, focus: 3, kick: 0, flash: 0, tint: 0, cam: null, cartPos: [0.6, 3.5] };
   const nico = (op, x, z, extra = {}) => st.actors.push({ id: 'nico', o: NICO, view: 'front', x, y: 0, z, op: { mode: 'stand', seed: 8, blink: blinkAt(f, 4), ...op }, ...extra });
-  const pushHands = [handAt(-0.22, 0.97), handAt(0.22, 0.97)];
+  const pushHands = [handAt(-0.22, 0.91), handAt(0.22, 0.91)];
   const cut = (n = 5, a = 0.4) => (f < s.a + n ? a * (1 - (f - s.a) / n) : 0);
   const shelfCam = () => { st.hideSign = true; return camKeys([{ f: s.a, pos: V(0.55, 1.5, 0.35), look: V(-0.5, 1.1, -3.2), fov: 48 }, { f: s.b, pos: V(0.55, 1.5, 0.35), look: V(-0.55, 1.15, -3.2), fov: 48 }], f, 0); };
-  const read = (prop, a, b, react) => { const shelf = [-0.45, 1.27], face = [-0.3, 1.3];
+  const read = (prop, a, b, react) => { const shelf = [-0.45, 1.27], face = [-0.36, 1.12];
     const up = smooth((f - a - 3) / 10), dn = smooth((f - (b - 12)) / 9); const h = lerp2(lerp2(shelf, face, up), shelf, dn);
-    return { prop: f > a + 3 && f < b - 4 ? prop : null, hands: [handAt(0.13, 0.86), handAt(-h[0], h[1])], facing: 0.6, look: 0.4, expr: f > react ? 'shock' : 'neutral' }; };
+    return { overHead: true, prop: f > a + 3 && f < b - 4 ? prop : null, hands: [handAt(0.13, 0.86), handAt(-h[0], h[1])], facing: 0.6, look: 0.4, expr: f > react ? 'shock' : 'neutral' }; };
   switch (s.id) {
     case 1: { // in the snack aisle, a rare creature (static "telephoto" wide)
       const cz = -6.2 + 1.6 * smooth(f / 168);
@@ -71,9 +71,9 @@ export function frameState(f) {
     case 10: { // hummus: dips the crisp in an open tub and eats
       st.cam = camKeys([{ f: 1106, pos: V(0.1, 1.5, 0.6), look: V(0.0, 1.14, -3.0), fov: 47 }, { f: 1213, pos: V(0.1, 1.5, 0.45), look: V(0.0, 1.15, -3.0), fov: 46 }], f, 0);
       st.cartPos = [0.6, 3.5]; st.hideSign = true;
-      st.tub = [-0.2, 0.93, -1.9];
+      st.tub = [-0.2, 0.86, -1.97];
       const k = biteK(f, B10, 7, 4, 7), o = { mode: 'stand', seed: 8, prop: 'crisp', propAng: EAT_ANG };
-      nico({ prop: 'crisp', propAng: EAT_ANG, overHead: true, expr: k > 0.6 ? 'shock' : chewing(f, B10) ? 'smile' : 'grin', facing: 0, look: k < 0.2 ? -0.4 : 0, hands: [handAt(-0.2, 0.92), biteHand(NICO, o, k, [-0.12, 1.02], 'crisp', EAT_ANG)] }, 0.0, -2.0);
+      nico({ prop: 'crisp', propAng: EAT_ANG, overHead: true, expr: k > 0.6 ? 'shock' : chewing(f, B10) ? 'smile' : 'grin', facing: 0, look: k < 0.2 ? -0.4 : 0, hands: [handAt(-0.27, 0.9), biteHand(NICO, o, k, [-0.12, 1.02], 'crisp', EAT_ANG)] }, 0.0, -2.0);
       st.focus = st.cam.pos.distanceTo(V(0, 1.2, -2.0)); st.cInf = 4; st.flash = cut(); break;
     }
   }

@@ -31,7 +31,7 @@ export function frameState(f) {
     }
     case 3: { // the high fiber cereal tastes like the box
       st.cam = table(2.1, 1.95, 46, 0.25); st.bran = { p: [0.34, BOXY, BOXZ] }; st.bowlKind = 'B'; st.mound = 0.35;
-      const e = eat(B3); rina({ ...e, expr: f > 262 ? 'pained' : e.expr, headTilt: f > 262 ? 5 * Math.sin(f * 0.35) : 0 });
+      const e = eat(B3); rina({ ...e, expr: f > 262 ? 'nervous' : e.expr, headTilt: f > 262 ? 5 * Math.sin(f * 0.35) : 0 });
       st.focus = fz(); st.cInf = 4; st.flash = cut(); st.kick = jolt(f, 264, 5); break;
     }
     case 4: // phone: asks Nibz

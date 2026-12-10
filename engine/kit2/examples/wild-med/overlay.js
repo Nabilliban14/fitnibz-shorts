@@ -39,7 +39,7 @@ export function drawOverlay(g, f, st, proj) {
   if (st.shot === 1) lowerThird(g, f, 100, 168, 'THE MEDITERRANEAN EATER', 'Homo oliveus · snack aisle');
   if (st.shot === 2) { iconChip(g, f, 221, 300, 'OLIVE OIL', 'avocado', W / 2, 300, '#6b8f3a'); iconChip(g, f, 250, 300, 'FISH', 'salmon', W / 2, 430, '#2f6fb3'); iconChip(g, f, 264, 300, 'VEGETABLES', 'salad', W / 2, 560, '#56a85e'); }
   if (st.shot === 3) think(g, f, 335, 390, proj(0.0, 1.5, -2.02));
-  const hand = proj(KX - 0.3, 1.33, KZ + 0.1);
+  const hand = proj(KX - 0.36, 1.27, KZ); hand.x += 60; hand.y += 30;
   if (st.shot === 4) { if (f > 400 && f < 444) glow(g, f, { x: hand.x - 60, y: hand.y - 30 }, 'rgba(255,140,0,0.55)'); if (f >= 404) stamp(g, f, 404, 450, W / 2, 330, 'NEON ORANGE', { size: 100, fill: '#ff7a1a' }); }
   if (st.shot === 5) { if (f > 456 && f < 500) glow(g, f, { x: hand.x - 60, y: hand.y - 30 }, 'rgba(255,210,0,0.6)'); if (f >= 458) stamp(g, f, 458, 505, W / 2, 330, 'IT GLOWS', { size: 110, fill: '#ffd84a' }); }
   if (st.shot === 6) { sniff(g, f, proj(-0.55, 1.6, -2.9)); if (f >= 514) stamp(g, f, 514, 552, W / 2, 330, 'CIRCLES', { size: 100, fill: '#ffffff', box: '#6b8f3a' }); if (f >= 554) stamp(g, f, 554, 586, W / 2, 330, 'SNIFFS', { size: 100, fill: '#ffffff', box: '#6b8f3a' }); if (f >= 588) stamp(g, f, 588, 610, W / 2, 330, 'RETREATS', { size: 100, fill: '#ffffff', box: '#e8483f' }); }

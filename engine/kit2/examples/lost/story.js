@@ -11,7 +11,7 @@ export function frameState(f) {
   const s = shotAt(f);
   const st = { shot: s.id, set: 'aisle', actors: [], cInf: 0, focus: 3, kick: 0, flash: 0, tint: 0, cam: null, cartPos: [0.6, 3.5] };
   const put = (op, x, z, extra = {}) => st.actors.push({ id: 'marcus', o: MARCUS, view: 'front', x, y: 0, z, op: { mode: 'stand', seed: 4, blink: blinkAt(f, 3), ...op }, ...extra });
-  const pushHands = [handAt(-0.22, 0.97), handAt(0.22, 0.97)];
+  const pushHands = [handAt(-0.22, 0.91), handAt(0.22, 0.91)];
   const pusher = (cx, cz, op) => { st.cartPos = [cx, cz]; put({ hands: pushHands, ...op }, cx, cz - 0.62); };
   const aisleCam = (z0, fov = 48, x = 0.1) => camKeys([{ f: s.a, pos: V(x, 1.55, z0), look: V(0.1, 1.0, -3.0), fov }, { f: s.b, pos: V(x, 1.55, z0), look: V(0.1, 1.0, -3.0), fov }], f, 0);
   const cut = (n = 5, a = 0.45) => (f < s.a + n ? a * (1 - (f - s.a) / n) : 0);
@@ -40,14 +40,14 @@ export function frameState(f) {
       st.sign = 'PET FOOD  ·  21'; st.signCol = '#e8833a';
       const cz = -3.3 + 0.6 * smooth((f - 273) / 32);
       st.cam = aisleCam(0.6);
-      pusher(0.0, cz, { mode: 'stroll', phase: f / 30, expr: 'pained', facing: 0, look: 0, headTilt: 4 * Math.sin(f * 0.25) });
+      pusher(0.0, cz, { mode: 'stroll', phase: f / 30, expr: 'nervous', facing: 0, look: 0, headTilt: 4 * Math.sin(f * 0.25) });
       st.focus = st.cam.pos.distanceTo(V(0, 1.2, cz - 0.6)); st.cInf = 3; st.flash = cut(); break;
     }
     case 5: { // passed the bananas four times
       st.sign = 'PRODUCE  ·  1'; st.signCol = '#56a85e';
       const cz = -3.2 + 0.9 * smooth((f - 306) / 84);
       st.cam = aisleCam(0.7);
-      pusher(0.0, cz, { mode: 'stroll', phase: f / 30, expr: f > 350 ? 'dazed' : 'pained', facing: 0, look: 0 });
+      pusher(0.0, cz, { mode: 'stroll', phase: f / 30, expr: f > 350 ? 'dazed' : 'nervous', facing: 0, look: 0 });
       st.focus = st.cam.pos.distanceTo(V(0, 1.2, cz - 0.6)); st.cInf = 3; st.flash = cut(); st.kick = jolt(f, 372, 5); break;
     }
     case 6: // phone

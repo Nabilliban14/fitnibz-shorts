@@ -191,6 +191,8 @@ export function makeAisle(ox = 0) {
   const wire = mat('#c9ccd2');
   box(cart, wire, -0.28, 0.45, -0.4, 0.56, 0.04, 0.8); box(cart, wire, -0.28, 0.45, -0.4, 0.04, 0.4, 0.8); box(cart, wire, 0.24, 0.45, -0.4, 0.04, 0.4, 0.8); box(cart, wire, -0.28, 0.45, -0.42, 0.56, 0.4, 0.04); box(cart, wire, -0.28, 0.45, 0.38, 0.56, 0.4, 0.04);
   box(cart, mat('#e8483f'), -0.3, 0.95, 0.45, 0.6, 0.05, 0.05);
+  // handle rails: join the handle to the basket's rear top corners (Nabil, Dec 10: "cart handles should be connected to cart")
+  for (const x of [-0.27, 0.27]) { add(cart, new THREE.BoxGeometry(0.03, 0.03, 0.16), wire, x, 0.9, 0.42, { rx: -0.6 }); add(cart, new THREE.BoxGeometry(0.03, 0.12, 0.03), wire, x, 0.91, 0.47); }
   for (const [x, z] of [[-0.24, -0.35], [0.24, -0.35], [-0.24, 0.35], [0.24, 0.35]]) { box(cart, mat('#4a4f5c'), x - 0.015, 0.08, z - 0.015, 0.03, 0.37, 0.03); add(cart, new THREE.CylinderGeometry(0.05, 0.05, 0.03, 12), mat('#22252b'), x, 0.05, z, { rz: Math.PI / 2 }); }
   const L = { dir: [-0.35, 0.9, 0.4], tgt: [0, 0, -2], lit: [1.44, 1.42, 1.36], shade: [0.62, 0.62, 0.82], lift: [0.03, 0.035, 0.06], bg: '#dfe9e2', sat: 1.08, tint: '#ffffff' };
   return { group: G, light: L, cart, update() {} };

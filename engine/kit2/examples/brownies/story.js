@@ -16,7 +16,7 @@ export function frameState(f) {
   const st = { shot: s.id, set: 'night', food: [], actors: [], cInf: 0, focus: 3, kick: 0, flash: 0, tint: 0, cam: null, f, eaten: 0, steam: false, bowl: null };
   const andre = (op, x = AX) => st.actors.push({ id: 'andre', o: ANDRE, view: 'front', x, y: 0, z: AZ, op: { mode: 'stand', seed: 5, blink: blinkAt(f, 2), ...op } });
   const roomie = (op, x = RX) => st.actors.push({ id: 'roomie', o: ROOMIE, view: 'front', x, y: 0, z: RZ, op: { mode: 'stand', seed: 9, blink: blinkAt(f, 4), ...op } });
-  const stir = (x = RX, fast = 1) => { st.bowl = [x - 0.2, 0.93, RZ + 0.12]; const a = f * 0.45 * fast; return { prop: 'spoonv', propAng: Math.PI, hands: [handAt(-0.2, 0.98), handAt(-0.2 + 0.04 * Math.cos(a), 1.17 + 0.015 * Math.sin(a))] }; };
+  const stir = (x = RX, fast = 1) => { st.bowl = [x - 0.2, 0.93, RZ + 0.04]; const a = f * 0.45 * fast; st.stirA = a; return { prop: null, hands: [handAt(-0.2, 0.97), handAt(-0.2 + 0.0696 * Math.cos(a), 0.93 + 0.255)] }; };
   const bite = (bites, prop) => { const k = biteK(f, bites, 6, 5, 6), o = { mode: 'stand', seed: 5, prop, propAng: EAT_ANG };
     return { prop, propAng: EAT_ANG, overHead: true, hands: [handAt(-0.14, 0.86), biteHand(ANDRE, o, k, [0.2, 1.0], prop, EAT_ANG)], expr: k > 0.6 ? 'shock' : chewing(f, bites) ? 'smile' : 'grin' }; };
   const cam = (x, z0, z1, fov = 48, lx = x) => camKeys([{ f: s.a, pos: V(x, 1.55, z0), look: V(lx, 1.08, -2.8), fov }, { f: s.b, pos: V(x, 1.54, z1), look: V(lx, 1.09, -2.8), fov: fov - 1 }], f, 0);

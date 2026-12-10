@@ -22,10 +22,14 @@ const books = new THREE.Group(); G.add(books); books.position.set(-2.95, 0.93, -
 const bowl = new THREE.Group(); scene.add(bowl);
 add(bowl, new THREE.CylinderGeometry(0.13, 0.08, 0.11, 24), mat('#4f8fd6'), 0, 0.055, 0);
 add(bowl, new THREE.CylinderGeometry(0.12, 0.12, 0.01, 24), mat('#4a2a18'), 0, 0.105, 0);
+// wooden spoon standing in the batter (3D, so it can never poke out of the bowl); turned by st.stirA (Nabil, Dec 10: spoon poking out from under the bowl)
+const spoonPivot = new THREE.Group(); bowl.add(spoonPivot);
+add(spoonPivot, new THREE.CylinderGeometry(0.008, 0.008, 0.2, 8), mat('#c98a4a'), 0.04, 0.17, 0, { rz: -0.3 });
+add(spoonPivot, new THREE.SphereGeometry(0.014, 10, 8), mat('#c98a4a'), 0.0696, 0.2655, 0);
 export const SETS = { night };
 export function setWorld(st) {
   night.update(st);
   sq.forEach((m, i) => { m.visible = i >= (st.eaten || 0); });
   tray.visible = st.tray !== false; steam.visible = !!st.steam; steam.position.y = 0.02 * Math.sin((st.f || 0) * 0.2);
-  bowl.visible = !!st.bowl; if (st.bowl) bowl.position.set(...st.bowl);
+  bowl.visible = !!st.bowl; if (st.bowl) bowl.position.set(...st.bowl); spoonPivot.rotation.y = st.stirA || 0;
 }
