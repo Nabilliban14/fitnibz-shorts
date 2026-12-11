@@ -649,5 +649,102 @@
   "video": "2026-12-11_2200_ice-cream-night_v2.mp4",
   "app": "Tags → Avoid allergens: Dairy, Dietary: Dairy-Free",
   "status": "scheduled (approved \"post all\", v2)"
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "09:00",
+  "niche": "high-volume",
+  "title": "Fifteen Chips Is Not a Snack",
+  "voice": "Mike",
+  "lead": "Theo (new)",
+  "app": "Nibz chat",
+  "music": [
+   "cute-lofi_sugar-cloud-groove",
+   "cozy-vlog_cozy-vlog-stroll",
+   "sting_triumphant-tiny-fanfare-b",
+   "midnight-sneak_tiptoe-after-dark-a",
+   "cute-lofi_tiny-tea-dreams"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "a6e12cb9-fb87-4b27-9ec0-69149a3abd72",
+  "video": "2026-12-12_0900_fifteen-chips.mp4",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "12:00",
+  "niche": "bulking",
+  "title": "His Snack Bars Are on a Diet",
+  "voice": "Adam - Radio Announcer",
+  "lead": "Tariq (new)",
+  "music": [
+   "game-show_big-ta-da-a",
+   "toy-box_toybox-afternoon-b",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_puffy-pop-parade"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "3590b844-d4a6-451a-b7cf-6ffc9c97e174",
+  "video": "2026-12-12_1200_snack-bars.mp4",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "17:00",
+  "niche": "pcos",
+  "title": "Before Nine A.M.",
+  "voice": "Lauren",
+  "lead": "Maya",
+  "music": [
+   "flashback_memory-drift",
+   "cute-lofi_bunny-cloud-drift",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_pocketful-of-sugar",
+   "spooky-cute_mischief-box"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "8a9717a2-acdf-4bfc-8493-61b268719260",
+  "video": "2026-12-12_1700_before-nine.mp4",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "19:00",
+  "niche": "cutting",
+  "format": "standoff",
+  "title": "Showdown in Aisle Seven",
+  "voice": "Brady J",
+  "lead": "Dana",
+  "music": [
+   "heist_midnight-misdirection",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_candy-sky-bounce",
+   "spooky-cute_moonlit-trinkets"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "63b491fa-ba99-4428-8970-909ecafba888",
+  "video": "2026-12-12_1900_showdown.mp4",
+  "x": true,
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "22:00",
+  "niche": "nut-allergy",
+  "title": "Dad Reads the Label Anyway",
+  "voice": "Lauren",
+  "lead": "Ben + Ivy (new)",
+  "app": "barcode scanner",
+  "music": [
+   "cute-lofi_tiny-tea-dreams",
+   "spooky-cute_moonlit-jack-in-the-box",
+   "toy-box_toybox-afternoon-a",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_sugar-cloud-afternoon"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "2eabc005-c00c-4215-aef8-f29746557056",
+  "video": "2026-12-12_2200_label-anyway.mp4",
+  "status": "drafted, awaiting Nabil approval"
  }
 ]
