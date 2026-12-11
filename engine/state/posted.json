@@ -472,7 +472,10 @@
   "ig_location": "651478941569464",
   "postId": "84a6dad4-c9b7-49b1-8ee6-1c1665c532af",
   "video": "2026-12-10_0900_jules-scan.mp4",
-  "status": "scheduled (approved \"post all\")"
+  "status": "scheduled (approved \"post all\")",
+  "concept": "reads label after label, then scans",
+  "twist": "scans everything incl. the manager",
+  "set": "snack aisle"
  },
  {
   "date": "2026-12-10",
@@ -491,7 +494,10 @@
   "postId": "859842ca-758a-42e8-8e43-cc5014fdf729",
   "video": "2026-12-10_1200_carton.mp4",
   "status": "scheduled (approved \"post all\")",
-  "youtube": "yHHgT6MF1Ig"
+  "youtube": "yHHgT6MF1Ig",
+  "concept": "face-off with an old favorite in the freezer aisle → filter → swap",
+  "twist": "the old snack is 'disappointed'",
+  "set": "freezer aisle"
  },
  {
   "date": "2026-12-10",
@@ -510,7 +516,10 @@
   "postId": "41dc57a8-2db8-45a2-bde3-cee0a4840246",
   "video": "2026-12-10_1700_aisle-nine.mp4",
   "status": "scheduled (approved \"post all\")",
-  "youtube": "cIex0DZasyU"
+  "youtube": "cIex0DZasyU",
+  "concept": "can't find an item in the store → product locator",
+  "twist": "clerk follows him taking notes",
+  "set": "clinic + snack aisle"
  },
  {
   "date": "2026-12-10",
@@ -528,7 +537,10 @@
   "postId": "15e93633-9c6b-4977-b25a-1a966f34c3f2",
   "video": "2026-12-10_1900_movie-night.mp4",
   "status": "scheduled (approved \"post all\")",
-  "youtube": "31yHeeJOGgw"
+  "youtube": "31yHeeJOGgw",
+  "concept": "friends' movie-night candy too carby → Nibz chat → swap",
+  "twist": "friends ate his candy",
+  "set": "couch at night"
  },
  {
   "date": "2026-12-10",
@@ -545,7 +557,10 @@
   "ig_location": "2430399500433474",
   "postId": "4d68485d-b133-46bf-a0c3-4dabbd31dfe1",
   "video": "2026-12-10_2200_waffles.mp4",
-  "status": "scheduled (approved \"post all\")"
+  "status": "scheduled (approved \"post all\")",
+  "concept": "late-night snack too caloric → filter → swap",
+  "twist": "roommate eats the old snack",
+  "set": "night kitchen"
  },
  {
   "date": "2026-12-11",
@@ -566,7 +581,10 @@
   "postId": "da86c46b-1bec-4468-8b19-b9218a20f8fb",
   "video": "2026-12-11_0900_wild-med_v2.mp4",
   "app": "Tags → Dietary: Mediterranean",
-  "status": "scheduled (approved \"post all\", v2)"
+  "status": "scheduled (approved \"post all\", v2)",
+  "concept": "wild-doc narration of a shopper",
+  "twist": "",
+  "set": "snack aisle"
  },
  {
   "date": "2026-12-11",
@@ -587,7 +605,10 @@
   "video": "2026-12-11_1200_stress-bakes_v2.mp4",
   "app": "Goal Presets → Cutting, Sort → Protein",
   "status": "scheduled (approved \"post all\", v2)",
-  "youtube": "_5n4i269kW8"
+  "youtube": "_5n4i269kW8",
+  "concept": "roommate stress-bakes → filter → swap",
+  "twist": "roommate has more finals",
+  "set": "home kitchen"
  },
  {
   "date": "2026-12-11",
@@ -608,7 +629,10 @@
   "video": "2026-12-11_1700_lost-heb_v2.mp4",
   "app": "Bulking preset + Sort Calories + product locator (Aisle 8 · A19)",
   "status": "scheduled (approved \"post all\", v2)",
-  "youtube": "092MXc3GQhY"
+  "youtube": "092MXc3GQhY",
+  "concept": "lost in a huge store → product locator",
+  "twist": "can't find the exit",
+  "set": "grocery aisles"
  },
  {
   "date": "2026-12-11",
@@ -628,7 +652,10 @@
   "video": "2026-12-11_1900_one-gram_v2.mp4",
   "app": "Nibz chat",
   "status": "scheduled (approved \"post all\", v2); X scheduled (5 credits)",
-  "youtube": "NQ-7Fx9_9ew"
+  "youtube": "NQ-7Fx9_9ew",
+  "concept": "cereal lacks fiber → Nibz chat → swap",
+  "twist": "old cereal hidden behind the flour",
+  "set": "breakfast kitchen"
  },
  {
   "date": "2026-12-11",
@@ -648,7 +675,10 @@
   "postId": "dda5f409-8c76-4eaf-bb5c-ee76746167da",
   "video": "2026-12-11_2200_ice-cream-night_v2.mp4",
   "app": "Tags → Avoid allergens: Dairy, Dietary: Dairy-Free",
-  "status": "scheduled (approved \"post all\", v2)"
+  "status": "scheduled (approved \"post all\", v2)",
+  "concept": "friends' ice cream night vs. lactose → filter → swap",
+  "twist": "friends steal bites of hers",
+  "set": "couch / freezer"
  },
  {
   "date": "2026-12-12",
@@ -668,7 +698,10 @@
   "ig_location": "140515962794149",
   "postId": "a6e12cb9-fb87-4b27-9ec0-69149a3abd72",
   "video": "2026-12-12_0900_fifteen-chips.mp4",
-  "status": "scheduled (approved \"post all\")"
+  "status": "scheduled (approved \"post all\")",
+  "concept": "snack gone too fast → Nibz chat → high-volume swap",
+  "twist": "roommate fell asleep, he's still eating",
+  "set": "couch at night"
  },
  {
   "date": "2026-12-12",
@@ -687,7 +720,10 @@
   "postId": "3590b844-d4a6-451a-b7cf-6ffc9c97e174",
   "video": "2026-12-12_1200_snack-bars.mp4",
   "status": "scheduled (approved \"post all\")",
-  "youtube": "AQQZpMOfbDc"
+  "youtube": "AQQZpMOfbDc",
+  "concept": "snack too small for a bulk → filter → swap",
+  "twist": "gym buddy took the old bars (he's cutting)",
+  "set": "gym bench + snack aisle"
  },
  {
   "date": "2026-12-12",
@@ -707,7 +743,10 @@
   "postId": "8a9717a2-acdf-4bfc-8493-61b268719260",
   "video": "2026-12-12_1700_before-nine.mp4",
   "status": "scheduled (approved \"post all\")",
-  "youtube": "KyJOgZUFBA0"
+  "youtube": "KyJOgZUFBA0",
+  "concept": "bottled drink too sugary → filter → swap",
+  "twist": "roommate steals them; hidden behind broccoli",
+  "set": "day kitchen + open fridge"
  },
  {
   "date": "2026-12-12",
@@ -728,7 +767,10 @@
   "video": "2026-12-12_1900_showdown.mp4",
   "x": true,
   "status": "scheduled (approved \"post all\"); X scheduled (5 credits)",
-  "youtube": "rvCFmFae-x0"
+  "youtube": "rvCFmFae-x0",
+  "concept": "western standoff with a snack display → filter → swap",
+  "twist": "snack waits for the next cowboy",
+  "set": "snack aisle"
  },
  {
   "date": "2026-12-12",
@@ -748,6 +790,9 @@
   "ig_location": "2430399500433474",
   "postId": "2eabc005-c00c-4215-aef8-f29746557056",
   "video": "2026-12-12_2200_label-anyway.mp4",
-  "status": "scheduled (approved \"post all\")"
+  "status": "scheduled (approved \"post all\")",
+  "concept": "reads label after label, then scans",
+  "twist": "reads the label anyway, twice",
+  "set": "snack aisle"
  }
 ]
