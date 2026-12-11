@@ -1906,23 +1906,23 @@ export const bodyFront = (p, o, opts)=>{
             for (const k of [-5, 0, 5]) { const t = R(2 + k, -48); p.stroke([t, [t[0] + k * 0.3 * u, t[1] + 20 * u]], 2.2 * u, "#f2c14e"); }
             p.dot(hx, hy, 5.5 * u);
 
-        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip"].includes(prop)) {
+        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1"].includes(prop)) {
             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
             const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
-            const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"] }[prop] || ["#e0a24a", "#6b3e22"];
+            const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"], frap: ["#6b3e22", "#f4ecd8"], ppcafe: ["#f4ecd8", "#7a4a2f"], clif: ["#3b3f52", "#e8833a"], fbar: ["#7cc36a", "#ffffff"], mgbar: ["#fff1d6", "#56a85e"], pnbar: ["#c98a4a", "#e8483f"], tnbar: ["#4f8fd6", "#f2c14e"] }[prop] || ["#e0a24a", "#6b3e22"];
             if (prop === "cola" || prop === "olipop") {
                 Q([[-10, -36], [10, -36], [10, 4], [-10, 4]], C[0], 2.4 * u);
                 Q([[-10, -24], [10, -24], [10, -12], [-10, -12]], C[1], 0);
                 Q([[-8, -40], [8, -40], [10, -36], [-10, -36]], "#c9ccd2", 1.8 * u);
-            } else if (["mwbar","bbar","bar1","bar2","bar3","bar4"].includes(prop)) {
+            } else if (["mwbar","bbar","bar1","bar2","bar3","bar4","clif","fbar","mgbar","pnbar","tnbar"].includes(prop)) {
                 Q([[-7, 4], [7, 4], [7, -44], [-7, -44]], C[0], 2.2 * u);
                 Q([[-7, -28], [7, -28], [7, -18], [-7, -18]], C[1], 0);
                 if (prop === "bbar") { const c = R(0, -40); p.ell(c[0], c[1], 5 * u, 3 * u, "#7a4a2f", 0); }
-            } else if (prop === "nesq" || prop === "fshake") {
+            } else if (prop === "nesq" || prop === "fshake" || prop === "frap" || prop === "ppcafe") {
                 Q([[-11, -32], [11, -32], [11, 4], [-11, 4]], C[0], 2.4 * u);
                 Q([[-6, -42], [6, -42], [11, -32], [-11, -32]], C[0], 2.2 * u);
                 Q([[-11, -20], [11, -20], [11, -8], [-11, -8]], C[1], 0);
-                Q([[-5, -48], [5, -48], [5, -42], [-5, -42]], prop === "nesq" ? "#7a4a2f" : "#2f6fb3", 1.8 * u);
+                Q([[-5, -48], [5, -48], [5, -42], [-5, -42]], prop === "nesq" ? "#7a4a2f" : prop === "frap" ? "#ffffff" : prop === "ppcafe" ? "#7a4a2f" : "#2f6fb3", 1.8 * u);
             } else if (prop === "waffle" || prop === "kwaffle") {
                 const body = prop === "kwaffle" ? "#b9783f" : "#f2c14e", line = prop === "kwaffle" ? "#7a4a22" : "#c98a2c";
                 Q([[-12, -30], [12, -30], [12, -4], [-12, -4]], body, 2.2 * u);
@@ -1937,7 +1937,8 @@ export const bodyFront = (p, o, opts)=>{
             } else if (prop === "crisp") {
                 Q([[-11, -24], [11, -24], [11, -2], [-11, -2]], "#e3b96a", 2 * u);
                 for (const [a2, b2] of [[-5, -18], [3, -18], [-5, -9], [3, -9], [-1, -13.5]]) { const c = R(a2, b2); p.ell(c[0], c[1], 1.6 * u, 1.6 * u, "#b07a34", 0); }
-            } else if (prop === "nchip") {
+            } else if (prop === "pop1") { const c = R(1, -11); for (const [a2, b2, r2] of [[-4, 0, 6], [4, -1, 6], [0, -5, 6.5], [0, 3, 5]]) p.ell(c[0] + a2 * u, c[1] + b2 * u, r2 * u, r2 * 0.9 * u, "#fff6dc", 1.6 * u); p.ell(c[0] + 1 * u, c[1] + 4 * u, 2.4 * u, 1.6 * u, "#f2c14e", 0);
+        } else if (prop === "nchip") {
                 const c = R(1, -12); p.ell(c[0], c[1], 11 * u, 8 * u, "#ff7a1a", 1.8 * u);
                 for (const [a2, b2] of [[-4, -2], [3, 2], [0, -4]]) p.ell(c[0] + a2 * u, c[1] + b2 * u, 1.6 * u, 1.2 * u, "#ffb347", 0);
             } else if (prop === "caramel" || prop === "dud") {
