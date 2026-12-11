@@ -668,7 +668,7 @@
   "ig_location": "140515962794149",
   "postId": "a6e12cb9-fb87-4b27-9ec0-69149a3abd72",
   "video": "2026-12-12_0900_fifteen-chips.mp4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")"
  },
  {
   "date": "2026-12-12",
@@ -686,7 +686,8 @@
   "ig_location": "2430399500433474",
   "postId": "3590b844-d4a6-451a-b7cf-6ffc9c97e174",
   "video": "2026-12-12_1200_snack-bars.mp4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "AQQZpMOfbDc"
  },
  {
   "date": "2026-12-12",
@@ -705,7 +706,8 @@
   "ig_location": "651478941569464",
   "postId": "8a9717a2-acdf-4bfc-8493-61b268719260",
   "video": "2026-12-12_1700_before-nine.mp4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "KyJOgZUFBA0"
  },
  {
   "date": "2026-12-12",
@@ -725,7 +727,8 @@
   "postId": "63b491fa-ba99-4428-8970-909ecafba888",
   "video": "2026-12-12_1900_showdown.mp4",
   "x": true,
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\"); X scheduled (5 credits)",
+  "youtube": "rvCFmFae-x0"
  },
  {
   "date": "2026-12-12",
@@ -745,6 +748,6 @@
   "ig_location": "2430399500433474",
   "postId": "2eabc005-c00c-4215-aef8-f29746557056",
   "video": "2026-12-12_2200_label-anyway.mp4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")"
  }
 ]
