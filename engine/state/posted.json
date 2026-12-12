@@ -794,5 +794,120 @@
   "concept": "reads label after label, then scans",
   "twist": "reads the label anyway, twice",
   "set": "snack aisle"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "09:00",
+  "niche": "cutting",
+  "title": "Grandma Out-Macros the Gym Bro",
+  "voice": "Brady J",
+  "lead": "Grandma Lupe + Brock (new)",
+  "app": "Goal Presets → Cutting, Sort → Protein (David Protein Bar)",
+  "music": [
+   "cute-lofi_bunny-cloud-drift",
+   "game-show_big-ta-da-b",
+   "cute-lofi_candy-sky-bounce",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_candy-sky-bounce"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "2a59b75c-30a0-4aa4-b7c2-001bea5090ed",
+  "video": "2026-12-13_0900_grandma-coach.mp4",
+  "concept": "role reversal: grandma out-macros the gym bro",
+  "twist": "the app beats the 'expert'",
+  "set": "grandma's home (day)",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "12:00",
+  "niche": "gut",
+  "title": "Something Fermented",
+  "voice": "Lauren",
+  "lead": "Priya + Dale (new)",
+  "app": "Nibz chat (Cleveland Kitchen kimchi)",
+  "music": [
+   "cute-lofi_pocketful-of-sugar",
+   "spooky-cute_mischief-box",
+   "toy-box_toybox-afternoon-a",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_sugar-cloud-groove"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "534cc1e3-03cf-4f07-9f6e-97874a0d2729",
+  "video": "2026-12-13_1200_potluck.mp4",
+  "concept": "ticking clock: potluck in 20 min, assigned 'something fermented'",
+  "twist": "the doubter becomes the convert",
+  "set": "office potluck (break room)",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "17:00",
+  "niche": "gluten-free",
+  "format": "road-trip",
+  "title": "Three Stores for One Pizza",
+  "voice": "Evan",
+  "lead": "Sam",
+  "app": "Dietary → Gluten-Free + product locator (Sienna H-E-B, Aisle 26, A2)",
+  "music": [
+   "toy-box_toybox-afternoon-b",
+   "flashback_memory-haze",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_sugar-cloud-groove"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "0da58d66-2b93-4594-8677-2ce9f3737f13",
+  "video": "2026-12-13_1700_pizza-trip.mp4",
+  "concept": "road trip: three stores hunting one gluten-free pizza → product locator",
+  "twist": "callback: it was at store one all along",
+  "set": "car + storefronts (new) + frozen aisle",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "19:00",
+  "niche": "bulking",
+  "title": "Bulking on a Twelve-Hour Shift",
+  "voice": "Adam - Radio Announcer",
+  "lead": "Tasha (new)",
+  "app": "Goal Presets → Bulking, Sort → Calories",
+  "music": [
+   "game-show_big-ta-da-a",
+   "heist_midnight-misdirection",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_puffy-pop-parade"
+  ],
+  "ig_location": "651478941569464",
+  "x": true,
+  "postId": "90a9e0b9-e788-4208-b5f3-7537b1c9c38d",
+  "video": "2026-12-13_1900_scrub-pockets.mp4",
+  "concept": "list/countdown: 3 pocket-size bulking snacks for a 12-hour shift",
+  "twist": "scale flip: pockets out-stock the cafeteria",
+  "set": "hospital nurses' station + cafeteria (new)",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "22:00",
+  "niche": "kosher",
+  "title": "He Heard Kosher and Bought Pickles",
+  "voice": "Brady J",
+  "lead": "Eli + Noa (new)",
+  "app": "Tags → Dietary: Kosher + barcode scanner",
+  "music": [
+   "cute-lofi_tiny-tea-dreams",
+   "spooky-cute_moonlit-trinkets",
+   "cozy-vlog_cozy-vlog-stroll",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_sugar-cloud-afternoon"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "1c4aef32-f3df-42d7-827a-1c7f273e28cd",
+  "video": "2026-12-13_2200_pickles.mp4",
+  "concept": "misunderstanding: 'kosher' heard as kosher dill pickles",
+  "twist": "the misunderstanding pays off (dad eats the pickles first)",
+  "set": "apartment kitchen (night) + dinner table",
+  "status": "drafted, awaiting Nabil approval"
  }
 ]
