@@ -42,7 +42,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 8,
+  "pool_next": 11,
   "formats": [
     "wild-doc",
     "standoff",
@@ -54,8 +54,8 @@
     "sports-commentary",
     "time-loop"
   ],
-  "format_next": 2,
-  "next": 8,
+  "format_next": 3,
+  "next": 11,
   "slots": {
     "2026-12-05": {
       "09:00": "cutting",
@@ -112,6 +112,13 @@
       "17:00": "pcos",
       "19:00": "cutting",
       "22:00": "nut-allergy"
+    },
+    "2026-12-13": {
+      "09:00": "cutting",
+      "12:00": "gut",
+      "17:00": "gluten-free",
+      "19:00": "bulking",
+      "22:00": "kosher"
     }
   },
   "format_log": {
@@ -120,8 +127,12 @@
     },
     "2026-12-12": {
       "19:00": "standoff"
+    },
+    "2026-12-13": {
+      "17:00": "road-trip"
     }
   },
   "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
-  "_note_2026-12-12": "pool_next 5->8: took nut-allergy, pcos, high-volume. Format: standoff (cutting, 19:00)."
+  "_note_2026-12-12": "pool_next 5->8: took nut-allergy, pcos, high-volume. Format: standoff (cutting, 19:00).",
+  "_note_2026-12-13": "pool_next 8->11: took gluten-free, kosher, gut. Format: road-trip (gluten-free, 17:00)."
 }
