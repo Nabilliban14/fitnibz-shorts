@@ -960,24 +960,26 @@
   "slot": "17:00",
   "niche": "budget",
   "format": "road-trip",
-  "title": "Three Stores, Zero Cents",
+  "title": "One Store, One Trip",
   "voice": "Mike",
   "lead": "Jay",
-  "app": "Lean Protein + Sort → Price + product locator (Hill Country Fare tuna, $0.94, Aisle 8 · B2)",
+  "app": "Find where to buy: 5 mi radius → albacore tuna → Sort Cheapest (MacGregor Market H-E-B $1.76, Aisle 7, A2 vs Walmart S Wayside $1.98; real DB prices near UH, Dec 13)",
   "music": [
    "toy-box_toybox-afternoon-b",
+   "flashback_memory-haze",
+   "heist_sneak-and-sting",
    "cute-lofi_pocketful-of-sugar",
-   "spooky-cute_moonlit-trinkets",
+   "sting_triumphant-tiny-fanfare-a",
    "cute-lofi_puffy-pop-parade"
   ],
   "ig_location": "140515962794149",
   "postId": "0b26f045-bba7-42c9-a4b8-3895f2734788",
-  "video": "2026-12-14_1700_zero-cents_v2.mp4",
-  "concept": "road trip price hunt across three stores",
-  "twist": "the narrator is wrong (not genius: $12 gas to save zero cents)",
+  "video": "2026-12-14_1700_zero-cents_v3.mp4",
+  "concept": "road trip price hunt replaced by the app's radius search",
+  "twist": "honest anti-climax: still broke, just a little less broke (saved 22¢ a can)",
   "set": "car + street of three shop fronts",
   "status": "drafted, awaiting Nabil's approval",
-  "note": "v2: road scenery direction fixed (car looked like it drove backwards, Nabil Dec 13)"
+  "note": "v3 (Nabil, Dec 13): new script — H-E-B cheaper than Walmart for the same tuna, shows the Find where to buy radius search; car drives forward"
  },
  {
   "date": "2026-12-14",

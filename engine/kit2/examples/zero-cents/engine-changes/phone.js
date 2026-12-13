@@ -246,7 +246,8 @@ export function drawPhone(g, f, P) {
   }
   if (scr === 'scan') drawScanner(g, sx, sy, sw, sh, f, P.scan);
   if (scr === 'chat') drawChat(g, sx, sy, sw, sh, f, P.chat);
-  if (P.nav && scr !== 'scan') drawNav(g, sx, sy, sw, sh, scr === 'chat' ? 'Chat' : scr === 'scan' ? 'Scan' : (P.navActive || 'Search'));
+  if (scr === 'where') drawWhere(g, sx, sy, sw, sh, f, P.where);
+  if (P.nav && scr !== 'scan') drawNav(g, sx, sy, sw, sh, scr === 'chat' ? 'Chat' : scr === 'where' ? 'Search' : scr === 'scan' ? 'Scan' : (P.navActive || 'Search'));
   // filters sheet
   const open = S.filters ? easeOut((f - S.filtersF) / 10) : 1 - smooth((f - S.filtersF) / 10);
   if (open > 0.001) {
@@ -318,4 +319,82 @@ export function drawPhone(g, f, P) {
   // taps
   for (const t of P.taps || []) { const age = f - t.f, p = POS[t.id]; if (p && age >= 0 && age <= 14) tapRing(g, p[0], p[1], age); }
   g.restore(); g.restore();
+}
+
+// ---------------- "Find where to buy" (product locator search with radius; app: tabs/search/product-search.tsx) ----------------
+/** C: { typeA, typeB, text, submitF, storesF, sortF, radius, product:{name,kind,sub}, matches:[{name,kind,sub}], stores:[{name,addr,aisle,price,dist,brand}], hi:[f0,f1,name] } */
+export function drawWhere(g, sx, sy, sw, sh, f, C) {
+  g.save(); g.beginPath(); g.rect(sx, sy + 62, sw, sh - 62); g.clip();
+  g.fillStyle = '#fffaf5'; g.fillRect(sx, sy + 62, sw, sh - 62);
+  const X = sx + 26, Wd = sw - 52; let y = sy + 100;
+  // header: pin + title
+  g.fillStyle = ORANGE; g.beginPath(); g.arc(X + 12, y - 4, 11, Math.PI, 0); g.lineTo(X + 12, y + 14); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(X + 12, y - 4, 4, 0, 7); g.fill();
+  g.fillStyle = '#7c2d12'; g.font = '700 32px Manrope'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('Find where to buy', X + 34, y);
+  y += 44;
+  // address field + helper
+  g.fillStyle = '#ffffff'; rr(g, X, y, Wd, 54, 14); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fed7aa'; g.stroke();
+  g.fillStyle = '#d97706'; g.font = '600 22px Manrope'; g.fillText('Search an address', X + 18, y + 28);
+  y += 72; g.fillStyle = GREY; g.font = '600 19px Manrope'; g.fillText('Using your current location.', X, y); y += 26;
+  // brand chips
+  const chips = ['All stores', 'H-E-B', 'Walmart', 'Whole Foods']; g.font = '600 20px Manrope'; let cx = X;
+  chips.forEach((c, i) => { const w = g.measureText(c).width + 30, on = i === 0; g.fillStyle = on ? '#ffedd5' : '#ffffff'; rr(g, cx, y, w, 40, 20); g.fill(); g.lineWidth = 2.5; g.strokeStyle = on ? '#fb923c' : '#fed7aa'; g.stroke(); g.fillStyle = on ? '#7c2d12' : '#9a3412'; g.fillText(c, cx + 15, y + 21); cx += w + 8; });
+  y += 52;
+  // radius pills (equal width)
+  const rads = [5, 10, 15, 20, 25], pw = (Wd - 4 * 8) / 5;
+  rads.forEach((r, i) => { const px = X + i * (pw + 8), on = r === (f >= (C.radiusF ?? 0) ? C.radius : 10); g.fillStyle = on ? '#ffedd5' : '#ffffff'; rr(g, px, y, pw, 40, 20); g.fill(); g.lineWidth = 2.5; g.strokeStyle = on ? '#fb923c' : '#fed7aa'; g.stroke();
+    g.fillStyle = on ? '#7c2d12' : '#9a3412'; g.font = '600 20px Manrope'; g.textAlign = 'center'; g.fillText(`${r} mi`, px + pw / 2, y + 21); g.textAlign = 'left'; POS['radius:' + r] = [px + pw / 2, y + 20]; });
+  y += 54;
+  const stores = f >= C.storesF;
+  if (!stores) {
+    // map with the radius circle, the blue you-are-here dot and store pins
+    const mh = 230, mx = X, my = y; g.save(); rr(g, mx, my, Wd, mh, 18); g.clip();
+    g.fillStyle = '#e8efe3'; g.fillRect(mx, my, Wd, mh);
+    g.fillStyle = '#ffffff'; for (const [a, b, w2, h2] of [[0, 0.32, 1, 0.05], [0, 0.7, 1, 0.04], [0.28, 0, 0.05, 1], [0.68, 0, 0.04, 1]]) g.fillRect(mx + a * Wd, my + b * mh, w2 * Wd, h2 * mh);
+    g.fillStyle = '#cfe3f2'; g.beginPath(); g.ellipse(mx + Wd * 0.88, my + mh * 0.15, 70, 30, 0.4, 0, 7); g.fill();
+    const k = smooth((f - (C.radiusF ?? 0) + 2) / 10), R = 150 - 40 * k, ux = mx + Wd / 2, uy = my + mh / 2;
+    g.fillStyle = 'rgba(251,146,60,0.16)'; g.beginPath(); g.arc(ux, uy, R, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(234,88,12,0.7)'; g.stroke();
+    for (const [dx, dy, c] of [[-70, -40, '#e8483f'], [55, 30, '#e8483f'], [-30, 75, '#e8483f'], [90, -60, '#e8483f'], [-60, 20, '#4f8fd6'], [120, 80, '#4f8fd6']]) { const inR = Math.hypot(dx, dy) < R; g.globalAlpha = inR ? 1 : 0.35;
+      g.fillStyle = c; g.beginPath(); g.arc(ux + dx, uy + dy - 10, 11, Math.PI, 0); g.lineTo(ux + dx, uy + dy + 4); g.closePath(); g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); g.globalAlpha = 1; }
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(ux, uy, 13, 0, 7); g.fill(); g.fillStyle = '#2f7cf6'; g.beginPath(); g.arc(ux, uy, 9, 0, 7); g.fill();
+    g.restore(); y += mh + 14;
+    // product search bar (input + button joined)
+    const n = f < C.typeA ? 0 : Math.min(C.text.length, Math.floor((f - C.typeA) / Math.max(1, C.typeB - C.typeA) * C.text.length));
+    g.fillStyle = '#ffffff'; rr(g, X, y, Wd - 70, 56, 14); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fb923c'; g.stroke();
+    g.fillStyle = n ? INKT : '#d97706'; g.font = '600 22px Manrope'; g.fillText(n ? C.text.slice(0, n) + (f < C.submitF && Math.floor(f / 8) % 2 ? '|' : '') : 'Search a product near you...', X + 16, y + 29);
+    g.fillStyle = ORANGE; rr(g, X + Wd - 64, y, 64, 56, 14); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.arc(X + Wd - 35, y + 25, 10, 0, 7); g.moveTo(X + Wd - 28, y + 32); g.lineTo(X + Wd - 20, y + 40); g.stroke();
+    POS.input = [X + 140, y + 28]; POS.search = [X + Wd - 32, y + 28]; y += 72;
+    if (f >= C.submitF) {
+      const a = clamp01((f - C.submitF) / 8); g.globalAlpha = a;
+      g.fillStyle = INKT; g.font = '700 24px Manrope'; g.fillText(`Matches · ${C.matches.length}`, X, y + 4); y += 26;
+      C.matches.forEach((m, i) => { const ry = y + i * 96; const hi = C.matchHi && f >= C.matchHi && i === 0;
+        g.fillStyle = hi ? '#fff7ed' : '#ffffff'; rr(g, X, ry, Wd, 86, 16); g.fill(); g.lineWidth = hi ? 4 : 2.5; g.strokeStyle = hi ? ORANGE : '#e5e7eb'; g.stroke();
+        productIcon(g, m.kind, X + 46, ry + 43, 0.8); g.fillStyle = INKT; g.font = '700 23px Manrope'; g.fillText(m.name, X + 92, ry + 30); g.fillStyle = GREY; g.font = '600 19px Manrope'; g.fillText(m.sub, X + 92, ry + 60);
+        POS['match:' + i] = [X + Wd / 2, ry + 43]; });
+      g.globalAlpha = 1;
+    }
+  } else {
+    // stores pane: product header, count + Nearest/Cheapest, store rows
+    y = sy + 150; const s0 = easeOut((f - C.storesF) / 10), ox = (1 - s0) * sw; g.save(); g.translate(ox, 0); g.fillStyle = '#fffaf5'; g.fillRect(sx, y - 8, sw, sh);
+    g.fillStyle = '#fff7ed'; rr(g, X, y, Wd, 92, 16); g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fed7aa'; g.stroke();
+    g.fillStyle = ORANGE; rr(g, X + 12, y + 22, 48, 48, 12); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(X + 44, y + 36); g.lineTo(X + 30, y + 46); g.lineTo(X + 44, y + 56); g.stroke();
+    productIcon(g, C.product.kind, X + 100, y + 46, 0.7);
+    g.fillStyle = '#9a3412'; g.font = '600 18px Manrope'; g.fillText('Showing stores for', X + 140, y + 30); g.fillStyle = INKT; g.font = '700 22px Manrope'; g.fillText(C.product.name, X + 140, y + 60);
+    y += 108;
+    g.fillStyle = INKT; g.font = '700 24px Manrope'; g.fillText(`${C.stores.length} stores`, X, y + 20);
+    const cheap = f >= C.sortF;
+    [['Nearest', !cheap], ['Cheapest', cheap]].forEach(([l, on], i) => { const px = X + Wd - 290 + i * 150; g.fillStyle = on ? '#ffedd5' : '#ffffff'; rr(g, px, y, 140, 40, 20); g.fill(); g.lineWidth = 2.5; g.strokeStyle = on ? '#fb923c' : '#fed7aa'; g.stroke();
+      g.fillStyle = on ? '#7c2d12' : '#9a3412'; g.font = '600 20px Manrope'; g.textAlign = 'center'; g.fillText(l, px + 70, y + 21); g.textAlign = 'left'; POS['sort:' + l] = [px + 70, y + 20]; });
+    y += 56;
+    const byD = [...C.stores].sort((a, b) => a.dist - b.dist), byP = [...C.stores].sort((a, b) => a.price - b.price || a.dist - b.dist), k = smooth((f - C.sortF - 2) / 12), RH = 120;
+    for (const st of C.stores) { const i0 = byD.indexOf(st), i1 = byP.indexOf(st), ry = y + (i0 + (i1 - i0) * (cheap ? k : 0)) * RH;
+      const hi = C.hi && f >= C.hi[0] && f <= C.hi[1] && st.name === C.hi[2];
+      g.fillStyle = hi ? '#fff7ed' : '#ffffff'; rr(g, X, ry, Wd, RH - 12, 16); g.fill(); g.lineWidth = hi ? 5 : 2.5; g.strokeStyle = hi ? ORANGE : '#e5e7eb'; g.stroke();
+      g.fillStyle = INKT; g.font = '700 22px Manrope'; g.fillText(st.name, X + 18, ry + 28); g.fillStyle = GREY; g.font = '600 18px Manrope'; g.fillText(`${st.addr} · ${st.dist} mi`, X + 18, ry + 56);
+      if (st.aisle) { g.fillStyle = '#c2410c'; g.font = '700 18px Manrope'; g.fillText(`Aisle: ${st.aisle}`, X + 18, ry + 86); }
+      g.textAlign = 'right'; g.fillStyle = ORANGE; g.font = '700 30px Manrope'; g.fillText(`$${st.price.toFixed(2)}`, X + Wd - 18, ry + 34);
+      const bc = st.brand === 'Walmart' ? ['#dbeafe', '#1e40af'] : ['#fee2e2', '#b91c1c']; g.font = '700 16px Manrope'; const bw = g.measureText(st.brand).width + 20;
+      g.fillStyle = bc[0]; rr(g, X + Wd - 18 - bw, ry + 62, bw, 30, 15); g.fill(); g.fillStyle = bc[1]; g.textAlign = 'center'; g.fillText(st.brand, X + Wd - 18 - bw / 2, ry + 78); g.textAlign = 'left'; }
+    g.restore();
+  }
+  g.restore();
 }
