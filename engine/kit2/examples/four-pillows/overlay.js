@@ -47,5 +47,5 @@ export function drawOverlay(g, f, st, proj) {
   if (st.shot === 5) drawPhone(g, f, PHONE);
   if (st.shot === 6) { num(g, f, 802, 910, 4); if (f >= 880) { const a = proj(-0.4, BED.top + 0.68, BED.head + 0.32), b = proj(0.4, BED.top + 0.68, BED.head + 0.32); tag(g, f, 880, { x: a.x, y: a.y - 30 }, 'HERS', '#f8bbd0', 36); tag(g, f, 886, { x: b.x, y: b.y - 30 }, 'HIS', '#9fd0e6', 36); } }
   if (st.shot === 7) { if (f >= 930) stamp(g, f, 930, 988, W / 2, 300, 'NO REFLUX', { size: 104, fill: '#ffffff', box: '#2a9d8f' }); if (f >= 965) chip(g, f, 965, 988, 'JUST LIKES IT UP THERE', '#c39be0', 460, 52); }
-  captions(g, f);
+  captions(g, globalThis.CAPF ?? f);
 }

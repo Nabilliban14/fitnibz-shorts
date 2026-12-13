@@ -999,11 +999,12 @@
   "ig_location": "651478941569464",
   "x": true,
   "postId": "74841405-0c6f-4ca5-804a-feb7bd2fe22b",
-  "video": "2026-12-14_1900_grilled-lettuce.mp4",
+  "video": "2026-12-14_1900_grilled-lettuce_v2.mp4",
   "concept": "misunderstanding: dad thinks vegetarian = grilled lettuce",
   "twist": "the doubter becomes the convert (dad eats two, asks Nibz what else to grill)",
   "set": "backyard BBQ (new)",
-  "status": "drafted, awaiting Nabil's approval"
+  "status": "drafted, awaiting Nabil's approval",
+  "note": "v2: Nibz chat input wraps onto new lines (Nabil, Dec 13)"
  },
  {
   "date": "2026-12-14",
@@ -1011,7 +1012,7 @@
   "niche": "acid-reflux",
   "title": "Things Nobody Tells You About Acid Reflux",
   "voice": "Evan",
-  "lead": "Nora (new) + boyfriend",
+  "lead": "Nora (new) + husband",
   "app": "Health → Acid Reflux (Alyssa's Oatmeal Bites)",
   "music": [
    "midnight-sneak_tiptoe-after-dark-b",
@@ -1020,10 +1021,11 @@
   ],
   "ig_location": "2430399500433474",
   "postId": "78ed5d54-1ce1-4356-840e-80bcf5b30f47",
-  "video": "2026-12-14_2200_four-pillows.mp4",
+  "video": "2026-12-14_2200_four-pillows_v2.mp4",
   "concept": "POV list: things nobody tells you about acid reflux",
-  "twist": "the habit spreads (boyfriend without reflux now sleeps on four pillows)",
+  "twist": "the habit spreads (husband without reflux now sleeps on four pillows)",
   "set": "bedroom at night (new)",
-  "status": "drafted, awaiting Nabil's approval"
+  "status": "drafted, awaiting Nabil's approval",
+  "note": "v2: re-voiced boyfriend -> husband (Nabil, Dec 13: never boyfriend/girlfriend)"
  }
 ]
