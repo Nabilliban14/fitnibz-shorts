@@ -41,7 +41,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 11,
+  "pool_next": 14,
   "formats": [
     "wild-doc",
     "standoff",
@@ -53,8 +53,8 @@
     "sports-commentary",
     "time-loop"
   ],
-  "format_next": 2,
-  "next": 11,
+  "format_next": 3,
+  "next": 14,
   "slots": {
     "2026-12-05": {
       "09:00": "cutting",
@@ -118,6 +118,13 @@
       "17:00": "gluten-free",
       "19:00": "bulking",
       "22:00": "low-sugar"
+    },
+    "2026-12-14": {
+      "09:00": "bulking",
+      "12:00": "cutting",
+      "17:00": "budget",
+      "19:00": "vegetarian",
+      "22:00": "acid-reflux"
     }
   },
   "format_log": {
@@ -130,10 +137,14 @@
     "2026-12-13": {
       "17:00": "noir-detective",
       "19:00": "sports-commentary"
+    },
+    "2026-12-14": {
+      "17:00": "road-trip"
     }
   },
   "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
   "_note_2026-12-12": "pool_next 5->8: took nut-allergy, pcos, high-volume. Format: standoff (cutting, 19:00).",
   "_note_2026-12-13": "pool_next 8->12: took gluten-free, gut, low-sugar (kosher skipped: Nabil, Dec 12 'don't do kosher'). Formats: noir-detective (17:00), sports-commentary (19:00); road-trip still next. First batch rejected as lackluster; rebuilt from a 10-idea pitch.",
-  "_note_kosher": "Kosher removed from the pool for all future nights (Nabil, Dec 12: \"don't do kosher\" → \"future nights\"). pool_next shifted 12->11 so the order is unchanged (next up: low-sugar's successor budget)."
+  "_note_kosher": "Kosher removed from the pool for all future nights (Nabil, Dec 12: \"don't do kosher\" → \"future nights\"). pool_next shifted 12->11 so the order is unchanged (next up: low-sugar's successor budget).",
+  "_note_2026-12-14": "pool_next 11->14: took budget, acid-reflux, vegetarian. Format: road-trip (budget, 17:00); heist next."
 }
