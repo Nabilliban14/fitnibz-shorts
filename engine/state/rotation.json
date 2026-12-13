@@ -1,5 +1,5 @@
 {
-  "_how": "Every day = 1 cutting + 1 bulking (always) + 3 niches taken in order from pool (pool_next advances by 3; wrap around). Never two of the same niche back to back across days. At least 1 (max 2) of the 5 videos uses a signature format from formats (format_next advances per use); no format repeats within 7 days. Nabil, Dec 9. Pool widened the same day (high fiber etc.): 36 niches, so each comes round about every 12 days.",
+  "_how": "Every day = 1 cutting + 1 bulking (always) + 3 niches taken in order from pool (pool_next advances by 3; wrap around). Never two of the same niche back to back across days. At least 1 (max 2) of the 5 videos uses a signature format from formats (format_next advances per use); no format repeats within 7 days. Nabil, Dec 9. Pool widened the same day (high fiber etc.): 35 niches, so each comes round about every 12 days.",
   "daily_fixed": [
     "cutting",
     "bulking"
@@ -14,7 +14,6 @@
     "pcos",
     "high-volume",
     "gluten-free",
-    "kosher",
     "gut",
     "low-sugar",
     "budget",
@@ -42,7 +41,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 12,
+  "pool_next": 11,
   "formats": [
     "wild-doc",
     "standoff",
@@ -55,7 +54,7 @@
     "time-loop"
   ],
   "format_next": 2,
-  "next": 12,
+  "next": 11,
   "slots": {
     "2026-12-05": {
       "09:00": "cutting",
@@ -135,5 +134,6 @@
   },
   "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
   "_note_2026-12-12": "pool_next 5->8: took nut-allergy, pcos, high-volume. Format: standoff (cutting, 19:00).",
-  "_note_2026-12-13": "pool_next 8->12: took gluten-free, gut, low-sugar (kosher skipped: Nabil, Dec 12 'don't do kosher'). Formats: noir-detective (17:00), sports-commentary (19:00); road-trip still next. First batch rejected as lackluster; rebuilt from a 10-idea pitch."
+  "_note_2026-12-13": "pool_next 8->12: took gluten-free, gut, low-sugar (kosher skipped: Nabil, Dec 12 'don't do kosher'). Formats: noir-detective (17:00), sports-commentary (19:00); road-trip still next. First batch rejected as lackluster; rebuilt from a 10-idea pitch.",
+  "_note_kosher": "Kosher removed from the pool for all future nights (Nabil, Dec 12: \"don't do kosher\" → \"future nights\"). pool_next shifted 12->11 so the order is unchanged (next up: low-sugar's successor budget)."
 }
