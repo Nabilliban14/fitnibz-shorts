@@ -166,12 +166,15 @@ export function drawChat(g, sx, sy, sw, sh, f, C) {
       g.fillStyle = ORANGE; g.font = '700 25px Manrope'; g.textAlign = 'right'; g.fillText(c.price || '', x + w - 20, y + 36); g.textAlign = 'left'; g.restore();
       POS['card:' + c.name] = [x + w / 2, y + h / 2]; y += h + 14; }); }
   // input bar (typing animation)
-  const iy = sy + sh - 120 - 96; g.fillStyle = '#ffffff'; rr(g, sx + 24, iy, sw - 48, 76, 38); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fed7aa'; g.stroke();
+  // input bar grows upward and wraps long text onto new lines (like the app's multiline TextInput)
   const typed = f >= C.typeA && f < C.sendF ? C.text.slice(0, Math.round(C.text.length * clamp01((f - C.typeA) / (C.typeB - C.typeA)))) : '';
-  g.font = '600 25px Manrope'; g.fillStyle = typed ? '#1f2937' : '#9ca3af'; g.fillText(typed || 'Talk to Nibz about groceries', sx + 54, iy + 39);
-  if (typed && (f % 16) < 9) { const cw = g.measureText(typed).width; g.fillStyle = ORANGE; g.fillRect(sx + 56 + cw, iy + 22, 3, 34); }
-  g.fillStyle = ORANGE; g.beginPath(); g.arc(sx + sw - 64, iy + 38, 28, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(sx + sw - 64, iy + 50); g.lineTo(sx + sw - 64, iy + 26); g.moveTo(sx + sw - 75, iy + 36); g.lineTo(sx + sw - 64, iy + 26); g.lineTo(sx + sw - 53, iy + 36); g.stroke();
-  POS.send = [sx + sw - 64, iy + 38]; POS.input = [sx + sw / 2, iy + 38];
+  g.font = '600 25px Manrope'; const tw = sw - 48 - 30 - 84, lines = typed ? wrap(g, typed, tw) : ['Talk to Nibz about groceries'], LH = 34;
+  const bh = Math.max(76, lines.length * LH + 42), bottom = sy + sh - 120 - 20, iy = bottom - bh;
+  g.fillStyle = '#ffffff'; rr(g, sx + 24, iy, sw - 48, bh, 38); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fed7aa'; g.stroke();
+  g.fillStyle = typed ? '#1f2937' : '#9ca3af'; lines.forEach((l, k) => g.fillText(l, sx + 54, iy + 21 + LH / 2 + k * LH));
+  if (typed && (f % 16) < 9) { const last = lines[lines.length - 1], cw = g.measureText(last).width; g.fillStyle = ORANGE; g.fillRect(sx + 56 + cw, iy + 21 + (lines.length - 1) * LH, 3, 32); }
+  const by = bottom - 38; g.fillStyle = ORANGE; g.beginPath(); g.arc(sx + sw - 64, by, 28, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(sx + sw - 64, by + 12); g.lineTo(sx + sw - 64, by - 12); g.moveTo(sx + sw - 75, by - 2); g.lineTo(sx + sw - 64, by - 12); g.lineTo(sx + sw - 53, by - 2); g.stroke();
+  POS.send = [sx + sw - 64, by]; POS.input = [sx + sw / 2, by];
 }
 function wrap(g, text, max) { const out = []; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
 /** store row under the verdict in the product sheet: store, distance, price, aisle (product locator) */
