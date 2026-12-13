@@ -92,7 +92,7 @@ export function makeRoad(ox = 0) {
     group: G, light: L, car, wheel, dashBox,
     /** dist = metres driven (scenery slides toward +z), bump = small body bob */
     update(dist, steer = 0, bump = 0) {
-      for (const o of mov) { const z = ((o.z0 + dist) % LOOP + LOOP) % LOOP - 48; o.m.position.set(o.x, 0, z); }
+      for (const o of mov) { const z = ((o.z0 - dist) % LOOP + LOOP) % LOOP - 48; o.m.position.set(o.x, 0, z); }
       car.position.y = bump; wheel.rotation.z = steer;
     },
   };
