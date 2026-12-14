@@ -1,150 +1,161 @@
 {
-  "_how": "Every day = 1 cutting + 1 bulking (always) + 3 niches taken in order from pool (pool_next advances by 3; wrap around). Never two of the same niche back to back across days. At least 1 (max 2) of the 5 videos uses a signature format from formats (format_next advances per use); no format repeats within 7 days. Nabil, Dec 9. Pool widened the same day (high fiber etc.): 35 niches, so each comes round about every 12 days.",
-  "daily_fixed": [
-    "cutting",
-    "bulking"
-  ],
-  "pool": [
-    "heart",
-    "dairy-free",
-    "glp1",
-    "mediterranean",
-    "high-fiber",
-    "nut-allergy",
-    "pcos",
-    "high-volume",
-    "gluten-free",
-    "gut",
-    "low-sugar",
-    "budget",
-    "acid-reflux",
-    "vegetarian",
-    "diabetes",
-    "seed-oil-free",
-    "pescatarian",
-    "menopause",
-    "halal",
-    "anti-inflammatory",
-    "ibs",
-    "bone-health",
-    "vegan",
-    "low-fat",
-    "iron",
-    "egg-allergy",
-    "sleep",
-    "keto",
-    "whole-food",
-    "cholesterol",
-    "pregnancy",
-    "shellfish-allergy",
-    "longevity",
-    "gout",
-    "kidneys"
-  ],
-  "pool_next": 14,
-  "formats": [
-    "wild-doc",
-    "standoff",
-    "road-trip",
-    "heist",
-    "courtroom",
-    "game-show",
-    "noir-detective",
-    "sports-commentary",
-    "time-loop"
-  ],
-  "format_next": 3,
-  "next": 14,
-  "slots": {
-    "2026-12-05": {
-      "09:00": "cutting",
-      "12:00": "bulking",
-      "17:00": "glp1",
-      "19:00": "vegan",
-      "22:00": "diabetes"
-    },
-    "2026-12-06": {
-      "09:00": "heart",
-      "12:00": "keto",
-      "17:00": "cutting",
-      "19:00": "halal",
-      "22:00": "gut"
-    },
-    "2026-12-07": {
-      "09:00": "bulking",
-      "12:00": "pcos",
-      "17:00": "cutting",
-      "19:00": "glp1",
-      "22:00": "vegan"
-    },
-    "2026-12-08": {
-      "09:00": "diabetes",
-      "12:00": "heart",
-      "17:00": "keto",
-      "19:00": "cutting",
-      "22:00": "halal"
-    },
-    "2026-12-09": {
-      "09:00": "gut",
-      "12:00": "bulking",
-      "17:00": "pcos",
-      "19:00": "cutting",
-      "22:00": "glp1"
-    },
-    "2026-12-10": {
-      "09:00": "vegan",
-      "12:00": "diabetes",
-      "17:00": "heart",
-      "19:00": "keto",
-      "22:00": "cutting"
-    },
-    "2026-12-11": {
-      "09:00": "mediterranean",
-      "12:00": "cutting",
-      "17:00": "bulking",
-      "19:00": "high-fiber",
-      "22:00": "dairy-free"
-    },
-    "2026-12-12": {
-      "09:00": "high-volume",
-      "12:00": "bulking",
-      "17:00": "pcos",
-      "19:00": "cutting",
-      "22:00": "nut-allergy"
-    },
-    "2026-12-13": {
-      "09:00": "cutting",
-      "12:00": "gut",
-      "17:00": "gluten-free",
-      "19:00": "bulking",
-      "22:00": "low-sugar"
-    },
-    "2026-12-14": {
-      "09:00": "bulking",
-      "12:00": "cutting",
-      "17:00": "budget",
-      "19:00": "vegetarian",
-      "22:00": "acid-reflux"
-    }
+ "_how": "Every day = 1 cutting + 1 bulking (always) + 3 niches taken in order from pool (pool_next advances by 3; wrap around). Never two of the same niche back to back across days. At least 1 (max 2) of the 5 videos uses a signature format from formats (format_next advances per use); no format repeats within 7 days. Nabil, Dec 9. Pool widened the same day (high fiber etc.): 35 niches, so each comes round about every 12 days.",
+ "daily_fixed": [
+  "cutting",
+  "bulking"
+ ],
+ "pool": [
+  "heart",
+  "dairy-free",
+  "glp1",
+  "mediterranean",
+  "high-fiber",
+  "nut-allergy",
+  "pcos",
+  "high-volume",
+  "gluten-free",
+  "gut",
+  "low-sugar",
+  "budget",
+  "acid-reflux",
+  "vegetarian",
+  "diabetes",
+  "seed-oil-free",
+  "pescatarian",
+  "menopause",
+  "halal",
+  "anti-inflammatory",
+  "ibs",
+  "bone-health",
+  "vegan",
+  "low-fat",
+  "iron",
+  "egg-allergy",
+  "sleep",
+  "keto",
+  "whole-food",
+  "cholesterol",
+  "pregnancy",
+  "shellfish-allergy",
+  "longevity",
+  "gout",
+  "kidneys"
+ ],
+ "pool_next": 17,
+ "formats": [
+  "wild-doc",
+  "standoff",
+  "road-trip",
+  "heist",
+  "courtroom",
+  "game-show",
+  "noir-detective",
+  "sports-commentary",
+  "time-loop"
+ ],
+ "format_next": 4,
+ "next": 17,
+ "slots": {
+  "2026-12-05": {
+   "09:00": "cutting",
+   "12:00": "bulking",
+   "17:00": "glp1",
+   "19:00": "vegan",
+   "22:00": "diabetes"
   },
-  "format_log": {
-    "2026-12-11": {
-      "09:00": "wild-doc"
-    },
-    "2026-12-12": {
-      "19:00": "standoff"
-    },
-    "2026-12-13": {
-      "17:00": "noir-detective",
-      "19:00": "sports-commentary"
-    },
-    "2026-12-14": {
-      "17:00": "road-trip"
-    }
+  "2026-12-06": {
+   "09:00": "heart",
+   "12:00": "keto",
+   "17:00": "cutting",
+   "19:00": "halal",
+   "22:00": "gut"
   },
-  "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
-  "_note_2026-12-12": "pool_next 5->8: took nut-allergy, pcos, high-volume. Format: standoff (cutting, 19:00).",
-  "_note_2026-12-13": "pool_next 8->12: took gluten-free, gut, low-sugar (kosher skipped: Nabil, Dec 12 'don't do kosher'). Formats: noir-detective (17:00), sports-commentary (19:00); road-trip still next. First batch rejected as lackluster; rebuilt from a 10-idea pitch.",
-  "_note_kosher": "Kosher removed from the pool for all future nights (Nabil, Dec 12: \"don't do kosher\" → \"future nights\"). pool_next shifted 12->11 so the order is unchanged (next up: low-sugar's successor budget).",
-  "_note_2026-12-14": "pool_next 11->14: took budget, acid-reflux, vegetarian. Format: road-trip (budget, 17:00); heist next."
+  "2026-12-07": {
+   "09:00": "bulking",
+   "12:00": "pcos",
+   "17:00": "cutting",
+   "19:00": "glp1",
+   "22:00": "vegan"
+  },
+  "2026-12-08": {
+   "09:00": "diabetes",
+   "12:00": "heart",
+   "17:00": "keto",
+   "19:00": "cutting",
+   "22:00": "halal"
+  },
+  "2026-12-09": {
+   "09:00": "gut",
+   "12:00": "bulking",
+   "17:00": "pcos",
+   "19:00": "cutting",
+   "22:00": "glp1"
+  },
+  "2026-12-10": {
+   "09:00": "vegan",
+   "12:00": "diabetes",
+   "17:00": "heart",
+   "19:00": "keto",
+   "22:00": "cutting"
+  },
+  "2026-12-11": {
+   "09:00": "mediterranean",
+   "12:00": "cutting",
+   "17:00": "bulking",
+   "19:00": "high-fiber",
+   "22:00": "dairy-free"
+  },
+  "2026-12-12": {
+   "09:00": "high-volume",
+   "12:00": "bulking",
+   "17:00": "pcos",
+   "19:00": "cutting",
+   "22:00": "nut-allergy"
+  },
+  "2026-12-13": {
+   "09:00": "cutting",
+   "12:00": "gut",
+   "17:00": "gluten-free",
+   "19:00": "bulking",
+   "22:00": "low-sugar"
+  },
+  "2026-12-14": {
+   "09:00": "bulking",
+   "12:00": "cutting",
+   "17:00": "budget",
+   "19:00": "vegetarian",
+   "22:00": "acid-reflux"
+  },
+  "2026-12-15": {
+   "09:00": "pescatarian",
+   "12:00": "diabetes",
+   "17:00": "cutting",
+   "19:00": "seed-oil-free",
+   "22:00": "bulking"
+  }
+ },
+ "format_log": {
+  "2026-12-11": {
+   "09:00": "wild-doc"
+  },
+  "2026-12-12": {
+   "19:00": "standoff"
+  },
+  "2026-12-13": {
+   "17:00": "noir-detective",
+   "19:00": "sports-commentary"
+  },
+  "2026-12-14": {
+   "17:00": "road-trip"
+  },
+  "2026-12-15": {
+   "19:00": "heist"
+  }
+ },
+ "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
+ "_note_2026-12-12": "pool_next 5->8: took nut-allergy, pcos, high-volume. Format: standoff (cutting, 19:00).",
+ "_note_2026-12-13": "pool_next 8->12: took gluten-free, gut, low-sugar (kosher skipped: Nabil, Dec 12 'don't do kosher'). Formats: noir-detective (17:00), sports-commentary (19:00); road-trip still next. First batch rejected as lackluster; rebuilt from a 10-idea pitch.",
+ "_note_kosher": "Kosher removed from the pool for all future nights (Nabil, Dec 12: \"don't do kosher\" → \"future nights\"). pool_next shifted 12->11 so the order is unchanged (next up: low-sugar's successor budget).",
+ "_note_2026-12-14": "pool_next 11->14: took budget, acid-reflux, vegetarian. Format: road-trip (budget, 17:00); heist next.",
+ "_note_2026-12-15": "pool_next 14->17: took diabetes, seed-oil-free, pescatarian. Format: heist (seed-oil-free, 19:00); courtroom next."
 }
