@@ -25,8 +25,8 @@ export function frameState(f) {
   switch (s.id) {
     case 1: // Grandpa Teo has type two diabetes, and today the snack boss is…
       st.cam = cam(V(-0.25, 1.25, 4.8), V(-0.25, 1.25, 4.8), V(-0.3, 0.95, -0.6), undefined, 50);
-      teo({ prop: 'mug', expr: 'smile', facing: 0.15 * Math.sin(f * 0.05), look: 0.2 * Math.sin(f * 0.05), headTilt: 3 * Math.sin(f * 0.12), hands: [handAt(-0.16, 0.8), handAt(0.2, 0.98 + 0.04 * Math.sin(f * 0.1))] });
-      gran({ expr: 'smile', facing: 0.2, look: 0.2 + 0.2 * Math.sin(f * 0.07), headTilt: 2.5 * Math.sin(f * 0.1 + 1), hands: [handAt(-0.16, 0.92), handAt(0.16, 0.92)] });
+      teo({ prop: 'mug', expr: 'smile', facing: 0.1, look: 0.15, headTilt: 0, hands: [handAt(-0.16, 0.8), handAt(0.2, 0.96 + 0.1 * Math.sin(Math.PI * clamp01((f - 15) / 100)))] });
+      gran({ expr: 'smile', facing: 0.2, look: 0.1 + 0.4 * smooth((f - 30) / 80), facing: 0.1 + 0.2 * smooth((f - 30) / 80), headTilt: 0, hands: [handAt(-0.16, 0.92), handAt(0.16, 0.92)] });
       st.focus = st.cam.pos.distanceTo(V(0, 1.0, -0.5)); st.cInf = 2; break;
     case 2: { // Lucía. She's nine. She's strict. (she marches in from the right)
       st.cam = cam(V(0.6, 1.2, 3.7), V(0.6, 1.2, 3.5), V(0.5, 0.95, -0.2));
@@ -53,7 +53,7 @@ export function frameState(f) {
       st.cam = cam(V(0.6, 1.15, 3.4), V(0.6, 1.15, 3.25), V(0.5, 0.95, -0.2));
       const has = f >= 612;
       lucia({ prop: has ? null : 'hkbox', expr: 'grin', facing: 0.4, look: 0.5, hands: has ? [kh(-0.12, 0.5), kh(0.12, 0.5)] : [kh(-0.12, 0.5), kh(0.32, 0.72)] });
-      teo({ prop: has ? 'hkbox' : null, expr: f > 630 ? 'neutral' : 'grin', look: 0.6, facing: 0.4, headTilt: f > 630 ? -6 : 0,
+      teo({ prop: has ? 'hkbox' : null, expr: f > 630 ? 'neutral' : 'grin', look: 0.6, facing: 0.4, headTilt: -6 * smooth((f - 630) / 8),
         hands: has ? [handAt(-0.16, 0.8), handAt(0.24, 1.0)] : [handAt(-0.16, 0.8), handAt(0.16, 0.8)] });
       st.focus = st.cam.pos.distanceTo(V(0.5, 0.9, -0.3)); st.cInf = 3; st.flash = flash(); break;
     }
@@ -67,7 +67,7 @@ export function frameState(f) {
     }
     case 7: // Grandma has been running this operation since Tuesday.
       st.cam = cam(V(-1.4, 1.35, 1.6), V(-1.4, 1.35, 1.45), V(-1.55, 1.1, -1.7), V(-1.55, 1.1, -1.7), 46);
-      gran({ prop: 'phone', expr: 'grin', facing: 0, look: 0, headTilt: 3 * Math.sin(f * 0.15) });
+      gran({ prop: 'phone', expr: 'grin', facing: 0, look: 0, headTilt: 3 * smooth((f - 760) / 18) });
       st.focus = st.cam.pos.distanceTo(V(GX, 1.3, GZ)); st.cInf = 4; st.flash = flash(); st.kick = jolt(f, 810, 5); break;
   }
   return st;
