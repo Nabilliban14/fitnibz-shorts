@@ -25,8 +25,8 @@ export function frameState(f) {
   switch (s.id) {
     case 1: // Grandpa Teo has type two diabetes, and today the snack boss is…
       st.cam = cam(V(-0.25, 1.25, 4.8), V(-0.25, 1.25, 4.8), V(-0.3, 0.95, -0.6), undefined, 50);
-      teo({ prop: 'mug', expr: 'smile', facing: 0.1, look: 0.15, headTilt: 0, hands: [handAt(-0.16, 0.8), handAt(0.2, 0.96 + 0.1 * Math.sin(Math.PI * clamp01((f - 15) / 100)))] });
-      gran({ expr: 'smile', facing: 0.2, look: 0.1 + 0.4 * smooth((f - 30) / 80), facing: 0.1 + 0.2 * smooth((f - 30) / 80), headTilt: 0, hands: [handAt(-0.16, 0.92), handAt(0.16, 0.92)] });
+      teo({ prop: 'mug', expr: 'smile', facing: 0.15, look: 0.1 + 0.3 * smooth((f - 40) / 14), headTilt: 3 * smooth((f - 40) / 14), hands: [handAt(-0.16, 0.8), handAt(0.2, 0.98)] });
+      gran({ expr: 'smile', facing: 0.2, look: 0.1 + 0.4 * smooth((f - 70) / 14), facing: 0.1 + 0.2 * smooth((f - 70) / 14), headTilt: 0, hands: [handAt(-0.16, 0.92), handAt(0.16, 0.92)] });
       st.focus = st.cam.pos.distanceTo(V(0, 1.0, -0.5)); st.cInf = 2; break;
     case 2: { // Lucía. She's nine. She's strict. (she marches in from the right)
       st.cam = cam(V(0.6, 1.2, 3.7), V(0.6, 1.2, 3.5), V(0.5, 0.95, -0.2));
