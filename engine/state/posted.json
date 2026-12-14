@@ -1030,5 +1030,117 @@
   "set": "bedroom at night (new)",
   "status": "scheduled (approved \"post all\")",
   "note": "v2: re-voiced boyfriend -> husband (Nabil, Dec 13: never boyfriend/girlfriend)"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "09:00",
+  "niche": "pescatarian",
+  "title": "This Is How Ana Missed Dinner",
+  "voice": "Liz",
+  "lead": "Ana (new) + Carl (new) + fishmonger (new)",
+  "app": "Tags → Dietary: Pescatarian, Sort → Protein + product locator (H-E-B Keta Salmon, Aisle 7, B28, $8.97)",
+  "music": [
+   "cute-lofi_puffy-pop-parade",
+   "heist_sneak-and-sting",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_bunny-cloud-drift"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "7a83c2dc-1b7b-47dd-8368-99870799de7b",
+  "video": "2026-12-15_0900_fish-counter.mp4",
+  "concept": "ticking clock: fish counter closes in 3 minutes",
+  "twist": "the narrator is wrong (\"Correction:\")",
+  "set": "seafood counter (new) + frozen aisle",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "12:00",
+  "niche": "diabetes",
+  "title": "The Snack Boss Is Nine",
+  "voice": "Evan",
+  "lead": "Grandpa Teo (new) + Lucía, 9 (new) + Grandma (new)",
+  "app": "Nibz chat (HighKey Sandwich Cookies 0g sugar, Catalina Crunch)",
+  "music": [
+   "cozy-vlog_cozy-vlog-stroll",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_sugar-cloud-groove",
+   "spooky-cute_moonlit-trinkets"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "8106e426-d286-436a-ad9d-29852b2e6d37",
+  "video": "2026-12-15_1200_snack-boss.mp4",
+  "concept": "role reversal: 9-year-old granddaughter runs grandpa's snacks",
+  "twist": "it was about someone else all along (Grandma ran the operation)",
+  "set": "grandparents' day kitchen",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "17:00",
+  "niche": "cutting",
+  "title": "Five Nights, One Minibar",
+  "voice": "Brady J",
+  "lead": "Dev (new)",
+  "app": "Goal Presets → Cutting, Sort → Protein + product locator (Barebells, H-E-B Aisle 5, A13, $9.47 4-pack)",
+  "music": [
+   "cute-lofi_sugar-cloud-groove",
+   "toy-box_toybox-afternoon-a",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_candy-sky-bounce"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "6f6b0912-3373-43c4-a613-2d558165d539",
+  "video": "2026-12-15_1700_minibar-week.mp4",
+  "concept": "before/after of a whole week (work-trip day cards)",
+  "twist": "the real win is on the bill (two $12 minibar bars vs $9.47 4-pack)",
+  "set": "hotel room with minibar (new)",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "19:00",
+  "niche": "seed-oil-free",
+  "title": "Operation: Avocado Oil",
+  "voice": "Mike",
+  "lead": "Marisol (new) + husband Rob (new)",
+  "app": "Filters → Tags → Attributes: No Seed Oils (Boulder Canyon Kettle Chips)",
+  "music": [
+   "heist_midnight-misdirection",
+   "midnight-sneak_tiptoe-after-dark-a",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_candy-sky-bounce"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "e6b96787-71c8-4408-90b7-1ffbbd6b953b",
+  "video": "2026-12-15_1900_avocado-heist.mp4",
+  "concept": "heist (format): midnight pantry swap",
+  "twist": "the inside man (the sleeping guard showed her Fitnibz)",
+  "set": "night kitchen + tall pantry",
+  "format": "heist",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "22:00",
+  "niche": "bulking",
+  "title": "Loser Cleans the Mini Fridge",
+  "voice": "Adam - Radio Announcer",
+  "lead": "Jamal (new) + Chris (new)",
+  "app": "Goal Presets → Bulking, Sort → Calories (Planters Trail Mix)",
+  "music": [
+   "game-show_big-ta-da-a",
+   "toy-box_toybox-afternoon-b",
+   "sting_triumphant-tiny-fanfare-a",
+   "spooky-cute_mischief-box",
+   "cute-lofi_candy-sky-bounce"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "9179879d-be7e-4d94-be43-dff8e0b1ff09",
+  "video": "2026-12-15_2200_rematch.mp4",
+  "concept": "competition / bet between roommates",
+  "twist": "the loser opens the fridge and asks for a rematch",
+  "set": "college dorm room (new)",
+  "status": "drafted, awaiting Nabil approval"
  }
 ]
