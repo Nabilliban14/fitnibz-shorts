@@ -17,9 +17,9 @@ export function frameState(f) {
   const s = shotAt(f);
   const st = { shot: s.id, set: 'home', food: [], actors: [], cInf: 0, focus: 3, kick: 0, flash: 0, tint: 0, cam: null };
   const push = (a) => { st.actors.push(a); return a; };
-  const teo = (op) => push({ id: 'teo', o: TEO, view: 'front', x: TX, y: 0, z: TZ, blob: 0.4, op: { mode: 'sit', seat: SEAT, seed: 31, blink: blinkAt(f, 3), facing: 0.3, look: 0.4, hands: [handAt(-0.16, 0.8), handAt(0.16, 0.8)], ...op } });
-  const lucia = (op, x = LX, z = LZ) => push({ id: 'lucia', o: LUCIA, view: 'front', flip: true, x, y: 0, z, scale: KS, blob: 0.4, op: { mode: 'stand', seed: 14, blink: blinkAt(f, 5), facing: 0.4, look: 0.5, hands: [kh(-0.12, 0.5), kh(0.12, 0.5)], ...op } });
-  const gran = (op) => push({ id: 'gran', o: GRAN, view: 'front', x: GX, y: 0, z: GZ, op: { mode: 'stand', seed: 22, blink: blinkAt(f, 7), facing: 0.3, look: 0.3, ...op } });
+  const teo = (op) => push({ id: 'teo', o: TEO, view: 'front', x: TX, y: 0, z: TZ, blob: 0.4, op: { mode: 'sit', seat: SEAT, seed: 31, blink: blinkAt(f, 3), facing: 0.3, look: 0.4, hands: [handAt(-0.16, 0.8), handAt(0.16, 0.8)], overHead: !!op.prop, ...op } });
+  const lucia = (op, x = LX, z = LZ) => push({ id: 'lucia', o: LUCIA, view: 'front', flip: true, x, y: 0, z, scale: KS, blob: 0.4, op: { mode: 'stand', seed: 14, blink: blinkAt(f, 5), facing: 0.4, look: 0.5, hands: [kh(-0.12, 0.5), kh(0.12, 0.5)], overHead: !!op.prop, ...op } });
+  const gran = (op) => push({ id: 'gran', o: GRAN, view: 'front', x: GX, y: 0, z: GZ, op: { mode: 'stand', seed: 22, blink: blinkAt(f, 7), facing: 0.3, look: 0.3, overHead: !!op.prop, ...op } });
   const cam = (p0, p1, l0, l1 = l0, fov = 47) => camKeys([{ f: s.a, pos: p0, look: l0, fov }, { f: s.b, pos: p1, look: l1, fov }], f, 0);
   const flash = (n = 5, a = 0.4) => (f < s.a + n ? a * (1 - (f - s.a) / n) : 0);
   switch (s.id) {
@@ -54,14 +54,14 @@ export function frameState(f) {
       const has = f >= 612;
       lucia({ prop: has ? null : 'hkbox', expr: 'grin', facing: 0.4, look: 0.5, hands: has ? [kh(-0.12, 0.5), kh(0.12, 0.5)] : [kh(-0.12, 0.5), kh(0.32, 0.72)] });
       teo({ prop: has ? 'hkbox' : null, expr: f > 630 ? 'neutral' : 'grin', look: 0.6, facing: 0.4, headTilt: -6 * smooth((f - 630) / 8),
-        hands: has ? [handAt(-0.16, 0.8), handAt(0.24, 1.0)] : [handAt(-0.16, 0.8), handAt(0.16, 0.8)] });
+        hands: has ? [handAt(-0.16, 0.8), handAt(0.3, 0.84)] : [handAt(-0.16, 0.8), handAt(0.16, 0.8)] });
       st.focus = st.cam.pos.distanceTo(V(0.5, 0.9, -0.3)); st.cInf = 3; st.flash = flash(); break;
     }
     case 6: { // Lucía points at Grandma. (pan from the table to Grandma at the counter)
       st.cam = cam(V(0.05, 1.25, 4.85), V(0.05, 1.25, 4.85), V(-0.25, 0.95, -0.6), undefined, 54);
       const pt = smooth((f - 708) / 8);
       lucia({ expr: 'grin', facing: 0.6, look: 0.8, hands: [kh(-0.12, 0.5), kh(0.14 + 0.36 * pt, 0.5 + 0.55 * pt)] }, 0.72, 0.9);
-      teo({ prop: 'hkbox', expr: 'neutral', look: -0.6, facing: -0.3, hands: [handAt(-0.16, 0.8), handAt(0.22, 0.86)] });
+      teo({ prop: 'hkbox', expr: 'neutral', look: -0.6, facing: -0.3, hands: [handAt(-0.16, 0.8), handAt(0.28, 0.82)] });
       gran({ prop: f > 724 ? 'phone' : null, expr: f > 724 ? 'grin' : 'smile', facing: 0.2, look: 0.3, hands: f > 724 ? undefined : [handAt(-0.16, 0.92), handAt(0.16, 0.92)] });
       st.focus = st.cam.pos.distanceTo(V(-0.6, 1.0, -0.8)); st.cInf = 2; st.flash = flash(); break;
     }
