@@ -1146,5 +1146,117 @@
   "twist": "the loser opens the fridge and asks for a rematch",
   "set": "college dorm room (new)",
   "status": "scheduled (approved \"post all\")"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "09:00",
+  "niche": "anti-inflammatory",
+  "title": "The Cashier Saw Everything",
+  "voice": "Lauren",
+  "lead": "Bev, cashier (new) + Imani (new)",
+  "app": "Scan tab barcode → Misses: Anti-Inflammatory; Tags → Attributes → Anti-Inflammatory (Siete Queso Puffs)",
+  "music": [
+   "cute-lofi_pocketful-of-sugar",
+   "spooky-cute_moonlit-jack-in-the-box",
+   "sting_triumphant-tiny-fanfare-a",
+   "cute-lofi_tiny-tea-dreams"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "7c0b2225-4740-4b19-8e3f-62d6763f4e43",
+  "video": "2026-12-16_0900_cashier.mp4",
+  "concept": "the cashier narrates a customer's cart to the next person in line",
+  "twist": "the listener (next customer) has cheese puffs on the belt too",
+  "set": "checkout lane, register 4",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "12:00",
+  "niche": "bulking",
+  "title": "The People vs. Tobi's Snack",
+  "voice": "Adam - Radio Announcer",
+  "lead": "Tobi (new) + judge (new) + defense (new) + prosecutor (new) + jury",
+  "app": "Goal Presets → Bulking, Sort → Calories (Clif Builders) + product locator row (H-E-B Aisle 11)",
+  "music": [
+   "heist_sneak-and-sting",
+   "toy-box_toybox-afternoon-a",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_sugar-cloud-afternoon"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "1fb78591-ce74-47e3-825f-36299ec691cd",
+  "video": "2026-12-16_1200_courtroom.mp4",
+  "format": "courtroom",
+  "concept": "courtroom (format): snack on trial for being too small for a bulk",
+  "twist": "the authority becomes a customer (the judge quietly asks which aisle)",
+  "set": "courtroom (new)",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "17:00",
+  "niche": "halal",
+  "title": "His First Grocery Run Alone",
+  "voice": "Brady J",
+  "lead": "Yusuf (new)",
+  "app": "Nibz chat → Crescent Halal Chicken card → product sheet with H-E-B locator (Meat Market · Back Wall)",
+  "music": [
+   "cozy-vlog_cozy-vlog-stroll",
+   "cute-lofi_bunny-cloud-drift",
+   "sting_triumphant-tiny-fanfare-a",
+   "toy-box_toybox-afternoon-b"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "2d7b261c-ac8f-41c3-bc51-fadbdb04bcc4",
+  "video": "2026-12-16_1700_first-grocery-run.mp4",
+  "concept": "non-snack goal: first apartment's first grocery run from mom's list",
+  "twist": "the list's last line pays off (call me) — mom calls",
+  "set": "first apartment with moving boxes (new)",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "19:00",
+  "niche": "cutting",
+  "title": "Snack Duty, Cutting Edition",
+  "voice": "Jon",
+  "lead": "Hector (new) + soccer dads (new) + kids",
+  "app": "Goal Presets → Cutting, Sort → Protein (Legendary Protein Donut)",
+  "music": [
+   "game-show_big-ta-da-b",
+   "spooky-cute_moonlit-trinkets",
+   "cute-lofi_sugar-cloud-groove",
+   "sting_triumphant-tiny-fanfare-b",
+   "toy-box_toybox-afternoon-a"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "d29403f5-a555-4107-b715-cb6f7bef89f5",
+  "video": "2026-12-16_1900_snack-duty.mp4",
+  "concept": "kids soccer snack duty vs. the other dads' donuts → filter → swap",
+  "twist": "the rivals line up at his cooler",
+  "set": "youth soccer sideline (new)",
+  "x": "drafted (5 credits on publish)",
+  "status": "drafted, awaiting Nabil approval"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "22:00",
+  "niche": "menopause",
+  "title": "Tonight's Forecast: Hot Flashes",
+  "voice": "Liz",
+  "lead": "Denise (new, TV weather presenter)",
+  "app": "Health → Menopause, Sort → Protein (H-E-B sockeye salmon + steamable edamame)",
+  "music": [
+   "nature-doc_great-tiny-wonder",
+   "cute-lofi_puffy-pop-parade",
+   "game-show_big-ta-da-a"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "bc562104-0dc1-43ec-a73b-a501eed04256",
+  "video": "2026-12-16_2200_forecast.mp4",
+  "concept": "weather-report parody: her own hot flashes as the forecast",
+  "twist": "tomorrow's forecast: 90% chance of salmon (dinner becomes the weather)",
+  "set": "TV weather studio (new)",
+  "status": "drafted, awaiting Nabil approval"
  }
 ]
