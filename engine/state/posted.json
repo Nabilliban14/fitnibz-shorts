@@ -1167,7 +1167,7 @@
   "concept": "the cashier narrates a customer's cart to the next person in line",
   "twist": "the listener (next customer) has cheese puffs on the belt too",
   "set": "checkout lane, register 4",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")"
  },
  {
   "date": "2026-12-16",
@@ -1190,7 +1190,8 @@
   "concept": "courtroom (format): snack on trial for being too small for a bulk",
   "twist": "the authority becomes a customer (the judge quietly asks which aisle)",
   "set": "courtroom (new)",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "https://www.youtube.com/watch?v=W4YTMkn0PhU"
  },
  {
   "date": "2026-12-16",
@@ -1212,7 +1213,8 @@
   "concept": "non-snack goal: first apartment's first grocery run from mom's list",
   "twist": "the list's last line pays off (call me) — mom calls",
   "set": "first apartment with moving boxes (new)",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "https://www.youtube.com/watch?v=RQ_0dqBhHZU"
  },
  {
   "date": "2026-12-16",
@@ -1236,7 +1238,8 @@
   "twist": "the rivals line up at his cooler",
   "set": "youth soccer sideline (new)",
   "x": "drafted (5 credits on publish)",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")",
+  "youtube": "https://www.youtube.com/watch?v=ER6c-9zwuXk"
  },
  {
   "date": "2026-12-16",
@@ -1257,6 +1260,6 @@
   "concept": "weather-report parody: her own hot flashes as the forecast",
   "twist": "tomorrow's forecast: 90% chance of salmon (dinner becomes the weather)",
   "set": "TV weather studio (new)",
-  "status": "drafted, awaiting Nabil approval"
+  "status": "scheduled (approved \"post all\")"
  }
 ]
