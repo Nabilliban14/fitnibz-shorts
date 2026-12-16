@@ -41,9 +41,12 @@ ROWS.forEach((r, i) => { if (r.y > 0) box(G, mat('#ffffff', P.carpet('#4f629a'))
 export const SEATX = (k) => -2.0 + k * 0.8;
 // Rafael's salad (front row, seat k = 2 → x -0.58) and notebook
 export const SALAD = [SEATX(2), 0.77, 0.2];
+const SALADBITS = []; // one leaf hides per bite (st.saladEaten)
 { const g = new THREE.Group(); G.add(g); g.position.set(...SALAD);
   add(g, new THREE.SphereGeometry(0.13, 22, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat('#ffffff'), 0, 0.13, 0);
-  for (let i = 0; i < 12; i++) sph(g, 0.045, ['#56a85e', '#7cc36a', '#3f8f4f', '#e8483f'][i % 4], 0.07 * Math.cos(i * 1.4) * ((i % 3) / 2 + 0.4), 0.12 + 0.015 * (i % 2), 0.07 * Math.sin(i * 1.4) * ((i % 3) / 2 + 0.4)); }
+  for (let i = 0; i < 12; i++) SALADBITS[i] = sph(g, 0.045, ['#56a85e', '#7cc36a', '#3f8f4f', '#e8483f'][i % 4], 0.07 * Math.cos(i * 1.4) * ((i % 3) / 2 + 0.4), 0.12 + 0.015 * (i % 2), 0.07 * Math.sin(i * 1.4) * ((i % 3) / 2 + 0.4)); }
+export const DFORK = new THREE.Group(); G.add(DFORK); DFORK.position.set(SALAD[0] + 0.2, 0.775, SALAD[2] + 0.02); DFORK.rotation.y = 0.5;
+add(DFORK, new THREE.BoxGeometry(0.018, 0.008, 0.13), mat('#c9d0d6'), 0, 0.004, 0); for (const dx of [-0.008, 0, 0.008]) add(DFORK, new THREE.BoxGeometry(0.004, 0.006, 0.04), mat('#c9d0d6'), dx, 0.004, -0.08);
 for (const x of [SEATX(1), SEATX(3), SEATX(4)]) box(G, mat('#f4f1ea'), x - 0.12, 0.775, 0.08, 0.24, 0.012, 0.18, 0, { cast: false });
 // exit door on the back wall (hinged at x 4.5), EXIT sign above
 const door = new THREE.Group(); G.add(door); door.position.set(4.5, 0, 5.15);
@@ -55,13 +58,15 @@ const LH = { dir: [-0.35, 0.85, 0.5], tgt: [0, 0, -1], lit: [1.44, 1.38, 1.28], 
 
 // ---------------- AISLE 13 (x 100) ----------------
 const aisle = makeAisle(100); aisle.cart.visible = false;
-box(aisle.group, flat('#ffffff', ctex('aisle13', 768, 192, (g, w, h) => { g.fillStyle = '#2a9d8f'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.font = 'bold 78px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('AISLE 13 · GRANOLA', w / 2, h / 2 + 4); g.strokeStyle = '#2a1630'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10); })), -0.95, 2.6, -5.9, 1.9, 0.5, 0.05, 0, { cast: false });
+box(aisle.group, flat('#ffffff', ctex('aisle13', 768, 192, (g, w, h) => { g.fillStyle = '#2a9d8f'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.font = 'bold 62px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('AISLE 13 · GRANOLA', w / 2, h / 2 + 4); g.strokeStyle = '#2a1630'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10); })), -0.95, 2.6, -5.9, 1.9, 0.5, 0.05, 0, { cast: false });
 export const GBOX = new THREE.Group(); aisle.group.add(GBOX);
-const gT = ctex('kgran', 256, 384, (g, w, h) => { g.fillStyle = '#7a4a2f'; g.fillRect(0, 0, w, h); g.fillStyle = '#f4ecd8'; g.fillRect(0, 90, w, 150); g.fillStyle = '#7a4a2f'; g.font = 'bold 56px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PROTEIN', w / 2, 140); g.fillText('GRANOLA', w / 2, 200);
+const gT = ctex('kgran', 256, 384, (g, w, h) => { g.fillStyle = '#7a4a2f'; g.fillRect(0, 0, w, h); g.fillStyle = '#f4ecd8'; g.fillRect(0, 90, w, 150); g.fillStyle = '#7a4a2f'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PROTEIN', w / 2, 140); g.fillText('GRANOLA', w / 2, 200);
   g.fillStyle = '#f2c14e'; g.beginPath(); g.arc(w / 2, 310, 46, 0, 7); g.fill(); g.fillStyle = '#7a4a2f'; g.font = 'bold 40px sans-serif'; g.fillText('17g', w / 2, 312); g.strokeStyle = '#2a1630'; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12); });
 add(GBOX, new THREE.BoxGeometry(0.22, 0.32, 0.07), [mat('#7a4a2f'), mat('#7a4a2f'), mat('#7a4a2f'), mat('#7a4a2f'), flat('#ffffff', gT), mat('#7a4a2f')], 0, 0, 0);
 export const SETS = { hall: { group: G, light: LH }, aisle };
 export function setWorld(st) {
+  DFORK.visible = !!st.deskFork;
+  const EAT = [1, 7, 4, 10]; SALADBITS.forEach((m, i) => { if (m) m.visible = !(EAT.indexOf(i) >= 0 && EAT.indexOf(i) < (st.saladEaten || 0) * 2); });
   DOOR.rotation.y = -(st.door || 0) * 1.3;
   if (st.gbox) { GBOX.visible = true; GBOX.position.set(st.gbox[0] - 100, st.gbox[1], st.gbox[2]); GBOX.rotation.set(0, st.gbox[3] || 0, st.gbox[4] || 0); } else GBOX.visible = false;
 }

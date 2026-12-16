@@ -50,7 +50,7 @@ export function drawOverlay(g, f, st, proj) {
   if (st.shot === 5) gps(g, f, 374, 411, 'Recalculating', 'Finding a better route...', 'spin', '#3b3f52');
   if (st.shot === 6) drawPhone(g, f, PHONE);
   if (st.shot === 7) stamp(g, f, 716, 751, W / 2, 330, 'ROUTE COMPLETE', { size: 96, fill: '#ffffff', box: '#1f6f5c' });
-  if (st.shot === 8) gps(g, f, 756, 808, '48 mi', 'Continue on the highway', 'up');
+  if (st.shot === 8) gps(g, f, 756, 808, '48 mi', 'Continue straight', 'up');
   if (st.shot === 9) gauge(g, f, 826, 859);
   captions(g, f);
 }

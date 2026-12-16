@@ -12,8 +12,10 @@ const PHONE = { // Filters → Tags → Dietary: Vegan, then Scan tab → Lenny 
   products: [],
   detail: { name: "Lenny & Larry's Cookie", kind: 'bakery', sub: '200 cal · 8g plant protein', extra: 'Vegan · no butter, no eggs', verdict: 'Meets every filter' },
 };
-function timer(g, f) { // round clock: 10 → 0, one tick every 33 frames from "ten seconds"
-  if (f < 112 || f > 476) return; const left = Math.max(0, 10 - Math.floor((f - 112) / 33)), k = backOut((f - 112) / 8, 2), tick = ((f - 112) % 33) / 33;
+function timer(g, f) { // a fresh 10-second clock each round (shown full during the intro), frozen when she buzzes in (reviewer, Dec 16: one clock ran out before the final answer)
+  if (f < 112 || f > 476) return;
+  const R = [[151, 200], [240, 296], [344, 99999]], r = [...R].reverse().find(([a]) => f >= a);
+  const el = r ? Math.min(f, r[1]) - r[0] : 0, left = Math.max(0, 10 - Math.floor(el / 30)), k = backOut((f - 112) / 8, 2), tick = r ? (el % 30) / 30 : 0;
   g.save(); g.translate(W - 150, 470); g.scale(k, k);
   g.fillStyle = '#1d2230'; g.beginPath(); g.arc(0, 0, 98, 0, 7); g.fill(); g.lineWidth = 10; g.strokeStyle = PLUM; g.stroke();
   g.strokeStyle = left <= 3 ? '#e8483f' : '#ffd84a'; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 76, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (left - tick) / 10); g.stroke();
@@ -27,8 +29,8 @@ function chip(g, f, f0, f1, text, bg, y = 330, size = 78) { if (f < f0 || f > f1
   g.fillStyle = bg; rr(g, -w / 2, -size * 0.77, w, size * 1.54, size * 0.77); g.fill(); g.lineWidth = 10; g.strokeStyle = PLUM; g.stroke(); g.fillStyle = '#fff'; g.fillText(text, 0, 5); g.restore(); }
 export function drawOverlay(g, f, st, proj) {
   if (st.shot === 2) chip(g, f, 74, 150, 'VEGAN', '#56a85e', 330, 96);
-  if (st.shot === 3) { chip(g, f, 152, 200, 'ROUND 1', '#4f8fd6', 330, 80); stamp(g, f, 206, 239, W / 2, 330, 'NOT VEGAN', { size: 100, fill: '#ffffff', box: '#e8483f' }); bigX(g, f, 206, 239, W / 2, 800); }
-  if (st.shot === 4) { chip(g, f, 242, 296, 'ROUND 2', '#4f8fd6', 330, 80); stamp(g, f, 303, 343, W / 2, 330, 'NOT VEGAN', { size: 100, fill: '#ffffff', box: '#e8483f' }); bigX(g, f, 303, 343, W / 2, 800); }
+  if (st.shot === 3) { chip(g, f, 152, 200, 'ROUND 1', '#4f8fd6', 330, 80); stamp(g, f, 206, 239, W / 2, 330, 'NOT VEGAN', { size: 100, fill: '#ffffff', box: '#e8483f' }); bigX(g, f, 206, 239, W * 0.74, 700); }
+  if (st.shot === 4) { chip(g, f, 242, 296, 'ROUND 2', '#4f8fd6', 330, 80); stamp(g, f, 303, 343, W / 2, 330, 'NOT VEGAN', { size: 100, fill: '#ffffff', box: '#e8483f' }); bigX(g, f, 303, 343, W * 0.74, 700); }
   if (st.shot === 5) banner(g, f, 345, 410, 'FINAL ROUND', { y: 330, bg: '#b8467a', size: 96 });
   if (st.shot >= 2 && st.shot <= 5) timer(g, f);
   if (st.shot === 6) drawPhone(g, f, PHONE);

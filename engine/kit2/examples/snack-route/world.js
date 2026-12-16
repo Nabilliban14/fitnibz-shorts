@@ -33,6 +33,12 @@ for (const x of [-2.6, 2.6]) { box(F, mat('#c9ced6'), x - 0.9, 0, -2.4, 1.8, 0.1
   const pmp = new THREE.Group(); F.add(pmp); pmp.position.set(x, 0.18, -2.0);
   add(pmp, new THREE.BoxGeometry(0.6, 1.5, 0.4), [mat('#2a9d8f'), mat('#2a9d8f'), mat('#2a9d8f'), mat('#2a9d8f'), pumpFace, mat('#2a9d8f')], 0, 0.75, 0);
   add(pmp, new THREE.BoxGeometry(0.08, 0.3, 0.12), mat('#1d2230'), 0.34, 0.9, 0.1); }
+// Luis's parked car (same teal as the road car) at the left pump, nose toward -x
+{ const C = new THREE.Group(); F.add(C); C.position.set(97.7 - 100, 0, -0.6);
+  box(C, mat('#2a9d8f'), -1.5, 0.3, -0.95, 3.0, 0.6, 1.9); box(C, mat('#2a9d8f'), -0.9, 0.9, -0.88, 1.7, 0.55, 1.76);
+  const glassM = mat('#2f4a66'); box(C, glassM, -0.85, 0.98, 0.89, 1.6, 0.4, 0.03, 0, { cast: false }); box(C, glassM, -0.85, 0.98, -0.92, 1.6, 0.4, 0.03, 0, { cast: false });
+  box(C, mat('#d9dde3'), -1.55, 0.3, -0.95, 0.06, 0.18, 1.9); box(C, mat('#d9dde3'), 1.5, 0.3, -0.95, 0.06, 0.18, 1.9);
+  for (const [x, z] of [[-0.95, -0.97], [0.95, -0.97], [-0.95, 0.97], [0.95, 0.97]]) add(C, new THREE.CylinderGeometry(0.32, 0.32, 0.22, 20), mat('#1d2230'), x, 0.32, z, { rx: Math.PI / 2 }); }
 // price board on a pole (left)
 box(F, mat('#3b3f52'), -7.2, 0, -5.0, 0.15, 3.0, 0.15);
 box(F, flat('#ffffff', ctex('priceboard', 256, 320, (g, w, h) => { g.fillStyle = '#1d2230'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.fillText('REGULAR', w / 2, 70); g.fillStyle = '#ffd84a'; g.font = 'bold 84px monospace'; g.fillText('2.89', w / 2, 170); g.fillStyle = '#ffffff'; g.font = 'bold 36px sans-serif'; g.fillText('SNACKS ▸', w / 2, 260); g.strokeStyle = '#f2c14e'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10); })), -7.75, 3.0, -5.0, 1.2, 1.5, 0.12, 0, { cast: false });

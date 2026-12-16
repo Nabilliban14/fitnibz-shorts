@@ -22,7 +22,7 @@ export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) ?? SHOTS[SH
 const RX = SEATX(2), RZ = ROWS[0].z + 0.58, PX = LECT.x, PZ = LECT.z - 0.35, B3 = [222, 268];
 export function frameState(f) {
   const s = shotAt(f);
-  const st = { shot: s.id, set: 'hall', actors: [], cInf: 0, focus: 3, kick: 0, flash: 0, tint: 0, cam: null, door: 0, gbox: null };
+  const st = { shot: s.id, set: 'hall', actors: [], cInf: 0, focus: 3, kick: 0, flash: 0, tint: 0, cam: null, door: 0, gbox: null, saladEaten: f >= 330 ? 2 : 0 };
   const sit = (id, o, x, row, op) => st.actors.push({ id, o, view: 'front', x, y: ROWS[row].y, z: ROWS[row].z + 0.58, blob: 0, op: { mode: 'sit', seat: 0.51, seed: id.length * 5 + x * 3, blink: blinkAt(f, (id.length * 3) % 7), ...op } });
   const stand = (id, o, x, z, op) => st.actors.push({ id, o, view: 'front', x, y: 0, z, blob: 0.45, op: { mode: 'stand', seed: id.length * 5 + 2, blink: blinkAt(f, id.length + 2), ...op } });
   const still = (p0, p1, l0, fov = 46) => camKeys([{ f: s.a, pos: p0, look: l0, fov }, { f: s.b, pos: p1, look: l0.clone(), fov }], f, 0);
@@ -47,8 +47,13 @@ export function frameState(f) {
     }
     case 3: { // Rafael, front row, has eaten three salads this week and gained nothing. (two salad bites)
       st.cam = classCam();
-      const op = { prop: 'fork', propAng: EAT_ANG, overHead: true }, k = biteK(f, B3, 6, 5, 7);
-      sit('rafael', RAFAEL, RX, 0, { ...op, seed: 21, expr: k > 0.6 ? 'shock' : chewing(f, B3) ? 'neutral' : f > 284 ? 'dazed' : 'neutral', facing: 0, look: 0.1, hands: [desk[0], biteHand(RAFAEL, { mode: 'sit', seat: 0.51, seed: 21, ...op }, k, [0.16, 0.86], 'fork')] });
+      // each bite: fork dips into the bowl (leaf on), up to the mouth (leaf gone at the bite), back down empty; one leaf pair leaves the bowl per bite
+      const REST = [0.24, 0.8], DIP = [0.1, 0.74], k = biteK(f, B3, 6, 5, 7);
+      const s0 = B3.find((s) => f >= s - 14 && f < s + 11), dip = s0 === undefined ? 0 : f < s0 - 8 ? smooth((f - s0 + 14) / 6) : 1;
+      const rest = [lerp(REST[0], DIP[0], dip), lerp(REST[1], DIP[1], dip)];
+      const op = { prop: 'fork', propAng: EAT_ANG, overHead: true, forkFood: B3.some((s) => f >= s - 8 && f < s + 8) };
+      st.saladEaten = B3.filter((s) => f >= s - 8).length;
+      sit('rafael', RAFAEL, RX, 0, { ...op, seed: 21, expr: k > 0.6 ? 'shock' : chewing(f, B3) ? 'neutral' : f > 284 ? 'dazed' : 'neutral', facing: 0, look: 0.1, hands: [desk[0], biteHand(RAFAEL, { mode: 'sit', seat: 0.51, seed: 21, ...op }, k, rest, 'fork')] });
       classmates();
       st.focus = st.cam.pos.distanceTo(V(RX, 1.05, RZ)); st.cInf = 3; st.flash = fin(); break;
     }
@@ -59,7 +64,7 @@ export function frameState(f) {
     }
     case 5: { // phone
       st.cam = still(V(-0.4, 1.42, -1.05), V(-0.4, 1.41, -0.85), V(-0.4, 1.05, RZ), 46);
-      sit('rafael', RAFAEL, RX, 0, { prop: 'phone', seed: 21, expr: f > 760 ? 'grin' : 'smile', facing: 0, look: 0.1 });
+      sit('rafael', RAFAEL, RX, 0, { prop: 'phone', seed: 21, expr: f > 760 ? 'grin' : 'smile', facing: 0, look: 0.1, hands: [handAt(-0.07, 0.98), handAt(0.05, 1.0)] }); st.deskFork = true; st.saladEaten = 2;
       classmates();
       st.focus = st.cam.pos.distanceTo(V(RX, 1.05, RZ)); st.flash = fin(0.6);
       st.cInf = f < 416 ? 3 : 3 + 12 * smooth((f - 416) / 12) * (1 - smooth((f - 793) / 12)); break;
@@ -71,17 +76,17 @@ export function frameState(f) {
     }
     case 7: { // Rafael has left the building. (empty seat, salad left behind, exit door swinging shut)
       st.cam = still(V(-0.4, 1.55, -1.95), V(-0.4, 1.54, -1.8), V(-0.4, 1.0, 1.2), 56);
+      st.deskFork = true; st.saladEaten = 2;
       st.door = Math.max(0, Math.sin(clamp01((f - 868) / 50) * Math.PI) * (1 - clamp01((f - 868) / 56)));
       classmates(4.5);
       st.focus = st.cam.pos.distanceTo(V(RX, 1.0, RZ)); st.cInf = 2; st.flash = fin(); break;
     }
     case 8: { // He's already in aisle thirteen. (granola box off the shelf, into the cart)
       st.set = 'aisle';
-      st.cam = still(V(99.85, 1.55, 1.9), V(99.85, 1.54, 1.75), V(100.0, 1.2, -1.5), 50);
-      const lift = smooth((f - 930) / 14), x = 100 - 0.42, z = -0.6;
-      const gx = lerp(100 - 1.25, x + 0.2, lift), gy = lerp(1.2, 1.12, lift), gz = lerp(-0.9, z + 0.06, lift);
-      st.gbox = [gx, gy, gz, 0, 0.1 * lift];
-      stand('rafael', RAFAEL, x, z, { seed: 21, expr: 'grin', facing: 0.2, look: 0.3, overHead: false, hands: [handAt(-0.2, 0.9), handAt(gx - x - 0.02, gy - 0.12)] });
+      st.cam = still(V(99.62, 1.5, 1.9), V(99.62, 1.49, 1.75), V(99.66, 1.2, -1.5), 50);
+      const lift = smooth((f - 930) / 16), x = 100 - 0.42, z = -0.6, hy = 0.94 + 0.06 * lift; // box already in his hand (taken off the shelf), lifted to show it
+      st.gbox = [x + 0.3, hy + 0.15, z + 0.07, 0, 0];
+      stand('rafael', RAFAEL, x, z, { seed: 21, expr: 'grin', facing: 0.2, look: 0.3, overHead: true, hands: [handAt(-0.2, 0.9), handAt(0.3, hy)] });
       st.focus = st.cam.pos.distanceTo(V(x, 1.2, z)); st.cInf = 2.5; st.flash = fin(); break;
     }
   }

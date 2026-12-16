@@ -31,9 +31,10 @@ for (const x of [-3.5, -1.2, 1.2, 3.5]) { add(G, new THREE.CylinderGeometry(0.14
 export const PODIUM = { x: -0.85, z: -1.0, top: 0.82 };
 const podT = (name, col) => flat('#ffffff', sign('pod' + name, 256, 320, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.fillRect(16, 110, w - 32, 100); g.fillStyle = '#2a1630'; g.font = 'bold 68px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, w / 2, 162); g.strokeStyle = '#2a1630'; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12); }));
 add(G, new THREE.BoxGeometry(0.62, 0.82, 0.42), [mat('#2a9d8f'), mat('#2a9d8f'), mat('#ffd84a'), mat('#2a9d8f'), podT('JUNE', '#2a9d8f'), mat('#2a9d8f')], PODIUM.x, 0.41, PODIUM.z);
-export const BUZZER = [PODIUM.x + 0.15, PODIUM.top, PODIUM.z + 0.05];
+export const BUZZER = [PODIUM.x + 0.15, PODIUM.top, PODIUM.z - 0.17]; // at the back edge of the podium top, right in front of June
 cyl(G, 0.07, 0.08, 0.04, '#2b2e36', BUZZER[0], PODIUM.top, BUZZER[2]);
 export const BUZZ = add(G, new THREE.SphereGeometry(0.06, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat('#e8483f'), BUZZER[0], PODIUM.top + 0.04, BUZZER[2]);
+BUZZ.scale.set(1.15, 0.45, 1.15); // a flat arcade-style button the palm can sit on
 // host podium (right)
 add(G, new THREE.BoxGeometry(0.56, 0.85, 0.38), [mat('#b8467a'), mat('#b8467a'), mat('#ffd84a'), mat('#b8467a'), podT('HOST', '#b8467a'), mat('#b8467a')], 0.95, 0.425, -1.15);
 // centre pedestal + turntable (top 1.0)
@@ -57,7 +58,7 @@ ITEMS.gummy = gummyBag(); TT.add(ITEMS.gummy);
   add(g, new THREE.BoxGeometry(0.34, 0.34, 0.06), [mat('#ffffff'), mat('#ffffff'), mat('#4f8fd6'), mat('#56a85e'), front, front], 0, 0.19, 0); }
 // prize: tower of gummy-bear bags (rises out of the pedestal area)
 export const PRIZE = new THREE.Group(); G.add(PRIZE);
-for (let r = 0; r < 5; r++) for (let i = 0; i < 5 - r; i++) { const b = gummyBag(0.8); PRIZE.add(b); b.position.set(-0.52 + i * 0.26 + r * 0.13, r * 0.33, 0); b.rotation.y = 0.12 * Math.sin(i * 3 + r); }
+for (let r = 0; r < 4; r++) for (let i = 0; i < 4 - r; i++) { const b = gummyBag(0.58); PRIZE.add(b); b.position.set(-0.285 + i * 0.19 + r * 0.095, r * 0.245, 0); b.rotation.y = 0.08 * Math.sin(i * 3 + r); } // 4-wide base (0.74 m) fits on the 0.76 m pedestal top
 PRIZE.position.set(PED[0], 0.9, PED[2] - 0.05);
 export const SETS = { studio: { group: G, light: { dir: [-0.35, 0.9, 0.55], tgt: [0, 0, -1.5], lit: [1.5, 1.4, 1.36], shade: [0.6, 0.55, 0.9], lift: [0.04, 0.03, 0.08], bg: '#1d1a3a', sat: 1.12, tint: '#ffffff' } } };
 export function setWorld(st, f) {
@@ -66,5 +67,5 @@ export function setWorld(st, f) {
   SIGN.visible = st.sign !== false;
   PRIZE.visible = st.prize > 0; PRIZE.scale.set(1, Math.max(0.01, st.prize || 0), 1);
   BULBS.forEach((b, i) => b.material.color.set((Math.floor(f / 6) + i) % 2 ? '#fff3b0' : '#ffb000'));
-  BUZZ.position.y = PODIUM.top + 0.04 - (st.press || 0) * 0.025;
+  BUZZ.position.y = PODIUM.top + 0.04 - (st.press || 0) * 0.025; BUZZ.material.color.set(st.lit || st.press ? '#ffe45c' : '#e8483f'); // lights up bright when pressed
 }

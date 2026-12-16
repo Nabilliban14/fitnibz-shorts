@@ -13,7 +13,7 @@ export const SHOTS = [
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) ?? SHOTS[SHOTS.length - 1];
 function speed(g) { if (g < 752) return 0.45; if (g < 822) return 0.45; return 0.45 * (1 - smooth((g - 822) / 26)); }
 function distAt(f) { let d = 0; for (let g = 0; g < f; g++) d += speed(g); return d; }
-const MX = 200, LX = 200.55, LZ = -1.85, B7 = [716];
+const MX = 200, LX = 200.55, LZ = -1.85, B7 = [714];
 const WH = 0.9;
 const onWheel = (f, k = 1) => { const t = 0.012 * Math.sin(f * 0.12) * k; return [handAt(-0.14, WH + 0.08 + t), handAt(0.14, WH + 0.08 - t)]; };
 export function frameState(f) {
@@ -34,8 +34,12 @@ export function frameState(f) {
     }
     case 2: { // Luis is cutting, and road trips are his weakness. (forecourt: walks from the pump to the door)
       st.set = 'fore';
-      st.cam = still(V(104.2, 1.8, 3.2), V(104.0, 1.78, 3.0), V(101.0, 1.5, -3.6), 50);
-      const w = smooth((f - 108) / 85), x = lerp(103.1, 100.2, w), z = lerp(-1.6, -5.4, w);
+      st.cam = still(V(100.2, 2.0, 6.6), V(100.2, 1.98, 6.3), V(99.4, 1.25, -3.0), 58);
+      // walks AROUND the pump island (x 101.7..103.5, z -2.4..-1.6): along its front edge, then up the clear lane to the door
+      // gets out of his parked car (left pump, x 96.2..99.2) and walks straight to the door, clear of both pump islands
+      const PATH = [[99.55, -0.55], [99.7, -1.6], [100.15, -5.5]], L1 = Math.hypot(0.15, 1.05), L2 = Math.hypot(0.45, 3.9);
+      const w = smooth((f - 106) / 98), d = w * (L1 + L2), [[ax, az], [bx, bz]] = d < L1 ? [PATH[0], PATH[1]] : [PATH[1], PATH[2]], u = d < L1 ? d / L1 : (d - L1) / L2;
+      const x = lerp(ax, bx, u), z = lerp(az, bz, u);
       luis({ mode: w > 0 && w < 1 ? 'stroll' : 'stand', phase: f / 9, expr: f > 168 ? 'grin' : 'smile', facing: -0.3, look: -0.2, hands: w > 0 && w < 1 ? null : rest }, x, 0, z);
       st.focus = st.cam.pos.distanceTo(V(x, 1.2, z)); st.cInf = 1.5; st.flash = fin(); break;
     }
@@ -54,9 +58,10 @@ export function frameState(f) {
     }
     case 5: { // Recalculating.
       st.set = 'mart';
-      st.cam = still(V(200.4, 1.5, 1.0), V(200.4, 1.5, 0.95), V(200.35, 1.3, -2.0), 48);
-      luis({ expr: 'nervous', facing: -0.2, look: -0.1, headTilt: 5 * Math.sin(f * 0.3), hands: rest }, LX, 0, LZ);
-      st.kick = jolt(f, 376, 6); st.focus = st.cam.pos.distanceTo(V(LX, 1.3, LZ)); st.cInf = 3; break;
+      // a real cut (new angle + flash); he still holds the candy bar — it goes back on the shelf off-screen, over the next cut
+      st.cam = still(V(200.05, 1.55, 1.15), V(200.07, 1.55, 1.07), V(200.4, 1.38, -1.9), 48);
+      luis({ prop: 'bar1', expr: 'nervous', facing: -0.3, look: -0.4, headTilt: 5 * Math.sin(f * 0.3), hands: [rest[0], handAt(0.16, 1.12)] }, LX, 0, LZ);
+      st.kick = jolt(f, 378, 6); st.focus = st.cam.pos.distanceTo(V(LX, 1.3, LZ)); st.cInf = 3; st.flash = fin(); break;
     }
     case 6: { // phone: barcode scanner → Pure Protein → Meets every filter
       st.set = 'mart';
@@ -68,7 +73,7 @@ export function frameState(f) {
     case 7: { // Route complete. (a real bite of the protein bar)
       st.set = 'mart';
       st.cam = still(V(200.45, 1.5, 1.1), V(200.45, 1.49, 1.0), V(200.4, 1.3, -2.0), 48);
-      const op = { prop: 'bar2', overHead: true }, k = biteK(f, B7, 6, 5, 7);
+      const op = { prop: 'bar2', overHead: true }, k = biteK(f, B7, 9, 5, 9);
       luis({ ...op, expr: k > 0.6 ? 'shock' : chewing(f, B7) ? 'grin' : 'smile', facing: 0, look: 0.1, hands: [rest[0], biteHand(LUIS, { mode: 'stand', seed: 17, ...op }, k, [0.18, 1.02], 'bar2')] }, LX, 0, LZ);
       st.focus = st.cam.pos.distanceTo(V(LX, 1.3, LZ)); st.cInf = 3; st.flash = fin(); break;
     }

@@ -1990,7 +1990,7 @@ export const bodyFront = (p, o, opts)=>{
             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
             p.band([R(0, 4), R(2, -40)], "#c9ccd2", 3 * u, 1.2 * u, "round");
             for (const k of [-4, 0, 4]) p.stroke([R(2 + k, -40), R(2 + k, -50)], 1.6 * u, "#c9ccd2");
-            const c = R(2, -50); p.ell(c[0], c[1], 7 * u, 5 * u, "#7cc36a", 1.6 * u);
+            if (opts.forkFood !== false) { const c = R(2, -50); p.ell(c[0], c[1], 7 * u, 5 * u, opts.forkFoodColor || "#7cc36a", 1.6 * u); }
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "magnifier") {
             p.band([[hx, hy + 6 * u], [hx + 6 * u, hy - 22 * u]], "#5a3b2a", 4.5 * u, 1.4 * u, "round");

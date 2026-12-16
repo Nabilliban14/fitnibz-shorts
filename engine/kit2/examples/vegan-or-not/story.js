@@ -12,7 +12,8 @@ export const SHOTS = [
   { id: 5, a: 344, b: 478 }, { id: 6, a: 479, b: 769 }, { id: 7, a: 770, b: 860 }, { id: 8, a: 861, b: 937 },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) ?? SHOTS[SHOTS.length - 1];
-const JX = PODIUM.x, JZ = PODIUM.z - 0.3, HX = 0.95, HZ = -1.45;
+const JX = PODIUM.x, JZ = PODIUM.z - 0.12, // June stands right at the podium; the buzzer sits just behind her hand plane so the hand is drawn ON it
+      HX = 0.95, HZ = -1.45;
 export function frameState(f) {
   const s = shotAt(f);
   const st = { shot: s.id, set: 'studio', actors: [], cInf: 0, focus: 3, kick: 0, flash: 0, tint: 0, cam: null, item: null, spin: true, prize: 0, press: 0 };
@@ -21,15 +22,15 @@ export function frameState(f) {
   const fin = (k = 0.45) => (s.a === 0 ? 0 : f < s.a + 5 ? k * (1 - (f - s.a) / 5) : 0);
   const rest = [handAt(-0.2, 0.9), handAt(0.2, 0.9)];
   // buzzer press: right hand comes down on the buzzer at frame b (world → card units)
-  const buzz = (b) => { const k = f >= b - 6 && f < b + 10 ? (f < b ? smooth((f - b + 6) / 6) : 1 - smooth((f - b - 4) / 6)) : 0; st.press = Math.max(st.press, f >= b && f < b + 6 ? 1 : 0);
-    return handAt(BUZZER[0] - JX, PODIUM.top + 0.08 + (1 - k) * 0.12); };
+  const buzz = (b) => { const k = f >= b - 6 && f < b + 10 ? (f < b ? smooth((f - b + 6) / 6) : 1 - smooth((f - b - 4) / 6)) : 0; st.press = Math.max(st.press, f >= b && f < b + 6 ? 1 : 0); st.lit = st.lit || (f >= b && f < b + 26);
+    return handAt(BUZZER[0] - JX, PODIUM.top + 0.03 + (1 - k) * 0.16); }; // hand lands ON the dome top (projected)
   const host = (op) => actor('host', HOST, HX, HZ, { facing: -0.35, look: -0.5, ...op });
   const june = (op) => actor('june', JUNE, JX, JZ, { facing: 0.3, look: 0.4, ...op });
-  const wide = () => still(V(0.05, 1.75, 3.3), V(0.05, 1.74, 3.15), V(0.05, 1.45, -1.9), 58);
-  if ([2, 3, 4, 6].includes(s.id) || (s.id === 5 && f > 372)) st.sign = false;
+  const wide = () => still(V(0.0, 1.75, 3.3), V(0.0, 1.74, 3.15), V(0.0, 1.45, -1.9), 60);
+  if ([2, 3, 4, 6].includes(s.id) || (s.id === 5 && f >= 379)) st.sign = false;
   switch (s.id) {
     case 1: { // Welcome back to Vegan or Not!
-      st.cam = camKeys([{ f: 0, pos: V(0, 2.2, 5.2), look: V(0, 2.0, -3), fov: 52 }, { f: 62, pos: V(0.05, 1.75, 3.3), look: V(0.05, 1.5, -1.9), fov: 58 }], f, 0);
+      st.cam = camKeys([{ f: 0, pos: V(0, 2.2, 5.2), look: V(0, 2.0, -3), fov: 52 }, { f: 62, pos: V(0.0, 1.75, 3.3), look: V(0.0, 1.5, -1.9), fov: 60 }], f, 0);
       const up = 0.5 + 0.5 * Math.sin(f * 0.35);
       host({ expr: 'grin', hands: [handAt(-0.32, 1.35 + 0.05 * up), handAt(0.32, 1.35 + 0.05 * (1 - up))] });
       june({ expr: 'grin', hands: rest });
@@ -43,17 +44,17 @@ export function frameState(f) {
     case 3: case 4: { // round items: gummy bears / Caesar dressing
       st.item = s.id === 3 ? 'gummy' : 'caesar';
       const b = s.id === 3 ? 200 : 296;
-      st.cam = camKeys([{ f: s.a, pos: V(0.05, 1.5, 0.4), look: V(PED[0], 1.1, PED[2]), fov: 44 }, { f: s.a + 40, pos: V(-0.4, 1.65, 2.0), look: V(-0.4, 1.2, -1.5), fov: 54 }, { f: s.b, pos: V(-0.4, 1.65, 1.9), look: V(-0.4, 1.2, -1.5), fov: 54 }], f, 0);
+      st.cam = still(V(-0.4, 1.6, 1.25), V(-0.4, 1.59, 1.12), V(-0.4, 1.15, -1.5), 58); // June + pedestal both in frame for the whole round
       june({ expr: f > b ? 'grin' : 'stern', facing: 0.4, look: 0.6, hands: [handAt(-0.18, 1.06), buzz(b)] });
       host({ expr: f > b + 6 ? 'shock' : 'smile' });
-      st.kick = jolt(f, b, 6); st.focus = f < s.a + 30 ? st.cam.pos.distanceTo(V(PED[0], 1.2, PED[2])) : st.cam.pos.distanceTo(V(-0.4, 1.2, -1.5)); st.cInf = 2.5; st.flash = fin(); break;
+      st.kick = jolt(f, b, 6); st.focus = st.cam.pos.distanceTo(V(-0.4, 1.2, -1.5)); st.cInf = 2.5; st.flash = fin(); break;
     }
     case 5: { // Final round: a protein cookie. Most of them hide butter and eggs.
       st.item = 'cookie';
-      st.cam = camKeys([{ f: 344, pos: V(0, 1.75, 3.4), look: V(0, 1.45, -2.0), fov: 54 }, { f: 380, pos: V(0.05, 1.35, 0.35), look: V(PED[0], 1.1, PED[2]), fov: 44 }, { f: 410, pos: V(0.05, 1.35, 0.3), look: V(PED[0], 1.1, PED[2]), fov: 44 }, { f: 425, pos: V(-0.75, 1.6, 1.45), look: V(-0.8, 1.3, -1.3), fov: 48 }, { f: 478, pos: V(-0.75, 1.59, 1.35), look: V(-0.8, 1.3, -1.3), fov: 48 }], f, 0);
+      st.cam = camKeys([{ f: 344, pos: V(0.0, 1.75, 3.3), look: V(0.0, 1.5, -1.9), fov: 60 }, { f: 378, pos: V(0.0, 1.74, 3.2), look: V(0.0, 1.5, -1.9), fov: 60 }, { f: 379, pos: V(0.05, 1.35, 0.35), look: V(PED[0], 1.1, PED[2]), fov: 44 }, { f: 410, pos: V(0.05, 1.35, 0.3), look: V(PED[0], 1.1, PED[2]), fov: 44 }, { f: 425, pos: V(-0.75, 1.6, 1.45), look: V(-0.8, 1.3, -1.3), fov: 48 }, { f: 478, pos: V(-0.75, 1.59, 1.35), look: V(-0.8, 1.3, -1.3), fov: 48 }], f, 0);
       june({ expr: 'nervous', facing: 0.4, look: 0.5, hands: [handAt(-0.18, 1.06), handAt(0.18, 1.06)] });
       host({ expr: 'grin' });
-      const tgt = f < 420 ? V(PED[0], 1.2, PED[2]) : V(JX, 1.3, JZ); st.focus = st.cam.pos.distanceTo(tgt); st.cInf = 2.5; st.flash = fin(); break;
+      const tgt = f < 379 ? V(0, 1.3, -1.5) : f < 420 ? V(PED[0], 1.2, PED[2]) : V(JX, 1.3, JZ); st.focus = st.cam.pos.distanceTo(tgt); st.cInf = 2.5; st.flash = fin(); break;
     }
     case 6: { // phone: Scan → Dietary: Vegan → Lenny & Larry's → Meets every filter
       st.item = 'cookie'; st.spin = false;
@@ -72,7 +73,7 @@ export function frameState(f) {
     }
     case 8: { // a lifetime supply of gummy bears. (the tower rises; June's smile drops)
       st.prize = easeOut((f - 866) / 22);
-      st.cam = still(V(-0.3, 1.7, 2.9), V(-0.3, 1.69, 2.75), V(-0.3, 1.55, -1.8), 56);
+      st.cam = still(V(0.0, 1.75, 3.3), V(0.0, 1.74, 3.15), V(0.0, 1.5, -1.9), 60);
       june({ expr: f > 896 ? 'dazed' : 'grin', facing: 0.4, look: 0.6, hands: f > 896 ? [handAt(-0.18, 1.06), handAt(0.18, 1.06)] : [handAt(-0.3, 1.4), handAt(0.3, 1.4)] });
       host({ expr: 'grin', hands: [handAt(-0.2, 0.9), handAt(-0.42, 1.25)] });
       st.focus = st.cam.pos.distanceTo(V(-0.4, 1.4, -1.6)); st.cInf = 2; st.flash = fin(); break;
