@@ -43,6 +43,7 @@ Work order: setup once → for each of the 5 videos do steps 1–7 → step 8 on
 
 ## 6. Encode + audit
 - ffmpeg compatible encode (libx264 main 4.1, yuv420p, CRF 18, AAC 192k 48 kHz, +faststart).
+- Physical-sense audit (Nabil, Dec 16): for every finished video, build every-6th-frame contact sheets and have an independent reviewer agent (Agent tool, fresh context, given the story and the sheet paths) list anything physically impossible or nonsensical — walking through objects, floating/unsupported things, hands not touching what they hold or use, objects popping in/out or teleporting, clipping, faces cut, cause/effect timing (RULES.md "Everything must make physical sense"). Fix every must-fix item and re-render the affected frames before step 7.
 - Post-audit: contact sheets of every 8th frame — look at every sheet; fix and re-render affected shots; freeze/black check; `python3 tools/flicker.py frames 0 <N-1> audit/flicker.jpg` (engine/kit2/tools) and look at the heatmap — static set pieces must not flicker. Re-run the RULES.md contact checklist on the final frames.
 
 ## 7. Host + draft
