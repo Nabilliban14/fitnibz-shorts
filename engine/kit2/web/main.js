@@ -38,6 +38,8 @@ window.renderFrame = (f) => {
   const used = new Set();
   for (const a of st.actors) {
     const cd = card(a.id); used.add(a.id);
+    // held props are always drawn in front of the face (Nabil, Dec 16: "When ppl hold stuff it should go in front of face")
+    if (a.op.prop && a.op.overHead === undefined) a.op.overHead = true;
     const op = Object.fromEntries(Object.entries(a.op).map(([k, v]) => [k, q(v)]));
     cd.update(a.view + JSON.stringify(a.o) + JSON.stringify(op), (p) => (a.view === 'side' ? bodySide(p, a.o, op) : bodyFront(p, a.o, op)));
     let flip = !!a.flip;

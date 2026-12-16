@@ -62,7 +62,7 @@ RACK.rows.forEach((y, r) => { box(M, mat('#a8743f'), -1.02, y - 0.03, -2.7, 2.04
   for (let i = 0; i < 9; i++) { const prot = r === 1; const c = prot ? ['#3b3f52', '#2f6fb3', '#f4ecd8'][i % 3] : CANDY[(i * 3 + r) % CANDY.length];
     for (let k = 0; k < 3; k++) add(M, new THREE.BoxGeometry(0.17, 0.045, 0.07), mat(c), -0.88 + i * 0.22, y + 0.03 + k * 0.045, -2.55, { rx: -0.25 });
     add(M, new THREE.BoxGeometry(0.06, 0.05, 0.072), mat(prot ? '#f2c14e' : '#ffffff'), -0.88 + i * 0.22, y + 0.05, -2.548, { rx: -0.25 }); } });
-box(M, flat('#ffffff', sign('PROTEIN', '#2a9d8f', '#ffffff', 512, 96, 64)), -0.4, 0.795, -2.33, 0.8, 0.13, 0.03, 0, { cast: false });
+box(M, flat('#ffffff', sign('PROTEIN', '#2a9d8f', '#ffffff', 512, 96, 64)), -0.4, 0.79, -2.24, 0.8, 0.13, 0.03, 0, { cast: false });
 box(M, flat('#ffffff', sign('CANDY', '#e8483f', '#ffffff', 512, 128, 84)), -0.6, 2.0, -2.72, 1.2, 0.3, 0.04, 0, { cast: false });
 // counter + register (right)
 box(M, mat('#ffffff', P.wood('#c98a5a', '#6a4528', 'mcount')), 1.9, 0, -2.6, 2.4, 0.95, 0.8);

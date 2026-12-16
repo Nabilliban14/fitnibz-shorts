@@ -23,20 +23,30 @@ export function frameState(f) {
   const still = (p0, p1, l0, fov = 46) => camKeys([{ f: s.a, pos: p0, look: l0, fov }, { f: s.b, pos: p1, look: l0.clone(), fov }], f, 0);
   const fin = (k = 0.45) => (s.a === 0 ? 0 : f < s.a + 5 ? k * (1 - (f - s.a) / 5) : 0);
   const lap = [handAt(-0.18, 0.62), handAt(0.18, 0.62)];
-  /** a player in ready stance; the paddle hand swings; the 3D paddle sits on the hand */
-  const player = (id, o, x, z, swingF, i, look) => {
-    const sw = Math.exp(-(((f - swingF) % 60 + 60) % 60) / 8), dx = 0.26 + 0.12 * sw, dy = 1.0 + 0.25 * sw;
-    stand(id, o, x, z, { expr: 'grin', facing: look, look: look * 1.2, hands: [handAt(-0.2, 0.92), handAt(dx, dy)], seed: 50 + i });
-    st.paddles.push([x + dx, dy - 0.02, z + 0.06, -0.3 * sw]);
+  /** doubles rally: contacts every 40 frames, hitters alternate near/far; each hitter winds up, swings through the
+   *  contact frame (paddle meets the ball) and follows through; the ball flies paddle-to-paddle. */
+  const RALLY = [['hank', HANK, -0.9, 0.2, 0.2], ['gus', GUS, 1.0, -6.4, -0.2], ['pearl', PEARL, 0.95, -0.3, -0.2], ['dolores', DOLORES, -1.0, -6.0, 0.2]];
+  const T = 40, C0 = 8;
+  const KEYS = [[-16, 0.28, 1.0, 0], [-5, 0.4, 1.12, 0.9], [0, 0.3, 1.06, 0], [6, 0.06, 1.3, -0.85], [18, 0.28, 1.0, 0]];
+  const poseAt = (u) => { if (u <= KEYS[0][0] || u >= KEYS[KEYS.length - 1][0]) return KEYS[0].slice(1);
+    for (let i = 0; i < KEYS.length - 1; i++) if (u >= KEYS[i][0] && u <= KEYS[i + 1][0]) { const k = smooth((u - KEYS[i][0]) / (KEYS[i + 1][0] - KEYS[i][0])); return [1, 2, 3].map((j) => KEYS[i][j] + (KEYS[i + 1][j] - KEYS[i][j]) * k); } };
+  const head = (x, z, q) => [x + q[0] - 0.2 * Math.sin(q[2]), q[1] - 0.02 + 0.2 * Math.cos(q[2]), z + 0.06];
+  const rally = () => {
+    RALLY.forEach(([id, o, x, z, look], i) => {
+      let u = 1e9; for (let k = -1; k < 6; k++) if (((k % 4) + 4) % 4 === i) { const d = f - (C0 + k * T); if (Math.abs(d) < Math.abs(u)) u = d; }
+      const q = poseAt(u);
+      stand(id, o, x, z, { expr: Math.abs(u) < 8 ? 'stern' : 'grin', facing: look, look: look * 1.2, hands: [handAt(-0.2, 0.92), handAt(q[0], q[1])], seed: 50 + i, overHead: true });
+      st.paddles.push([x + q[0], q[1] - 0.02, z + 0.06, q[2]]);
+    });
+    const k = Math.floor((f - C0) / T), tt = (f - C0 - k * T) / T, A = RALLY[((k % 4) + 4) % 4], B = RALLY[(((k + 1) % 4) + 4) % 4];
+    const p0 = head(A[2], A[3], KEYS[2].slice(1)), p1 = head(B[2], B[3], KEYS[2].slice(1));
+    st.ball = [lerp(p0[0], p1[0], tt), lerp(p0[1], p1[1], tt) + 1.7 * 4 * tt * (1 - tt), lerp(p0[2], p1[2], tt) + 0.02];
   };
   const benchCam = (x, fov = 46) => still(V(x, 1.6, 8.3), V(x, 1.59, 8.15), V(x, 1.32, 4.6), fov);
   switch (s.id) {
     case 1: { // The Tuesday pickleball group chat has one rule: no talking about bones. (doubles rally)
       st.cam = camKeys([{ f: 0, pos: V(0.05, 2.0, 3.95), look: V(0, 0.95, -3), fov: 62 }, { f: 150, pos: V(0.05, 1.95, 3.55), look: V(0, 0.95, -3), fov: 62 }], f, 0);
-      player('hank', HANK, -0.9, 0.2, 10, 0, 0.2); player('pearl', PEARL, 0.95, -0.3, 40, 1, -0.2);
-      player('dolores', DOLORES, -1.0, -6.0, 25, 2, 0.2); player('gus', GUS, 1.0, -6.4, 55, 3, -0.2);
-      const t = ((f + 30) % 60) / 60, near = Math.floor((f + 30) / 60) % 2 === 0, z0 = near ? 0.0 : -6.0, z1 = near ? -6.0 : 0.0;
-      st.ball = [lerp(near ? -0.6 : 1.2, near ? 1.2 : -0.6, t), 0.9 + 2.0 * t * (1 - t) * 2, lerp(z0, z1, t)];
+      rally();
       st.focus = 7; st.cInf = 1; break;
     }
     case 2: { // Then Dolores texts: my doctor said calcium.
