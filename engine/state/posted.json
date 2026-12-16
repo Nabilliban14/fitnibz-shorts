@@ -1261,5 +1261,118 @@
   "twist": "tomorrow's forecast: 90% chance of salmon (dinner becomes the weather)",
   "set": "TV weather studio (new)",
   "status": "scheduled (approved \"post all\")"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "09:00",
+  "niche": "ibs",
+  "title": "He Planned the Whole Menu",
+  "voice": "Lauren",
+  "lead": "Nadia (new) + husband Omar (new)",
+  "app": "Nibz chat → \"Low FODMAP pasta sauce?\" → Fody Tomato Basil (tagged Low FODMAP)",
+  "music": [
+   "flashback_memory-drift",
+   "spooky-cute_mischief-box",
+   "cute-lofi_candy-sky-bounce",
+   "midnight-sneak_tiptoe-after-dark-b"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "f97e5937-f98f-452d-99b4-3d55b89ebfc4",
+  "video": "2026-12-17_0900_whole-menu.mp4",
+  "concept": "a surprise goes sideways: husband plans an anniversary dinner made entirely of trigger foods",
+  "twist": "the rejected dish gets a comic exile (he finishes the garlic bread alone in the kitchen, very happy)",
+  "set": "candlelit anniversary dinner at home (night)",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "12:00",
+  "niche": "cutting",
+  "title": "Recalculating: Snack Route",
+  "voice": "Brady J",
+  "lead": "Luis (new)",
+  "app": "Scan tab barcode → Pure Protein Bar (200 cal, 20 g protein) → Meets every filter",
+  "music": [
+   "heist_midnight-misdirection",
+   "cute-lofi_tiny-tea-dreams",
+   "sting_triumphant-tiny-fanfare-a",
+   "toy-box_toybox-afternoon-b",
+   "spooky-cute_moonlit-trinkets"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "9209f982-3ffe-4686-aa10-b2cd4f3c25ca",
+  "video": "2026-12-17_1200_snack-route.mp4",
+  "concept": "car GPS voice narrates a road-trip gas-station snack stop",
+  "twist": "the stop's real purpose is forgotten (he never got gas)",
+  "set": "gas station forecourt + mini-mart candy rack (new) + car",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "17:00",
+  "niche": "bulking",
+  "title": "Bulking 101",
+  "voice": "Adam - Radio Announcer",
+  "lead": "Rafael (new) + professor (new) + classmates",
+  "app": "Goal Presets → Bulking, Sort → Calories (Kodiak Protein Granola) + product locator (Westlake H-E-B, Aisle 13, A21, $5.26)",
+  "music": [
+   "cozy-vlog_cozy-vlog-stroll",
+   "toy-box_toybox-afternoon-a",
+   "spooky-cute_moonlit-jack-in-the-box",
+   "game-show_big-ta-da-a"
+  ],
+  "ig_location": "140515962794149",
+  "postId": "68aff8d6-78e7-4e42-a41d-6c2e042b5708",
+  "video": "2026-12-17_1700_bulking-101.mp4",
+  "concept": "a lecture: Bulking 101 taught as a college class",
+  "twist": "the lesson works too fast (the student leaves mid-lecture, already in aisle 13)",
+  "set": "college lecture hall (new) + grocery aisle 13",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "19:00",
+  "niche": "vegan",
+  "title": "Vegan or Not?",
+  "voice": "Mike",
+  "lead": "June (new) + game-show host (new)",
+  "app": "Tags → Dietary: Vegan + Scan tab barcode → Lenny & Larry's Complete Cookie → Meets every filter",
+  "music": [
+   "game-show_big-ta-da-b",
+   "heist_sneak-and-sting",
+   "sting_triumphant-tiny-fanfare-b",
+   "cute-lofi_puffy-pop-parade"
+  ],
+  "ig_location": "2430399500433474",
+  "postId": "49b064af-1b21-44e6-a378-1e2a6b5cf8a7",
+  "video": "2026-12-17_1900_vegan-or-not.mp4",
+  "format": "game-show",
+  "concept": "game show (format): Vegan or Not? lightning rounds",
+  "twist": "the ironic prize (a lifetime supply of gummy bears)",
+  "set": "game-show studio (new)",
+  "x": "drafted (5 credits on publish)",
+  "status": "drafted, awaiting approval"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "22:00",
+  "niche": "bone-health",
+  "title": "The Wrong Group Chat",
+  "voice": "Evan",
+  "lead": "Hank, 74 (new) + Dolores (new) + Gus (new) + Pearl",
+  "app": "Health → Bones, Tags → Attributes → Calcium → Fairlife chocolate milk + product locator (Lamar & Rundberg H-E-B, dairy back wall A12, $5.32)",
+  "music": [
+   "cute-lofi_sugar-cloud-groove",
+   "cute-lofi_bunny-cloud-drift",
+   "midnight-sneak_tiptoe-after-dark-a",
+   "toy-box_toybox-afternoon-b"
+  ],
+  "ig_location": "651478941569464",
+  "postId": "bf3a0250-ed99-4e74-a955-50793e6e6ac9",
+  "video": "2026-12-17_2200_wrong-group-chat.mp4",
+  "concept": "a group-chat thread: seniors' pickleball chat breaks its no-bones rule",
+  "twist": "the message goes to the wrong group chat (the church choir wants it too)",
+  "set": "pickleball court + bench (new)",
+  "status": "drafted, awaiting approval"
  }
 ]
