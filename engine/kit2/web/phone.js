@@ -63,7 +63,7 @@ function stateAt(P, f) {
     if (st.sel) s.sel[st.sel] = st.f;
     if (st.sort) { s.sort = st.sort; s.sortF = st.f; }
     if ('hi' in st) s.hi = st.hi;
-    if ('sheet' in st) { s.sheet = st.sheet; s.sheetF = st.f; }
+    if ('sheet' in st) { s.sheet = st.sheet; s.sheetF = st.f; if (!st.sheet) s.verdictF = -99; }
     if (st.verdict) s.verdictF = st.f;
   }
   return s;
@@ -300,7 +300,7 @@ export function drawPhone(g, f, P) {
   }
   // product sheet + verdict
   if (S.sheet) {
-    const D = P.detail, s = easeOut((f - S.sheetF) / 10), top = sy + sh - s * (D.store ? 620 : 470);
+    const D = typeof P.detail === 'function' ? P.detail(f) : P.detail, s = easeOut((f - S.sheetF) / 10), top = sy + sh - s * (D.store ? 620 : 470);
     g.fillStyle = `rgba(0,0,0,${0.25 * s})`; g.fillRect(sx, sy, sw, sh);
     g.fillStyle = '#ffffff'; rr(g, sx, top, sw, 760, 44); g.fill();
     g.fillStyle = '#d1d5db'; rr(g, sx + sw / 2 - 40, top + 18, 80, 10, 5); g.fill();
@@ -312,10 +312,13 @@ export function drawPhone(g, f, P) {
     if (f >= S.verdictF && S.verdictF > 0) {
       const a = backOut((f - S.verdictF) / 8, 1.8), bw2 = sw - 60;
       g.save(); g.translate(sx + sw / 2, top + 280); g.scale(a, a);
-      g.fillStyle = '#f0fdf4'; rr(g, -bw2 / 2, -56, bw2, 112, 22); g.fill(); g.lineWidth = 4; g.strokeStyle = '#bbf7d0'; g.stroke();
-      g.fillStyle = '#dcfce7'; g.beginPath(); g.arc(-bw2 / 2 + 60, 0, 26, 0, 7); g.fill();
-      g.strokeStyle = '#15803d'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(-bw2 / 2 + 48, 0); g.lineTo(-bw2 / 2 + 57, 10); g.lineTo(-bw2 / 2 + 73, -9); g.stroke();
-      g.fillStyle = '#14532d'; g.font = '700 32px Manrope'; g.fillText(D.verdict ?? 'Meets every filter', -bw2 / 2 + 104, 2);
+      const bad = !!D.bad; // conflict verdict (ProductFitPanel: "Contains <allergen>, which you avoid")
+      g.fillStyle = bad ? '#fef2f2' : '#f0fdf4'; rr(g, -bw2 / 2, -56, bw2, 112, 22); g.fill(); g.lineWidth = 4; g.strokeStyle = bad ? '#fecaca' : '#bbf7d0'; g.stroke();
+      g.fillStyle = bad ? '#fee2e2' : '#dcfce7'; g.beginPath(); g.arc(-bw2 / 2 + 60, 0, 26, 0, 7); g.fill();
+      g.strokeStyle = bad ? '#b91c1c' : '#15803d'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath();
+      if (bad) { g.moveTo(-bw2 / 2 + 50, -10); g.lineTo(-bw2 / 2 + 70, 10); g.moveTo(-bw2 / 2 + 70, -10); g.lineTo(-bw2 / 2 + 50, 10); } else { g.moveTo(-bw2 / 2 + 48, 0); g.lineTo(-bw2 / 2 + 57, 10); g.lineTo(-bw2 / 2 + 73, -9); }
+      g.stroke();
+      g.fillStyle = bad ? '#7f1d1d' : '#14532d'; g.font = bad ? '700 26px Manrope' : '700 30px Manrope'; g.fillText(D.verdict ?? 'Meets every filter', -bw2 / 2 + 104, 2);
       g.restore();
     }
   }
