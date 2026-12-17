@@ -39,7 +39,7 @@ export function frameState(f) {
       st.set = 'studio'; st.cam = studioCam();
       const wv = Math.sin(f * 0.5) * 0.06;
       put('carmen', CARMEN, SX, SZ, { expr: 'grin', facing: 0, look: 0, hands: [rest[0], handAt(0.32 + wv, 1.62)] });
-      st.focus = st.cam.pos.distanceTo(V(SX, 1.2, SZ)); st.cInf = 1; st.flash = fin(0.8); break;
+      st.focus = st.cam.pos.distanceTo(V(SX, 1.2, SZ)); st.cInf = 1; st.flash = fin(0.3); break;
     }
     case 4: { // Every afternoon, a two hundred fifty calorie candy bar. (B&W: two real bites of the candy bar)
       st.cam = still(V(-0.1, 1.5, 2.9), V(-0.1, 1.49, 2.75), V(-0.2, 1.25, -1.2), 48);
@@ -50,7 +50,7 @@ export function frameState(f) {
     case 5: { // Then Carmen tried Fitnibz. (colour studio, phone)
       st.set = 'studio'; st.cam = studioCam(48);
       put('carmen', CARMEN, SX, SZ, { prop: 'phone', expr: 'grin', facing: 0, look: 0.1 });
-      st.focus = st.cam.pos.distanceTo(V(SX, 1.2, SZ)); st.cInf = 1.5; st.flash = fin(0.8); break;
+      st.focus = st.cam.pos.distanceTo(V(SX, 1.2, SZ)); st.cInf = 1.5; st.flash = fin(0.3); break;
     }
     case 6: { // phone: Goal Presets → Cutting, Sort → Protein → Quest Hero Bar
       st.set = 'studio'; st.cam = still(V(SX + 0.2, 1.48, 2.9), V(SX + 0.2, 1.47, 2.75), V(SX + 0.15, 1.22, SZ), 46);
