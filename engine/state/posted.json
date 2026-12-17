@@ -1401,7 +1401,7 @@
     "concept": "movie-trailer parody: a deli order told as a blockbuster trailer",
     "twist": "a background character's payoff (#43 has been waiting the entire trailer)",
     "set": "deli counter (new)",
-    "status": "drafted, awaiting approval"
+    "status": "scheduled (approved \"post all\")"
   },
   {
     "date": "2026-12-18",
@@ -1424,7 +1424,7 @@
     "concept": "flight-safety-demo parody at a family picnic",
     "twist": "the 'exit' is the now plant-based potato salad (the demo points everyone at the fixed dish)",
     "set": "park picnic table (new)",
-    "status": "drafted, awaiting approval"
+    "status": "scheduled (approved \"post all\")"
   },
   {
     "date": "2026-12-18",
@@ -1445,7 +1445,7 @@
     "concept": "infomercial parody with black-and-white 'before' footage",
     "twist": "the fine print (side effects: telling every coworker about it)",
     "set": "infomercial studio (new) + office vending corner",
-    "status": "drafted, awaiting approval",
+    "status": "scheduled (approved \"post all\")",
     "note": "v2: one continuous music bed through the Meet Carmen cut, softer cut flashes (Nabil: the quick background + music switch was jarring)"
   },
   {
@@ -1469,8 +1469,8 @@
     "concept": "survival-show parody: day one in the wild with two rice cakes",
     "twist": "location reveal (the wild is his mom's backyard; the fridge is 20 ft away)",
     "set": "backyard campsite (new) + house back door",
-    "x": "drafted (5 credits on publish)",
-    "status": "drafted, awaiting approval"
+    "x": "scheduled (5 credits charged)",
+    "status": "scheduled (approved \"post all\")"
   },
   {
     "date": "2026-12-18",
@@ -1493,6 +1493,6 @@
     "concept": "noir detective (format): the case of a client who is always tired",
     "twist": "ironic payment (the fee is one box; the detective is tired too, lamp off)",
     "set": "private eye's office at night (new)",
-    "status": "drafted, awaiting approval"
+    "status": "scheduled (approved \"post all\")"
   }
 ]
