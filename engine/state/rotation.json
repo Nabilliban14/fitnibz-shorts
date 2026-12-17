@@ -41,7 +41,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 23,
+  "pool_next": 26,
   "formats": [
     "wild-doc",
     "standoff",
@@ -53,8 +53,8 @@
     "sports-commentary",
     "time-loop"
   ],
-  "format_next": 6,
-  "next": 23,
+  "format_next": 7,
+  "next": 26,
   "slots": {
     "2026-12-05": {
       "09:00": "cutting",
@@ -146,6 +146,13 @@
       "17:00": "bulking",
       "19:00": "vegan",
       "22:00": "bone-health"
+    },
+    "2026-12-18": {
+      "09:00": "low-fat",
+      "12:00": "egg-allergy",
+      "17:00": "cutting",
+      "19:00": "bulking",
+      "22:00": "iron"
     }
   },
   "format_log": {
@@ -170,6 +177,9 @@
     },
     "2026-12-17": {
       "19:00": "game-show"
+    },
+    "2026-12-18": {
+      "22:00": "noir-detective"
     }
   },
   "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
@@ -179,5 +189,6 @@
   "_note_2026-12-14": "pool_next 11->14: took budget, acid-reflux, vegetarian. Format: road-trip (budget, 17:00); heist next.",
   "_note_2026-12-15": "pool_next 14->17: took diabetes, seed-oil-free, pescatarian. Format: heist (seed-oil-free, 19:00); courtroom next.",
   "_note_2026-12-16": "pool_next 17->20: took menopause, halal, anti-inflammatory. Format: courtroom (bulking, 12:00); game-show next.",
-  "_note_2026-12-17": "pool_next 20->23: took ibs, bone-health, vegan. Format: game-show (vegan, 19:00); noir-detective next."
+  "_note_2026-12-17": "pool_next 20->23: took ibs, bone-health, vegan. Format: game-show (vegan, 19:00); noir-detective next.",
+  "_note_2026-12-18": "pool_next 23->26: took low-fat, iron, egg-allergy. Format: noir-detective (iron, 22:00); sports-commentary next."
 }
