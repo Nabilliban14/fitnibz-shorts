@@ -1515,7 +1515,8 @@
   "twist": "the next-episode teaser undercuts the show (next week he still won't cook; the oven still wears its NEW sticker)",
   "set": "TV cooking-show studio kitchen (new)",
   "file": "videos/2026-12-19_0900_cooking-kofi_v2.mp4",
-  "note": "v2: sign without side dots, no muscle on the chef coat (Nabil)"
+  "note": "v2: sign without side dots, no muscle on the chef coat (Nabil)",
+  "status": "approved (post all) and scheduled"
  },
  {
   "date": "2026-12-19",
@@ -1537,7 +1538,9 @@
   "concept": "race against the clock called as live sports: home oven vs. delivery",
   "twist": "photo finish, and the rival (delivery driver) wants a slice of hers",
   "set": "family kitchen + dining table with front door and oven (new layout)",
-  "file": "videos/2026-12-19_1200_pizza-live.mp4"
+  "file": "videos/2026-12-19_1200_pizza-live.mp4",
+  "status": "approved (post all) and scheduled",
+  "youtube": "https://www.youtube.com/watch?v=DIyPsEguR1k"
  },
  {
   "date": "2026-12-19",
@@ -1558,7 +1561,8 @@
   "concept": "bedtime-storybook parody read to an adult",
   "twist": "the narrator falls asleep before the ending (yawn, 'The end')",
   "set": "bedroom at night (reused, with nightstand clock)",
-  "file": "videos/2026-12-19_1700_goodnight-desmond.mp4"
+  "file": "videos/2026-12-19_1700_goodnight-desmond.mp4",
+  "status": "approved (post all) and scheduled"
  },
  {
   "date": "2026-12-19",
@@ -1580,7 +1584,9 @@
   "concept": "museum audio-guide tour of a snack's ingredient list",
   "twist": "the visitor eats Exhibit B; the old snack stays in the museum permanently",
   "set": "museum gallery with pedestals and velvet rope (new)",
-  "file": "videos/2026-12-19_1900_snack-museum.mp4"
+  "file": "videos/2026-12-19_1900_snack-museum.mp4",
+  "status": "approved (post all) and scheduled",
+  "youtube": "https://www.youtube.com/watch?v=da91b4nC8W8"
  },
  {
   "date": "2026-12-19",
@@ -1601,6 +1607,7 @@
   "concept": "late-night radio call-in: DJ talks a caller through a craving",
   "twist": "song dedication to the snack she left behind",
   "set": "radio studio (new) + snack aisle 7",
-  "file": "videos/2026-12-19_2200_late-night-cravings.mp4"
+  "file": "videos/2026-12-19_2200_late-night-cravings.mp4",
+  "status": "approved (post all) and scheduled"
  }
 ]
