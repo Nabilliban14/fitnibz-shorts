@@ -16,7 +16,7 @@ const ICONS = {
   gummy: ['bag', '#f06ea9', '#ffd24a'], yogurt: ['cup', '#ffffff', '#5fb3a6'], cottage: ['tub', '#ffffff', '#4f8fd6'], tuna: ['pouch', '#9fb4c7', '#2f6fb3'],
   edamame: ['pod'], pb: ['jar', '#c98a4a', '#e8483f'], trail: ['bag', '#c9a36a', '#7a4a2f'], granola: ['box', '#e9c46a', '#7a4a2f'], bagel: ['bagel'],
   chickpea: ['bag', '#f2c14e', '#d17a22'], pretzel: ['bag', '#d9a05a', '#2a9d8f'], water: ['can', '#8fd0f2', '#2f6fb3'], sauce: ['jar', '#d64545', '#2a9d8f'],
-  sauce2: ['jar', '#d64545', '#e9c46a'], juice: ['bottle', '#f7a23a', '#e8483f'], gbar: ['bar', '#e9c46a', '#c0392b'], ricecake: ['disc', '#f3e3c3', '#d9b98a'],
+  sauce2: ['jar', '#d64545', '#e9c46a'], juice: ['bottle', '#f7a23a', '#e8483f'], gbar: ['bar', '#e9c46a', '#c0392b'], ricecake: ['disc', '#f3e3c3', '#d9b98a'], ppint: ['tub', '#ffffff', '#4f8fd6'], rebel: ['tub', '#2a1630', '#f4ecd8'], cpint: ['tub', '#6b3e22', '#f4ecd8'], bbpro: ['tub', '#f4ecd8', '#6b3e22'], lara: ['bar', '#f4ecd8', '#c98a4a'], thatsit: ['bar', '#e8483f', '#56a85e'], crust: ['disc', '#e2c08a', '#b5651d'], cthins: ['disc', '#f4ecd8', '#56a85e'],
   salad: ['bowl'], pbar: ['bar', '#3b3f52', '#2a9d8f'], soda: ['can', '#d64545', '#ffffff'], oats: ['box', '#c9a36a', '#2a9d8f'], milk: ['bottle', '#ffffff', '#4f8fd6'],
   tofu: ['box', '#ffffff', '#56a85e'], lentil: ['box', '#e8833a', '#56a85e'], cheese: ['box', '#f7d36a', '#f08a2c'], eggs: ['box', '#f3e3c3', '#7a4a2f'], nuts: ['jar', '#d9a05a', '#7a4a2f'],
   soup: ['can', '#f4f1ea', '#2a9d8f'], soup2: ['can', '#f4f1ea', '#d64545'], salmon: ['pouch', '#f2a07a', '#2f6fb3'], pretzel2: ['bag', '#d9a05a', '#d64545'],
