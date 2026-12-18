@@ -14,10 +14,9 @@ box(G, mat('#ffffff', P.wood('#c99a63', '#6a4528', 'studiofloor')), -9, -0.1, -6
 box(G, mat('#ffffff', P.plaster('#f6d49a', 'kofiwall')), -9, 0, -3.2, 18, 4, 0.2, 2.5, { cast: false });
 box(G, mat('#ffffff', P.plaster('#ea8d5b', 'kofiwall2')), -9, 0, -3.2, 18, 0.12, 0.26, 0, { cast: false }); // baseboard stripe
 // show sign (5 cm in front of the wall face)
-const signT = ctex('kofisign', 1024, 256, (g, w, h) => {
+const signT = ctex('kofisign2', 1024, 256, (g, w, h) => {
   g.fillStyle = '#e8483f'; g.beginPath(); g.roundRect(8, 8, w - 16, h - 16, 60); g.fill(); g.lineWidth = 14; g.strokeStyle = '#2a1630'; g.stroke();
-  g.fillStyle = '#ffffff'; g.font = 'bold 84px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('COOKING WITH KOFI', w / 2, h / 2 + 6);
-  g.fillStyle = '#ffd84a'; for (const x of [70, w - 70]) { g.beginPath(); g.arc(x, h / 2, 26, 0, 7); g.fill(); }
+  g.fillStyle = '#ffffff'; g.font = 'bold 92px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('COOKING WITH KOFI', w / 2, h / 2 + 6);
 });
 add(G, new THREE.PlaneGeometry(1.7, 0.43), flat('#ffffff', signT), 0, 2.78, -2.95, { cast: false });
 // back counter + cabinets

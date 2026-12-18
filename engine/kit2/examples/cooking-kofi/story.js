@@ -5,7 +5,7 @@
 import { smooth, V, camKeys, blinkAt, jolt, handAt, biteK, chewing, biteHand, EAT_ANG, lerp } from './kit.js';
 import { TOP, BOWL, RICE0, BAG0, JUG0 } from './world.js';
 export const TOTAL = 900;
-export const KOFI = { jacket: '#ffffff', pants: '#2f3448', boots: '#2b2e36', hat: 'hair', hair: '#1a1a1a', skin: '#6b4026', collar: '#e8483f', buttons: true, muscle: 0.35 };
+export const KOFI = { jacket: '#ffffff', pants: '#2f3448', boots: '#2b2e36', hat: 'hair', hair: '#1a1a1a', skin: '#6b4026', collar: '#e8483f', buttons: true };
 export const SHOTS = [
   { id: 1, a: 0, b: 164 }, { id: 2, a: 165, b: 235 }, { id: 3, a: 236, b: 356 }, { id: 4, a: 357, b: 578 }, { id: 5, a: 579, b: 650 },
   { id: 6, a: 651, b: 702 }, { id: 7, a: 703, b: 790 }, { id: 8, a: 791, b: 899 },
