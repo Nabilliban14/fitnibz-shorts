@@ -41,7 +41,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 29,
+  "pool_next": 32,
   "formats": [
     "wild-doc",
     "standoff",
@@ -53,8 +53,8 @@
     "sports-commentary",
     "time-loop"
   ],
-  "format_next": 8,
-  "next": 29,
+  "format_next": 0,
+  "next": 32,
   "slots": {
     "2026-12-05": {
       "09:00": "cutting",
@@ -160,6 +160,13 @@
       "17:00": "sleep",
       "19:00": "whole-food",
       "22:00": "cutting"
+    },
+    "2026-12-20": {
+      "09:00": "cholesterol",
+      "12:00": "cutting",
+      "17:00": "shellfish-allergy",
+      "19:00": "pregnancy",
+      "22:00": "bulking"
     }
   },
   "format_log": {
@@ -190,16 +197,20 @@
     },
     "2026-12-19": {
       "12:00": "sports-commentary"
+    },
+    "2026-12-20": {
+      "19:00": "time-loop"
     }
   },
   "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
   "_note_2026-12-12": "pool_next 5->8: took nut-allergy, pcos, high-volume. Format: standoff (cutting, 19:00).",
   "_note_2026-12-13": "pool_next 8->12: took gluten-free, gut, low-sugar (kosher skipped: Nabil, Dec 12 'don't do kosher'). Formats: noir-detective (17:00), sports-commentary (19:00); road-trip still next. First batch rejected as lackluster; rebuilt from a 10-idea pitch.",
-  "_note_kosher": "Kosher removed from the pool for all future nights (Nabil, Dec 12: \"don't do kosher\" → \"future nights\"). pool_next shifted 12->11 so the order is unchanged (next up: low-sugar's successor budget).",
+  "_note_kosher": "Kosher removed from the pool for all future nights (Nabil, Dec 12: \"don't do kosher\" \u2192 \"future nights\"). pool_next shifted 12->11 so the order is unchanged (next up: low-sugar's successor budget).",
   "_note_2026-12-14": "pool_next 11->14: took budget, acid-reflux, vegetarian. Format: road-trip (budget, 17:00); heist next.",
   "_note_2026-12-15": "pool_next 14->17: took diabetes, seed-oil-free, pescatarian. Format: heist (seed-oil-free, 19:00); courtroom next.",
   "_note_2026-12-16": "pool_next 17->20: took menopause, halal, anti-inflammatory. Format: courtroom (bulking, 12:00); game-show next.",
   "_note_2026-12-17": "pool_next 20->23: took ibs, bone-health, vegan. Format: game-show (vegan, 19:00); noir-detective next.",
   "_note_2026-12-18": "pool_next 23->26: took low-fat, iron, egg-allergy. Format: noir-detective (iron, 22:00); sports-commentary next.",
-  "_note_2026-12-19": "pool_next 26->29: took sleep, keto, whole-food. Format: sports-commentary (keto, 12:00); time-loop next."
+  "_note_2026-12-19": "pool_next 26->29: took sleep, keto, whole-food. Format: sports-commentary (keto, 12:00); time-loop next.",
+  "_note_2026-12-20": "pool_next 29->32: took cholesterol, pregnancy, shellfish-allergy. Format: time-loop (pregnancy, 19:00); wild-doc next (format_next wraps 8->0)."
 }
