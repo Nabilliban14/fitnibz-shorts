@@ -1724,5 +1724,121 @@
     "set": "memorial chapel with podium, pews, easel portrait (new) + home pantry",
     "file": "videos/2026-12-20_2200_snack-memorial.mp4",
     "status": "approved (post all) and scheduled"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "09:00",
+    "niche": "gout",
+    "title": "Dear Big Toe",
+    "voice": "Brady J",
+    "lead": "Hank (new, 50s, red flannel, ball cap)",
+    "app": "Filters → Health → Gout: Beach Cliff / King Oscar sardines drop off; StarKist Chicken Creations BBQ (90 cal, 11g protein) stays → Meets every filter",
+    "music": [
+      "cozy-vlog_cozy-vlog-stroll",
+      "flashback_memory-drift",
+      "cozy-vlog_cozy-vlog-stroll",
+      "sting_triumphant-tiny-fanfare-a",
+      "cozy-vlog_cozy-vlog-stroll",
+      "spooky-cute_moonlit-trinkets"
+    ],
+    "ig_location": "140515962794149",
+    "postId": "e4fe772f-5629-446e-9b0f-dc4f456b0833",
+    "concept": "apology letter read aloud: a man writes to his own big toe",
+    "twist": "the reply arrives (the toe writes back: apology accepted, now about the beer fridge)",
+    "set": "Hank's garage at night: workbench, pegboard, roll-up door, mini beer fridge (new)",
+    "file": "videos/2026-12-21_0900_dear-big-toe.mp4",
+    "status": "drafted, awaiting approval"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "12:00",
+    "niche": "bulking",
+    "title": "Hardgainers Anonymous",
+    "voice": "Adam",
+    "lead": "Tyrell (new, skinny, grey hoodie) + Big Lou (new) + three members (new)",
+    "app": "Goal Presets → Bulking → Sort by Calories → Kind Protein Max Bar (250 cal, 20g protein) → Bee Cave H-E-B, Aisle 10, B15, $7.28",
+    "music": [
+      "toy-box_toybox-afternoon-a",
+      "game-show_big-ta-da-a",
+      "sting_triumphant-tiny-fanfare-b",
+      "cute-lofi_candy-sky-bounce",
+      "midnight-sneak_tiptoe-after-dark-b"
+    ],
+    "ig_location": "2430399500433474",
+    "postId": "d23b7490-8d80-4270-bf27-21f627b2fbb0",
+    "concept": "support-group meeting: a hardgainer confesses he forgets to eat",
+    "twist": "role handoff: he is now in charge of snacks, and the rice cakes are worried",
+    "set": "community-center meeting room with folding-chair circle + refreshment table (new)",
+    "file": "videos/2026-12-21_1200_hardgainers.mp4",
+    "status": "drafted, awaiting approval"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "17:00",
+    "niche": "longevity",
+    "title": "The Elder of the Produce Section",
+    "voice": "Romeo",
+    "format": "wild-doc",
+    "lead": "Opal (new, 92, lavender cardigan)",
+    "app": "Nibz chat: 'Something like sandwich cookies, but Longevity friendly?' → Larabar PB Cookie (230 cal, 4g fiber), Larabar Cashew Cookie",
+    "music": [
+      "safari_savanna-sunrise",
+      "safari_sunrise-over-the-savanna",
+      "sting_triumphant-tiny-fanfare-b",
+      "heist_midnight-misdirection",
+      "safari_savanna-sunrise"
+    ],
+    "ig_location": "651478941569464",
+    "postId": "96821405-8cb7-421b-a77b-c3d77a730e0d",
+    "concept": "wild-doc: a 92-year-old shopper observed at dawn",
+    "twist": "the subject turns the tables on the narrator (asks what he eats: crisps)",
+    "set": "produce section at dawn with bins + cookie endcap + the crew's camo hide (new)",
+    "file": "videos/2026-12-21_1700_the-elder.mp4",
+    "status": "drafted, awaiting approval"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "19:00",
+    "niche": "cutting",
+    "title": "The Great Rodrigo",
+    "voice": "Brady J",
+    "lead": "Rodrigo (new, magician: tux, top hat) + his mom (new)",
+    "app": "Goal Presets → Cutting → Sort by Protein → David Bar (150 cal, 28g protein) → Creekside Park H-E-B, In Healthy Living, B4, $11.67",
+    "music": [
+      "toy-box_toybox-afternoon-b",
+      "cute-lofi_puffy-pop-parade",
+      "sting_triumphant-tiny-fanfare-b",
+      "cute-lofi_tiny-tea-dreams"
+    ],
+    "ig_location": "140515962794149",
+    "postId": "d77e09ae-dd79-4cc2-affe-52bbe51ccd60",
+    "concept": "magic act: tricks that make calories (and abs) disappear",
+    "twist": "audience reveal: his only audience member is his mom",
+    "set": "small comedy-club stage + empty audience tables (new)",
+    "file": "videos/2026-12-21_1900_great-rodrigo.mp4",
+    "status": "drafted, awaiting approval (X skipped: vidIQ balance 5 credits < 10)"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "22:00",
+    "niche": "kidneys",
+    "title": "Earl's Guide to Movie Night",
+    "voice": "Evan",
+    "lead": "Earl (new, 70s, long brown coat) + grandson usher (new)",
+    "app": "Scan tab: white cheddar popcorn (160 cal, 250mg sodium) → 'Fits 0 of your 1 needs' / 'Misses: Kidneys'; SkinnyPop White Cheddar (150 cal, 120mg sodium) → 'A good fit for you'",
+    "music": [
+      "midnight-sneak_tiptoe-after-dark-a",
+      "cute-lofi_pocketful-of-sugar",
+      "midnight-sneak_tiptoe-after-dark-a",
+      "sting_triumphant-tiny-fanfare-a",
+      "cute-lofi_pocketful-of-sugar"
+    ],
+    "ig_location": "2430399500433474",
+    "postId": "ceb9f997-84bc-42c8-a542-d91da7f9bceb",
+    "concept": "how-to tutorial: a numbered five-step guide to movie night",
+    "twist": "family reveal: the usher is his grandson, in the same coat",
+    "set": "movie theater auditorium (new)",
+    "file": "videos/2026-12-21_2200_earl-movie-night.mp4",
+    "status": "drafted, awaiting approval"
   }
 ]
