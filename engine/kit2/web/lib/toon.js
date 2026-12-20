@@ -1915,8 +1915,10 @@ export const bodyFront = (p, o, opts)=>{
                 Q([[-10, -24], [10, -24], [10, -12], [-10, -12]], C[1], 0);
                 Q([[-8, -40], [8, -40], [10, -36], [-10, -36]], "#c9ccd2", 1.8 * u);
             } else if (["mwbar","bbar","bar1","bar2","bar3","bar4","clif","fbar","mgbar","pnbar","tnbar","candyk","david","granb","kindmax","larab"].includes(prop)) {
-                Q([[-7, 4], [7, 4], [7, -44], [-7, -44]], C[0], 2.2 * u);
-                Q([[-7, -28], [7, -28], [7, -18], [-7, -18]], C[1], 0);
+                const top = 4 - 48 * (opts.barLeft ?? 1);   // bitten bars get shorter from the top (hand end stays put)
+                Q([[-7, 4], [7, 4], [7, top], [-7, top]], C[0], 2.2 * u);
+                if (top < -20) Q([[-7, Math.max(top, -28)], [7, Math.max(top, -28)], [7, -18], [-7, -18]], C[1], 0);
+                if ((opts.barLeft ?? 1) < 1) for (let i = 0; i < 3; i++) { const c = R(-5 + i * 5, top); p.ell(c[0], c[1], 2.6 * u, 2.2 * u, "#4a2a18", 0); }
                 if (prop === "bbar") { const c = R(0, -40); p.ell(c[0], c[1], 5 * u, 3 * u, "#7a4a2f", 0); }
             } else if (prop === "nesq" || prop === "fshake" || prop === "frap" || prop === "ppcafe") {
                 Q([[-11, -32], [11, -32], [11, 4], [-11, 4]], C[0], 2.4 * u);
