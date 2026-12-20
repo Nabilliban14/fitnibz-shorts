@@ -1906,17 +1906,19 @@ export const bodyFront = (p, o, opts)=>{
             for (const k of [-5, 0, 5]) { const t = R(2 + k, -48); p.stroke([t, [t[0] + k * 0.3 * u, t[1] + 20 * u]], 2.2 * u, "#f2c14e"); }
             p.dot(hx, hy, 5.5 * u);
 
-        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1"].includes(prop)) {
+        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1","candyk","david","granb","kindmax","larab"].includes(prop)) {
             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
             const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
-            const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"], frap: ["#6b3e22", "#f4ecd8"], ppcafe: ["#f4ecd8", "#7a4a2f"], clif: ["#3b3f52", "#e8833a"], fbar: ["#7cc36a", "#ffffff"], mgbar: ["#fff1d6", "#56a85e"], pnbar: ["#c98a4a", "#e8483f"], tnbar: ["#4f8fd6", "#f2c14e"] }[prop] || ["#e0a24a", "#6b3e22"];
+            const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"], frap: ["#6b3e22", "#f4ecd8"], ppcafe: ["#f4ecd8", "#7a4a2f"], clif: ["#3b3f52", "#e8833a"], fbar: ["#7cc36a", "#ffffff"], mgbar: ["#fff1d6", "#56a85e"], pnbar: ["#c98a4a", "#e8483f"], tnbar: ["#4f8fd6", "#f2c14e"], candyk: ["#6b3e22", "#e8483f"], david: ["#f4f1ea", "#1f2937"], granb: ["#e9d3a5", "#4f8fd6"], kindmax: ["#2a1630", "#f2a02c"], larab: ["#c98a4a", "#f4ecd8"] }[prop] || ["#e0a24a", "#6b3e22"];
             if (prop === "cola" || prop === "olipop") {
                 Q([[-10, -36], [10, -36], [10, 4], [-10, 4]], C[0], 2.4 * u);
                 Q([[-10, -24], [10, -24], [10, -12], [-10, -12]], C[1], 0);
                 Q([[-8, -40], [8, -40], [10, -36], [-10, -36]], "#c9ccd2", 1.8 * u);
-            } else if (["mwbar","bbar","bar1","bar2","bar3","bar4","clif","fbar","mgbar","pnbar","tnbar"].includes(prop)) {
-                Q([[-7, 4], [7, 4], [7, -44], [-7, -44]], C[0], 2.2 * u);
-                Q([[-7, -28], [7, -28], [7, -18], [-7, -18]], C[1], 0);
+            } else if (["mwbar","bbar","bar1","bar2","bar3","bar4","clif","fbar","mgbar","pnbar","tnbar","candyk","david","granb","kindmax","larab"].includes(prop)) {
+                const top = 4 - 48 * (opts.barLeft ?? 1);   // bitten bars get shorter from the top (hand end stays put)
+                Q([[-7, 4], [7, 4], [7, top], [-7, top]], C[0], 2.2 * u);
+                if (top < -20) Q([[-7, Math.max(top, -28)], [7, Math.max(top, -28)], [7, -18], [-7, -18]], C[1], 0);
+                if ((opts.barLeft ?? 1) < 1) for (let i = 0; i < 3; i++) { const c = R(-5 + i * 5, top); p.ell(c[0], c[1], 2.6 * u, 2.2 * u, "#4a2a18", 0); }
                 if (prop === "bbar") { const c = R(0, -40); p.ell(c[0], c[1], 5 * u, 3 * u, "#7a4a2f", 0); }
             } else if (prop === "nesq" || prop === "fshake" || prop === "frap" || prop === "ppcafe") {
                 Q([[-11, -32], [11, -32], [11, 4], [-11, 4]], C[0], 2.4 * u);
@@ -1959,6 +1961,51 @@ export const bodyFront = (p, o, opts)=>{
             p.poly([[hx - 4 * u, hy - 40 * u], [hx + 6 * u, hy - 40 * u], [hx + 9 * u, hy - 66 * u], [hx - 1 * u, hy - 68 * u]], "#8a4a2a", 2.2 * u);
             p.poly([[hx - 17 * u, hy - 44 * u], [hx + 17 * u, hy - 44 * u], [hx + 18 * u, hy + 8 * u], [hx - 18 * u, hy + 8 * u]], "#c0392b", 2.4 * u);
             p.poly([[hx - 17 * u, hy - 26 * u], [hx + 17 * u, hy - 26 * u], [hx + 17 * u, hy - 14 * u], [hx - 17 * u, hy - 14 * u]], "#f2c14e", 0);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "kaleb") {
+            for (const [a2, b2, c2] of [[-8, -30, "#2f6f3a"], [6, -34, "#3f8f4f"], [-2, -42, "#56a85e"], [10, -22, "#2f6f3a"], [-10, -18, "#56a85e"]]) p.ell(hx + a2 * u, hy + b2 * u, 11 * u, 9 * u, c2, 1.6 * u);
+            p.band([[hx, hy + 4 * u], [hx, hy - 14 * u]], "#9fd18a", 4 * u, 1.2 * u, "round");
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "beanb") {
+            p.poly([[hx - 15 * u, hy - 34 * u], [hx + 15 * u, hy - 34 * u], [hx + 16 * u, hy + 4 * u], [hx - 16 * u, hy + 4 * u]], "#c98a4a", 2.2 * u);
+            for (const [a2, b2] of [[-6, -20], [4, -24], [-2, -12], [7, -14]]) p.ell(hx + a2 * u, hy + b2 * u, 4 * u, 3 * u, "#7a3b1f", 1 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "blueb") {
+            p.poly([[hx - 16 * u, hy - 22 * u], [hx + 16 * u, hy - 22 * u], [hx + 16 * u, hy + 4 * u], [hx - 16 * u, hy + 4 * u]], "#e9f2f7", 2.2 * u);
+            for (const [a2, b2] of [[-9, -14], [0, -15], [9, -14], [-5, -7], [5, -7]]) p.ell(hx + a2 * u, hy + b2 * u, 4.5 * u, 4.5 * u, "#3b4fa8", 1 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "popw" || prop === "popsk") {
+            const c1 = prop === "popw" ? "#ffffff" : "#ffffff", c2 = prop === "popw" ? "#f2a02c" : "#2bb3a3";
+            for (const [a2, b2] of [[-12, -46], [-3, -50], [7, -47], [14, -44], [-15, -41], [2, -43]]) p.ell(hx + a2 * u, hy + b2 * u, 6.5 * u, 5.5 * u, "#fff6d8", 1.4 * u);
+            p.poly([[hx - 19 * u, hy - 42 * u], [hx + 19 * u, hy - 42 * u], [hx + 21 * u, hy + 6 * u], [hx - 21 * u, hy + 6 * u]], c1, 2.4 * u);
+            p.poly([[hx - 19.5 * u, hy - 30 * u], [hx + 19.5 * u, hy - 30 * u], [hx + 20 * u, hy - 18 * u], [hx - 20 * u, hy - 18 * u]], c2, 0);
+            p.ell(hx, hy - 6 * u, 8 * u, 6 * u, c2, 1.4 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "sardcr" || prop === "chkcr") {
+            p.poly([[hx - 13 * u, hy - 14 * u], [hx + 13 * u, hy - 14 * u], [hx + 13 * u, hy + 2 * u], [hx - 13 * u, hy + 2 * u]], "#e9c46a", 2 * u);
+            p.ell(hx, hy - 17 * u, 11 * u, 4 * u, prop === "chkcr" ? "#f0d2a8" : "#9fb4c7", 1.6 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "skpouch") {
+            p.poly([[hx - 17 * u, hy - 40 * u], [hx + 17 * u, hy - 40 * u], [hx + 18 * u, hy + 4 * u], [hx - 18 * u, hy + 4 * u]], "#f2a02c", 2.4 * u);
+            p.poly([[hx - 17.5 * u, hy - 30 * u], [hx + 17.5 * u, hy - 30 * u], [hx + 18 * u, hy - 20 * u], [hx - 18 * u, hy - 20 * u]], "#ffffff", 0);
+            p.ell(hx, hy - 9 * u, 8 * u, 6 * u, "#c0392b", 1.4 * u);
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "pen") {
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            p.band([R(0, 6), R(0, -30)], "#2f6fb3", 4 * u, 1.2 * u, "round");
+            p.band([R(0, 6), R(0, 12)], "#2a1630", 2 * u, 0, "round");
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "wand") {
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            p.band([R(0, 8), R(0, -52)], "#1b1b22", 4.5 * u, 1.2 * u, "round");
+            p.band([R(0, -44), R(0, -54)], "#ffffff", 4.5 * u, 1.2 * u, "round");
+            p.band([R(0, 2), R(0, 10)], "#ffffff", 4.5 * u, 1.2 * u, "round");
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "flash") {
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            p.poly([R(-5, 8), R(5, 8), R(5, -24), R(-5, -24)], "#2b2e36", 2 * u);
+            p.poly([R(-8, -24), R(8, -24), R(8, -32), R(-8, -32)], "#4a4f5c", 2 * u);
+            p.poly([R(-7, -32), R(7, -32), R(7, -34), R(-7, -34)], "#fff3b0", 1.2 * u);
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "chips" || prop === "bag2") {
             const c = prop === "chips" ? "#f2a02c" : "#7cc36a";
