@@ -1,0 +1,18 @@
+import sys; sys.path.insert(0, 'tools')
+from sfxlib import *
+for f in [93, 152, 224, 293, 356, 436, 729, 863, 897, 976]: ONE.append((whoosh(0.35, True), F(f)))
+for f in [6, 36, 66]: ONE.append((beep(1500, 0.07) * 0.5, F(f)))
+ONE.append((pop() * 0.6, F(108))); ONE.append((pop() * 0.6, F(162))); ONE.append((ting(1250, 0.8) * 0.5, F(228)))
+for f in [300, 310, 320, 330, 340]: ONE.append((beep(900 if f % 20 else 1200, 0.12) * 0.6, F(f)))
+ONE.append((thump(90, 0.25) * 0.7, F(300)))
+ONE.append((pop() * 0.5, F(364))); ONE.append((tap(), F(404)))
+for f in [445, 467, 480, 498, 543]: ONE.append((tap(), F(f)))
+ONE.append((ding(), F(600))); ONE.append((ting(1800, 0.6) * 0.5, F(655)))
+ONE.append((sparkle(0.6, 5), F(735)))
+for f in [767, 791, 812]: ONE.append((beep(1100, 0.16) * 0.7, F(f)))
+ONE.append((thump(60, 0.35), F(843))); ONE.append((whoosh(0.6, True, 200, 3000), F(838))); ONE.append((sparkle(0.9, 8), F(846)))
+for f in [899, 904, 909, 914]: ONE.append((pop() * 0.6, F(f)))
+ONE.append((clink() * 0.4, F(990))); ONE.append((sparkle(0.7, 6), F(1000)))
+N = 1026
+ONE.append((whoosh(0.4, True, 500, 6000), F(N))); ONE.append((pop(), F(N + 5))); ONE.append((sparkle(0.9, 8), F(N + 12)))
+save()
