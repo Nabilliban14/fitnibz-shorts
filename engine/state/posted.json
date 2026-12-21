@@ -1865,7 +1865,7 @@
   "twist": "everyone had the same idea (four more boxes of the same protein cookies on the table)",
   "set": "office on cookie-exchange day: exchange table, tree, desks (break-room shell, new layout)",
   "file": "videos/2026-12-22_0900_cookie-launch.mp4",
-  "status": "pending approval (drafted, not published)"
+  "status": "approved (post all) and scheduled"
  },
  {
   "date": "2026-12-22",
@@ -1887,7 +1887,8 @@
   "twist": "the losing bidder files a complaint with management",
   "set": "holiday party living room with snack table + auction podium (new)",
   "file": "videos/2026-12-22_1200_plate-auction.mp4",
-  "status": "pending approval (drafted, not published)"
+  "status": "approved (post all) and scheduled",
+  "youtube": "syxIMdAU2tY"
  },
  {
   "date": "2026-12-22",
@@ -1909,7 +1910,8 @@
   "twist": "the fight never ends: \"Round two: lunch.\"",
   "set": "boxing ring in an arena (new)",
   "file": "videos/2026-12-22_1700_ring-bulk.mp4",
-  "status": "pending approval (drafted, not published)"
+  "status": "approved (post all) and scheduled",
+  "youtube": "yRJRhDLIjQ0"
  },
  {
   "date": "2026-12-22",
@@ -1932,7 +1934,8 @@
   "twist": "the grand exit is undercut (rides off pushing a cart at 2 mph, one wheel squeaking)",
   "set": "canned-soup aisle 12 with sunset grade (aisle reuse)",
   "file": "videos/2026-12-22_1900_soup-standoff.mp4",
-  "status": "pending approval (drafted, not published); X skipped (vidIQ balance 5 < 10)"
+  "status": "approved (post all) and scheduled; X skipped (vidIQ balance 5 < 10)",
+  "youtube": "JlQ_woNR49E"
  },
  {
   "date": "2026-12-22",
@@ -1954,6 +1957,6 @@
   "twist": "the expert had the same problem: he's lactose intolerant too (that's why sommeliers spit)",
   "set": "holiday living room at night with drinks table + spit bucket (new)",
   "file": "videos/2026-12-22_2200_nog-sommelier.mp4",
-  "status": "pending approval (drafted, not published)"
+  "status": "approved (post all) and scheduled"
  }
 ]
