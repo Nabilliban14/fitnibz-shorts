@@ -1747,7 +1747,7 @@
     "twist": "the reply arrives (the toe writes back: apology accepted, now about the beer fridge)",
     "set": "Hank's garage at night: workbench, pegboard, roll-up door, mini beer fridge (new)",
     "file": "videos/2026-12-21_0900_dear-big-toe.mp4",
-    "status": "drafted, awaiting approval"
+    "status": "approved (post all) and scheduled"
   },
   {
     "date": "2026-12-21",
@@ -1770,7 +1770,8 @@
     "twist": "role handoff: he is now in charge of snacks, and the rice cakes are worried",
     "set": "community-center meeting room with folding-chair circle + refreshment table (new)",
     "file": "videos/2026-12-21_1200_hardgainers.mp4",
-    "status": "drafted, awaiting approval"
+    "status": "approved (post all) and scheduled",
+    "youtube": "https://www.youtube.com/watch?v=EvXkAKYCi5s"
   },
   {
     "date": "2026-12-21",
@@ -1794,7 +1795,8 @@
     "twist": "the subject turns the tables on the narrator (asks what he eats: crisps)",
     "set": "produce section at dawn with bins + cookie endcap + the crew's camo hide (new)",
     "file": "videos/2026-12-21_1700_the-elder.mp4",
-    "status": "drafted, awaiting approval"
+    "status": "approved (post all) and scheduled",
+    "youtube": "https://www.youtube.com/watch?v=OmhuXPf_yi8"
   },
   {
     "date": "2026-12-21",
@@ -1816,7 +1818,8 @@
     "twist": "audience reveal: his only audience member is his mom",
     "set": "small comedy-club stage + empty audience tables (new)",
     "file": "videos/2026-12-21_1900_great-rodrigo.mp4",
-    "status": "drafted, awaiting approval (X skipped: vidIQ balance 5 credits < 10)"
+    "status": "approved (post all) and scheduled — X skipped (vidIQ balance 5 < 10)",
+    "youtube": "https://www.youtube.com/watch?v=7F4lc-6QaPY"
   },
   {
     "date": "2026-12-21",
@@ -1839,6 +1842,6 @@
     "twist": "family reveal: the usher is his grandson, in the same coat",
     "set": "movie theater auditorium (new)",
     "file": "videos/2026-12-21_2200_earl-movie-night.mp4",
-    "status": "drafted, awaiting approval"
+    "status": "approved (post all) and scheduled"
   }
 ]
