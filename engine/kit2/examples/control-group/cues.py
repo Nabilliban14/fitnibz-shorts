@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0, 'tools')
+from sfxlib import *
+for f in [102, 224, 355, 452, 740, 833, 873]: ONE.append((whoosh(0.35, True), F(f)))
+ONE.append((pop() * 0.6, F(44))); ONE.append((pop() * 0.6, F(300)))
+for f in [358, 742]: ONE.append((tick() * 0.6, F(f)))
+for f in range(382, 451, 9): ONE.append((beep(1500 + (f % 4) * 120, 0.07) * 0.5, F(f)))
+for f in range(890, 1013, 9): ONE.append((beep(1500 + (f % 4) * 120, 0.07) * 0.5, F(f)))
+for f in [520, 585, 601, 624]: ONE.append((tap(), F(f)))
+ONE.append((ding(), F(686)))
+ONE.append((thump(90, 0.25), F(806))); ONE.append((sparkle(0.6, 6), F(808)))
+ONE.append((clink() * 0.5, F(852))); ONE.append((thump(110, 0.2), F(851))); ONE.append((sparkle(0.8, 7), F(853)))
+ONE.append((pop() * 0.6, F(879))); ONE.append((pop() * 0.5, F(960)))
+N = 1014
+ONE.append((whoosh(0.4, True, 500, 6000), F(N))); ONE.append((pop(), F(N + 5))); ONE.append((sparkle(0.9, 8), F(N + 12)))
+save()
