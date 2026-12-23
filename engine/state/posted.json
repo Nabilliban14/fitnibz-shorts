@@ -2053,21 +2053,22 @@
     "date": "2026-12-23",
     "slot": "22:00",
     "niche": "mediterranean",
-    "title": "Zeus Is Snacking Again",
-    "voice": "Romeo (Y6FMJQzB8Hprka91pf7R), eleven_v4, one take",
-    "lead": "Zeus (new: white beard, laurel wreath, toga) + wife Hera (new: blue toga, diadem) + two mortals (new)",
-    "app": "Nibz chat: 'What does a Greek mortal snack on?' → Lindsay Kalamata Olives (35 cal), Triscuit Thin Crisps (130 cal)",
+    "title": "Yiayia Rates My Snacks",
+    "voice": "Evan (TWutjvRaJqAX89preB4e), eleven_v4, 1 take",
+    "lead": "Kosta (new, 20s, navy hoodie) + Yiayia (new, 70s, black dress, cardigan, grey hair, reading glasses)",
+    "app": "Nibz chat: 'What would a Greek grandma snack on?' -> Lindsay Kalamata Olives (35 cal), Triscuit Thin Crisps (130 cal)",
     "music": [
-      "nature-doc_great-tiny-wonder",
-      "cute-lofi_tiny-tea-dreams",
-      "sting_triumphant-tiny-fanfare-b"
+      "cozy-vlog_cozy-vlog-stroll",
+      "sting_triumphant-tiny-fanfare-a",
+      "cute-lofi_sugar-cloud-groove"
     ],
     "ig_location": "651478941569464",
     "postId": "80c0d308-c61d-4125-91ff-87b55c2b9705",
-    "concept": "Greek-myth parody: Zeus on Mount Olympus wants to eat Mediterranean like the mortals below",
-    "twist": "origin myth explains a mundane thing: to this day the cheese puffs light the Olympic flame",
-    "set": "Mount Olympus marble temple plaza above the clouds (new) + Greek coast town taverna below (new)",
-    "file": "videos/2026-12-23_2200_zeus-snacks_v2.mp4",
-    "status": "drafted, awaiting approval"
+    "concept": "judging panel: a Greek grandma rates her grandson's snacks with handwritten score cards",
+    "twist": "the judge scores the contestant: one last card for Kosta, a 6 (call your grandmother more); he calls her while she sits right next to him",
+    "set": "Yiayia's sunny patio on a Greek coast: blue-checked table, white houses with blue doors, shutters and flat roofs, geraniums, lemon tree (new)",
+    "file": "videos/2026-12-23_2200_yiayia-rates.mp4",
+    "status": "drafted, awaiting approval",
+    "note": "replaced Zeus video (Nabil: no pagan references)"
   }
 ]
