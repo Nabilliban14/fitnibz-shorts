@@ -3,11 +3,17 @@
 ## Look and framing
 - Always the skill's bean-head cartoon cards in a 3D world (engine/web). Never a flat 2D rebuild.
 - WIDE framing: characters full-body or at least waist-up with the set visible; face-filling close-ups only as a brief reaction beat. Two-shots head-on with margin. Faces, labels and signs never cut by the frame; nothing (lids, monitors, props) blocking faces or held props; no big empty halves of frame; stagger card depth ≥0.2 m so the right character is in front.
-- Openings show the problem first. Characters look the part (fit coach = broad shoulders, tank top; doctor = lab coat, glasses, stethoscope). No winks/squints (use both eyes open + raised brow for puzzled). One design per asset across shots. Props read instantly as what they are; rooms furnished in depth; fictional packaging, plain neutral store tags (no brand-coloured logos).
+- Openings show the problem first. Characters look the part (fit coach = broad shoulders, tank top; doctor = lab coat, glasses, stethoscope). No winks/squints (use both eyes open + raised brow for puzzled). One design per asset across shots. Props read instantly as what they are; rooms furnished in depth; fictional packaging; real store names use the REAL store logos (heb.png / walmart.png / whole-foods-wide.png from Nabilliban14/fitnibz packages/mobile/assets/brand-logos) — Nabil, Dec 22.
 - No pork anywhere (no bacon, ham, sausage). Stories must make nutritional sense. Never promise health outcomes; show filters and products only.
 - Phone moments: a clean phone screen overlay with the app's real wording, elegant and aligned (equal-width pills, no squished icons); taps = white dot + expanding ring at the real button position, never a finger.
 - Eating: the food's bite point sits at the mouth anchor, hand grips the item; drinks tilt base-down.
 - Captions on (word-by-word highlight, Archivo Black, white with dark stroke, ~y 1365). Timestamps/labels near the top below platform UI.
+
+## NEVER cut text or faces (Nabil, Dec 22: "the stars are cutting out or the boards are cutting out… I already told you not to do this")
+- Every text-bearing thing (banners incl. stars/ends, signs, poster boards incl. all wings, labels, tags, logos, chips, stamps) and every face is FULLY inside the frame with >=40 px margin or fully out of shot; never cut by the frame edge, the phone overlay, a window frame or a character; overlays never cover faces or other text.
+- Run a per-frame checker (examples/control-group/check.mjs, examples/dept-of-gains/textcheck.mjs + lib-overrides/main.js window.checkFrame) before the full render and after every fix; it must print 0.
+- The phone overlay fades as one layer (offscreen canvas + one alpha); no rows floating without the phone.
+- The orchestrating run looks at every every-8th contact sheet itself before sending.
 
 ## Physical contact, seating and stability (Nabil, Dec 5: "improve these without me having to always remind you")
 Check every shot for these BEFORE the full render; they are part of the pre-audit and the post-audit, not optional.
