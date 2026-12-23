@@ -41,7 +41,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 6,
+  "pool_next": 9,
   "formats": [
     "wild-doc",
     "standoff",
@@ -53,7 +53,7 @@
     "sports-commentary",
     "time-loop"
   ],
-  "format_next": 3,
+  "format_next": 4,
   "next": 0,
   "slots": {
     "2026-12-05": {
@@ -188,6 +188,13 @@
       "17:00": "nut-allergy",
       "19:00": "bulking",
       "22:00": "mediterranean"
+    },
+    "2026-12-24": {
+      "09:00": "bulking",
+      "12:00": "pcos",
+      "17:00": "cutting",
+      "19:00": "high-volume",
+      "22:00": "gluten-free"
     }
   },
   "format_log": {
@@ -230,6 +237,9 @@
     },
     "2026-12-23": {
       "17:00": "road-trip"
+    },
+    "2026-12-24": {
+      "17:00": "heist"
     }
   },
   "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
@@ -245,5 +255,6 @@
   "_note_2026-12-20": "pool_next 29->32: took cholesterol, pregnancy, shellfish-allergy. Format: time-loop (pregnancy, 19:00); wild-doc next (format_next wraps 8->0).",
   "_note_2026-12-21": "pool_next 32->0 (wrapped): took longevity, gout, kidneys. Format: wild-doc (longevity, 17:00, Romeo); standoff next.",
   "_note_2026-12-22": "pool_next 0->3: took heart, dairy-free, glp1. Format: standoff (heart, 19:00); road-trip next.",
-  "_note_2026-12-23": "pool_next 3->6: took mediterranean, high-fiber, nut-allergy. Format: road-trip (nut-allergy, 17:00); heist next."
+  "_note_2026-12-23": "pool_next 3->6: took mediterranean, high-fiber, nut-allergy. Format: road-trip (nut-allergy, 17:00); heist next.",
+  "_note_2026-12-24": "pool_next 6->9: took pcos, high-volume, gluten-free. Format: heist (cutting, 17:00); courtroom next."
 }
