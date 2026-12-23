@@ -36,9 +36,9 @@ function session(g, f, ended) {
   g.restore();
 }
 /** soft cue under the pill: BREATHE IN / BREATHE OUT */
-function cue(g, f, f0, f1, text) { if (f < f0 || f > f1) return; const a = clamp01((f - f0) / 6) * clamp01((f1 - f) / 6);
+function cue(g, f, f0, f1, text, y0 = 340) { if (f < f0 || f > f1) return; const a = clamp01((f - f0) / 6) * clamp01((f1 - f) / 6);
   g.save(); g.globalAlpha = a; g.font = '54px Archivo'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = PLUM;
-  const y = 340 - 8 * Math.sin((f - f0) * 0.08); g.strokeText(text, W / 2, y); g.fillStyle = '#c8f5e4'; g.fillText(text, W / 2, y); g.restore(); }
+  const y = y0 - 8 * Math.sin((f - f0) * 0.08); g.strokeText(text, W / 2, y); g.fillStyle = '#c8f5e4'; g.fillText(text, W / 2, y); g.restore(); }
 /** wavy cartoon scent trails rising off the donut box and drifting toward +x */
 function scent(g, f, p, n = 3, len = 300, dir = 1) {
   g.save(); g.lineCap = 'round';
@@ -56,11 +56,11 @@ function chip(g, f, f0, f1, text, bg, y, size = 60, rot = -0.04, x = W / 2) { if
 export function drawOverlay(g, f, st, proj) {
   if (st.shot <= 5 || st.shot === 7) session(g, f, false);
   if (st.shot === 8) session(g, f, f >= 790);
-  cue(g, f, 145, 176, 'BREATHE IN'); cue(g, f, 269, 300, 'BREATHE OUT'); cue(g, f, 732, 766, 'BREATHE IN…');
+  cue(g, f, 145, 176, 'BREATHE IN'); cue(g, f, 269, 300, 'BREATHE OUT');
   if (st.shot === 2) chip(g, f, 100, 172, 'ON A CUT', '#2a9d8f', 1170, 58, -0.04);
   if (st.shot === 3) scent(g, f, proj(DBOX[0], DBOX[1] + 0.1, DBOX[2]), 3, 320, 1);
   if (st.shot === 4) scent(g, f, proj(DBOX[0] + 0.3, DBOX[1] + 0.1, DBOX[2]), 2, 200, 1);
-  if (st.shot === 6) { g.save(); g.translate(190, 0); drawPhone(g, f, PHONE); g.restore(); }
+  if (st.shot === 6) { g.save(); g.translate(160, 0); drawPhone(g, f, PHONE); g.restore(); }
   if (st.shot === 8) {
     callout(g, f, 772, 818, proj(VX + 0.12, VY + 1.42, VZ + 0.05), 'THE VOICE', { dx: 230, dy: -260, accent: '#e0457b', size: 58 });
   }

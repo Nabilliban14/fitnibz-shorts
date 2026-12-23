@@ -21,7 +21,7 @@ export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) ?? SHOTS[SH
 export const ZX = 0.04, ZZ = -0.95;           // Zeus's mark (the marble table + bag on his right)
 export const HX = -0.78, HZ = -1.1;           // Hera's mark (left of Zeus), after she walks in
 export const BAGP = [0.6, TTOP, -0.9];        // bag front face (z -0.815) in front of Zeus's card plane, so a hand below the rim is hidden inside the bag       // bag on the table (bottom centre); opening at y TTOP + 0.52
-export const ZX9 = -1.0, ZZ9 = -1.6, HX9 = -0.34, HZ9 = -1.95;   // flame shot marks
+export const ZX9 = -1.0, ZZ9 = -1.6, HX9 = -0.22, HZ9 = -1.95;   // flame shot marks
 const BITES = [282, 326, 368];
 export const ZAP = 1008;                      // lightning from Zeus's finger to the bowl ("light" 33.83 s)
 export function frameState(f) {
@@ -35,7 +35,7 @@ export function frameState(f) {
   const OPEN = [BAGP[0] - ZX, TTOP + 0.5];      // the bag opening, card space (camera looks down -z, right = +x)
   switch (s.id) {
     case 1: { // Mount Olympus. (crane down over the clouds to the temple plaza; Zeus small on his mark)
-      st.cam = camKeys([{ f: 0, pos: V(0.5, 4.2, 8.6), look: V(0.0, 1.8, -3.5), fov: 50 }, { f: 58, pos: V(0.35, 2.6, 6.6), look: V(0.0, 1.5, -3.0), fov: 50 }], f, 0);
+      st.cam = camKeys([{ f: 0, pos: V(0.5, 3.7, 10.8), look: V(0.0, 2.35, -3.5), fov: 50 }, { f: 58, pos: V(0.35, 3.1, 9.4), look: V(0.0, 2.15, -3.5), fov: 50 }], f, 0);   // whole temple, pediment included
       zeus({ hands: HIPS, expr: 'neutral' });
       st.focus = st.cam.pos.distanceTo(V(ZX, 1.4, ZZ)); st.cInf = 0.5; break;
     }
@@ -48,7 +48,7 @@ export function frameState(f) {
     case 3: { // (peek down from the plaza rim through the clouds at the little coast town)
       st.showTown = true;
       for (const [id, o, dx, sd] of [['m1', M1, -0.75, 21], ['m2', M2, 0.75, 22]]) st.actors.push({ id, o, view: 'front', x: TAV[0] + dx, y: TY, z: TAV[1], blob: 0.4, op: { mode: 'sit', seat: 0.46, seed: sd, blink: blinkAt(f, sd), expr: 'smile', look: 0, hands: [handAt(-0.2, 0.7), handAt(0.2, 0.7)] } });
-      st.cam = camKeys([{ f: 179, pos: V(0.0, -6.6, 5.2), look: V(0.0, -13.6, 14.5), fov: 52 }, { f: 243, pos: V(0.0, -7.3, 6.2), look: V(0.0, -13.6, 14.3), fov: 50 }], f, 0);
+      st.cam = camKeys([{ f: 179, pos: V(0.0, -10.4, 18.6), look: V(0.0, -13.8, 12.7), fov: 50 }, { f: 243, pos: V(0.0, -10.8, 18.2), look: V(0.0, -13.8, 12.8), fov: 50 }], f, 0);
       st.focus = st.cam.pos.distanceTo(V(0, TY, 13)); st.cInf = 0.4; st.flash = fin(); break;
     }
     case 4: { // Small problem. His ambrosia is a party-size bag of cheese puffs. (hand dips into the bag, comes out with a puff, puff onto the mouth)
@@ -83,7 +83,7 @@ export function frameState(f) {
       st.focus = st.cam.pos.distanceTo(V(-0.3, 1.4, -1.0)); st.cInf = 1.2; st.flash = fin(); break;
     }
     case 6: { // Fitnibz. Zeus asks Nibz… Kalamata olives. Triscuit Thin Crisps. (phone overlay; Zeus + Hera soft behind it)
-      st.cam = still(V(0.0, 1.5, 3.4), V(0.0, 1.22, -1.1), 46);
+      st.cam = still(V(-0.08, 1.45, 3.75), V(-0.08, 1.32, -1.1), 46, 0.0003);   // Zeus + the whole bag right of the phone overlay (phone on the left)
       zeus({ prop: 'phone', expr: f > 690 ? 'grin' : 'neutral', look: -0.1, hands: [handAt(-0.2, 0.92), handAt(0.2, 1.15)] }, ZX, ZZ, { flip: true });
       hera({ expr: 'smile', look: 0.4, facing: 0.3, hands: [handAt(-0.2, 0.92), handAt(0.2, 0.92)] });
       st.focus = st.cam.pos.distanceTo(V(ZX, 1.4, ZZ));
@@ -106,8 +106,8 @@ export function frameState(f) {
       st.focus = st.cam.pos.distanceTo(V(0, TY + 0.9, TAV[1])); st.cInf = 1.0; st.flash = fin(); break;
     }
     case 9: { // And the cheese puffs? To this day, they light the Olympic flame. (Zeus tosses the bag into the bronze bowl, points: bolt from his hand hits it, it burns down, flame)
-      st.cam = camKeys([{ f: 926, pos: V(-1.1, 1.6, 2.75), look: V(-1.15, 1.3, -1.9), fov: 46 }, { f: 1000, pos: V(-1.1, 1.6, 2.6), look: V(-1.15, 1.3, -1.9), fov: 46 },
-        { f: 1030, pos: V(-1.15, 1.78, 2.75), look: V(-1.2, 1.55, -1.9), fov: 48 }, { f: 1068, pos: V(-1.15, 1.8, 2.65), look: V(-1.2, 1.6, -1.9), fov: 48 }], f, 0);
+      st.cam = camKeys([{ f: 926, pos: V(-1.0, 1.6, 3.1), look: V(-1.02, 1.3, -1.9), fov: 46 }, { f: 1000, pos: V(-1.0, 1.6, 2.95), look: V(-1.02, 1.3, -1.9), fov: 46 },
+        { f: 1030, pos: V(-1.02, 1.8, 3.1), look: V(-1.05, 1.55, -1.9), fov: 48 }, { f: 1068, pos: V(-1.02, 1.82, 3.0), look: V(-1.05, 1.6, -1.9), fov: 48 }], f, 0);
       // toss: bag held by its side in Zeus's left hand (screen left), swung up and dropped into the bowl
       const HOLD = [-0.34, 1.12], TOP = [-0.5, 1.5], tk = smooth((f - 934) / 8), rel = 942, land = 954;
       let lh = HOLD;
@@ -117,7 +117,7 @@ export function frameState(f) {
       const IN = [COL[0], BOWL_Y - 0.12, COL[1]];
       const burn = 1 - 0.75 * smooth((f - ZAP - 4) / 26);
       if (f < rel) { const w = handW(lh); st.bag = [w[0] - 0.2, w[1] - 0.3, w[2], 0.2, 0, 0.1]; }
-      else if (f < land) { const w0 = handW(TOP), t = (f - rel) / (land - rel), x = lerp(w0[0] - 0.2, IN[0], t), z = lerp(w0[2], IN[2], t), y = lerp(w0[1] - 0.3, IN[1], t) + 0.35 * Math.sin(Math.PI * t); st.bag = [x, y, z, 0.2, 0, 0.1 + 0.25 * Math.sin(Math.PI * t)]; }
+      else if (f < land) { const w0 = handW(TOP), t = (f - rel) / (land - rel), x = lerp(w0[0] - 0.2, IN[0], t), z = lerp(w0[2], IN[2], t), y = lerp(w0[1] - 0.3, IN[1], t) + 0.2 * Math.sin(Math.PI * t); st.bag = [x, y, z, 0.2, 0, 0.1 + 0.08 * Math.sin(Math.PI * t)]; }
       else st.bag = [IN[0], IN[1] + (f < land + 4 ? 0.03 * Math.sin((f - land) * 1.6) : 0), IN[2], 0.2, 0, 0.12, burn];
       const up = smooth((f - 990) / 10) * (1 - smooth((f - 1040) / 12));
       const point = [lerp(-0.2, -0.42, up), lerp(0.92, 1.78, up)];

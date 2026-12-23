@@ -183,8 +183,9 @@ function wrap(g, text, max) { const out = []; let line = ''; for (const w of tex
 /** store row under the verdict in the product sheet: store, distance, price, aisle (product locator) */
 function storeRow(g, x, y, w, D, f) {
   const R = D.store; g.fillStyle = '#ffffff'; rr(g, x, y, w, 128, 20); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fed7aa'; g.stroke();
-  g.fillStyle = INKT; g.font = '700 28px Manrope'; g.textBaseline = 'middle'; g.fillText(R.name, x + 24, y + 34);
-  g.fillStyle = GREY; g.font = '600 22px Manrope'; g.fillText(R.addr, x + 24, y + 66);
+  const lx = R.logo ? 124 : 24; if (R.logo) g.drawImage(R.logo, x + 20, y + 20, 92, 32); // store logo as the row icon (like the app's store rows)
+  g.fillStyle = INKT; g.font = '700 28px Manrope'; g.textBaseline = 'middle'; g.fillText(R.name, x + lx, y + 34);
+  g.fillStyle = GREY; g.font = '600 22px Manrope'; g.fillText(R.addr, x + lx, y + 66);
   const hi = R.hiF && f >= R.hiF ? clamp01((f - R.hiF) / 6) : 0;
   if (hi) { g.fillStyle = `rgba(255,237,213,${hi})`; rr(g, x + 14, y + 82, g.measureText(R.aisle).width + 34, 38, 12); g.fill(); }
   g.fillStyle = '#c2410c'; g.font = '700 24px Manrope'; g.fillText(R.aisle, x + 26, y + 102);

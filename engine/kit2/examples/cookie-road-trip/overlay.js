@@ -1,11 +1,24 @@
 import { clamp01, smooth, easeOut, backOut, lerp } from './kit.js';
-import { W, H, PLUM, rr, fontsReady, setWords, captions, stamp, banner, callout } from './ui.js';
+import { W, H, PLUM, rr, fontsReady as uiFonts, setWords, captions, banner, callout } from './ui.js';
 import { drawPhone } from './phone.js';
-export { fontsReady, setWords };
+export { setWords };
+const HEB = new Image(); HEB.src = 'assets/heb.png';
+export const fontsReady = Promise.all([uiFonts, HEB.decode()]);
+const panel = (name, x0, y0, x1, y1) => { if (globalThis.__OV) globalThis.__OV.push({ name, r: { x0, y0, x1, y1 } }); };
+/** slammed word in a box: small settle (1.12 → 1), so it never grows past the frame margins */
+function stamp(g, f, f0, f1, x, y, text, { size = 130, fill = '#ffd84a', stroke = PLUM, rot = -0.05, box = null, lw = 20 } = {}) {
+  const L = f - f0; if (L < 0 || f > f1) return;
+  const k = backOut(L / 7, 2.0), sc = 1.12 - 0.12 * k, out = clamp01((f1 - f) / 5);
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); g.globalAlpha = clamp01(L / 3) * out;
+  g.font = `${size}px Archivo`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (box) { const w = g.measureText(text).width + 90; g.fillStyle = box; rr(g, -w / 2, -size * 0.72, w, size * 1.44, 28); g.fill(); g.lineWidth = 12; g.strokeStyle = stroke; g.stroke(); }
+  g.lineWidth = lw; g.strokeStyle = stroke; g.strokeText(text, 0, 6); g.fillStyle = fill; g.fillText(text, 0, 6);
+  g.restore();
+}
 // Sweet Loren's Gluten Free & Vegan Chocolate Chunk Cookie Dough (DB: 120 cal, tags nut_free; H-E-B 10604515):
 // Mueller H-E-B, Aisle 12, A76, $5.98, in stock (product_store_junction, store 639).
 const DETAIL = { name: "Sweet Loren's Dough", kind: 'sldough', sub: '120 cal · Chocolate Chunk', extra: 'Avoid: Peanuts, Tree Nuts ✓', verdict: 'Meets every filter',
-  store: { name: 'Mueller H-E-B', addr: 'In stock', dist: '', price: '$5.98', aisle: 'Aisle 12, A76', hiF: 897 } };
+  store: { name: 'Mueller H-E-B', logo: HEB, addr: 'In stock', dist: '', price: '$5.98', aisle: 'Aisle 12, A76', hiF: 897 } };
 const PHONE = {
   f0: 646, f1: 916, time: '6:40', sortBar: false,
   allergens: ['Dairy', 'Eggs', 'Fish', 'Shellfish', 'Tree Nuts', 'Peanuts', 'Wheat', 'Soy', 'Sesame', 'Gluten'],
@@ -22,7 +35,7 @@ const PHONE = {
   ],
   detail: DETAIL,
 };
-function chip(g, f, f0, f1, text, bg, y = 330, size = 70) { if (f < f0 || f > f1) return; const k = backOut((f - f0) / 7, 2), out = clamp01((f1 - f) / 5);
+function chip(g, f, f0, f1, text, bg, y = 330, size = 70) { if (f < f0 || f > f1) return; const k = Math.min(1.04, backOut((f - f0) / 7, 1.4)), out = clamp01((f1 - f) / 5);
   g.save(); g.globalAlpha = out; g.translate(W / 2, y); g.scale(k, k); g.font = `${size}px Archivo`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(text).width + 80;
   g.fillStyle = bg; rr(g, -w / 2, -size * 0.8, w, size * 1.6, size * 0.8); g.fill(); g.lineWidth = 10; g.strokeStyle = PLUM; g.stroke(); g.fillStyle = '#fff'; g.fillText(text, 0, 5); g.restore(); }
 
@@ -43,13 +56,15 @@ function pin(g, x, y, label, col, s = 1, lab = true) {
   g.save(); g.translate(x, y); g.scale(s, s);
   g.fillStyle = col; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-34, -40, -30, -78, 0, -80); g.bezierCurveTo(30, -78, 34, -40, 0, 0); g.fill(); g.lineWidth = 6; g.strokeStyle = PLUM; g.stroke();
   g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, -52, 12, 0, 7); g.fill();
-  if (lab) { g.font = '30px Archivo'; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(label).width + 26; g.fillStyle = '#ffffff'; rr(g, -w / 2, 12, w, 42, 14); g.fill(); g.lineWidth = 4; g.strokeStyle = PLUM; g.stroke(); g.fillStyle = PLUM; g.fillText(label, 0, 34); }
+  if (lab && label === 'H-E-B') { const bw = 120, bh = bw * 174 / 500; g.fillStyle = '#ffffff'; rr(g, -bw / 2 - 8, 12, bw + 16, bh + 12, 14); g.fill(); g.lineWidth = 4; g.strokeStyle = PLUM; g.stroke(); g.drawImage(HEB, -bw / 2, 18, bw, bh); }
+  else if (lab) { g.font = '30px Archivo'; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(label).width + 26; g.fillStyle = '#ffffff'; rr(g, -w / 2, 12, w, 42, 14); g.fill(); g.lineWidth = 4; g.strokeStyle = PLUM; g.stroke(); g.fillStyle = PLUM; g.fillText(label, 0, 34); }
   g.restore();
 }
 function carIcon(g, x, y) { g.save(); g.translate(x, y); g.fillStyle = '#2a9d8f'; rr(g, -30, -18, 60, 30, 10); g.fill(); g.lineWidth = 5; g.strokeStyle = PLUM; g.stroke(); g.fillStyle = '#1d2230'; for (const dx of [-16, 16]) { g.beginPath(); g.arc(dx, 13, 8, 0, 7); g.fill(); } g.restore(); }
 function drawMap(g, f, stage, f0, f1) {
   if (f < f0 || f > f1) return;
-  const S = STAGE[stage], inK = backOut((f - f0) / 9, 1.6), out = clamp01((f1 - f) / 6);
+  const S = STAGE[stage], inK = Math.min(1.03, backOut((f - f0) / 9, 1.3)), out = clamp01((f1 - f) / 6);
+  panel('map', W / 2 - 460 * 0.62 * inK, 395 - 350 * 0.62 * inK, W / 2 + 460 * 0.62 * inK, 395 + 350 * 0.62 * inK);
   const cw = 920, ch = 700, x0 = W / 2 - cw / 2, y0 = 420;
   g.save(); g.globalAlpha = out; g.translate(W / 2, 395); g.scale(inK * 0.62, inK * 0.62); g.rotate(-0.02); g.translate(-W / 2, -(y0 + ch / 2)); // small, in the sky band above the car roof
   // paper
@@ -87,14 +102,20 @@ function smell(g, f, f0, f1, p0, p1) {
   }
   g.restore();
 }
+const PC = document.createElement('canvas'); PC.width = W; PC.height = H;
 export function drawOverlay(g, f, st, proj) {
-  if (st.shot === 1) { chip(g, f, 40, 98, 'PEANUT ALLERGY', '#e8483f', 330, 76); chip(g, f, 102, 152, 'COOKIE SWAP: TOMORROW', '#4f8fd6', 330, 62); }
+  if (st.shot === 1) { chip(g, f, 40, 98, 'PEANUT ALLERGY', '#e8483f', 1200, 76); chip(g, f, 102, 152, 'COOKIE SWAP: TOMORROW', '#4f8fd6', 1200, 58); }
   if (st.map) drawMap(g, f, st.map, { 1: 156, 2: 327, 3: 466, 4: 929 }[st.map], { 1: 200, 2: 370, 3: 505, 4: 990 }[st.map]);
-  if (st.shot === 3 && f >= 289) stamp(g, f, 289, 326, W / 2, 1240, 'MAY CONTAIN PEANUTS', { size: 80, fill: '#ffffff', box: '#e8483f' });
+  if (st.shot === 3 && f >= 289) stamp(g, f, 289, 326, W / 2, 1240, 'MAY CONTAIN PEANUTS', { size: 64, fill: '#ffffff', box: '#e8483f' });
   if (st.shot === 5 && f >= 400) stamp(g, f, 400, 465, 300, 860, 'NOPE', { size: 120, fill: '#ffffff', box: '#e8483f' });
   if (st.shot === 7) smell(g, f, 512, 577, proj(300.75, 0.85, -1.8), proj(300.62, 1.45, -0.9));
   if (st.shot === 8) { chip(g, f, 580, 620, 'MILE 40', '#2a1630', 330, 96); chip(g, f, 604, 620, 'PULLED OVER', '#f2a02c', 470, 56); }
-  if (st.shot === 9) { PHONE.y = 250 + 6 * Math.sin((f - 646) * 0.11); g.save(); g.translate(-118, 120); g.scale(0.72, 0.72); drawPhone(g, f, PHONE); g.restore(); } // smaller, on the left: Marco's face stays clear
-  if (st.shot === 11 && f >= 1026) { stamp(g, f, 1026, 1063, W / 2, 1250, 'CHECK THE LABEL', { size: 92, fill: '#ffffff', box: '#2a9d8f' }); }
+  if (st.shot === 9) { // smaller, on the left so Marco's face stays clear; fades in/out in place (never slides across the frame edge)
+    const a = smooth((f - PHONE.f0) / 10) * (1 - smooth((f - PHONE.f1) / 10)); if (a > 0.003) {
+      const fe = Math.max(PHONE.f0 + 12, Math.min(PHONE.f1, f)); PHONE.y = 250 + 6 * Math.sin((f - 646) * 0.11);
+      const pg = PC.getContext('2d'); pg.setTransform(1, 0, 0, 1, 0, 0); pg.clearRect(0, 0, W, H); pg.save(); pg.translate(-108, 120); pg.scale(0.72, 0.72);
+      drawPhone(pg, fe, PHONE); pg.restore();
+      g.save(); g.globalAlpha = a; g.drawImage(PC, 0, 0); g.restore(); panel('phone', 50, 120 + 0.72 * (PHONE.y - 6), 50 + 0.72 * 640, 120 + 0.72 * (PHONE.y + 6 + 1080)); } }
+  if (st.shot === 11 && f >= 1026) { stamp(g, f, 1026, 1063, W / 2, 605, 'CHECK THE LABEL', { size: 70, fill: '#ffffff', box: '#2a9d8f' }); }
   captions(g, f);
 }

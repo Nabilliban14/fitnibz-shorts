@@ -31,19 +31,33 @@ function bolt(g, f, p, q) {
   for (const [w, c] of [[26, PLUM], [14, '#ffe14a'], [5, '#ffffff']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.slice(0, shown + 1).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); }
   g.restore();
 }
+/** label that fades/scales in place (never slides through the frame edge); auto-shrinks to keep >= 60 px side margins */
+function label(g, f, f0, f1, text, bg, y = 320, size = 80, rot = -0.04, fg = '#ffffff') { if (f < f0 || f > f1) return;
+  const a = clamp01((f - f0) / 5) * clamp01((f1 - f) / 5), sc = 0.92 + 0.08 * easeOut((f - f0) / 6);
+  g.save(); g.font = `${size}px Archivo`; let w = g.measureText(text).width + 90; const fit = Math.min(1, (W - 140) / w);
+  g.globalAlpha = a; g.translate(W / 2, y); g.rotate(rot); g.scale(sc * fit, sc * fit); g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = bg; rr(g, -w / 2, -size * 0.72, w, size * 1.44, size * 0.5); g.fill(); g.lineWidth = 10; g.strokeStyle = PLUM; g.stroke();
+  g.lineWidth = 12; g.lineJoin = 'round'; g.strokeText(text, 0, 5); g.fillStyle = fg; g.fillText(text, 0, 5); g.restore(); }
+/** phone overlay docked top-left at 0.62 scale (clear of every face); drawn whole to an offscreen canvas and composited with ONE alpha so every element fades together */
+const PH_OFF = document.createElement('canvas'); PH_OFF.width = W; PH_OFF.height = H; const phg = PH_OFF.getContext('2d');
+function phoneDocked(g, f) { if (f < PHONE.f0 || f > PHONE.f1 + 8) return;
+  const a = clamp01((f - PHONE.f0) / 8) * clamp01((PHONE.f1 + 8 - f) / 8), fd = Math.max(PHONE.f0 + 12, Math.min(PHONE.f1, f)), s = 0.56;
+  phg.setTransform(1, 0, 0, 1, 0, 0); phg.clearRect(0, 0, W, H); phg.globalAlpha = 1;
+  phg.save(); phg.translate(56 - 220 * s, 60 - 250 * s); phg.scale(s, s); drawPhone(phg, fd, PHONE); phg.restore();
+  g.save(); g.globalAlpha = a; g.drawImage(PH_OFF, 0, 0); g.restore(); }
 export function drawOverlay(g, f, st, proj) {
-  if (st.shot === 1) banner(g, f, 4, 56, 'MOUNT OLYMPUS', { y: 330, size: 96, bg: '#2f6fb3' });
-  if (st.shot === 2) chip(g, f, 140, 174, 'GOAL: EAT MEDITERRANEAN', '#2f7d5b', 330, 54);
-  if (st.shot === 3) chip(g, f, 188, 238, 'THE MORTALS', '#2f6fb3', 330, 64);
-  if (st.shot === 4) { chip(g, f, 250, 290, 'SMALL PROBLEM', '#e8483f', 330, 64); callout(g, f, 300, 404, proj(BAGP[0], BAGP[1] + 0.56, BAGP[2]), 'AMBROSIA?', { dx: -60, dy: -330, accent: '#ff8a1a', size: 56 }); }
-  if (st.shot === 5) chip(g, f, 430, 500, 'HERA', '#2f6fb3', 330, 64);
-  if (st.shot === 6) drawPhone(g, f, PHONE);
-  if (st.shot === 7) stamp(g, f, 815, 850, W / 2, 330, 'SHAKEN.', { size: 140, fill: '#ffd84a', rot: -0.06 });
-  if (st.shot === 8) chip(g, f, 862, 920, 'OLIVES + CRACKERS', '#2f7d5b', 330, 60);
+  if (st.shot === 1) label(g, f, 4, 56, 'MOUNT OLYMPUS', '#2f6fb3', 300, 84);
+  if (st.shot === 2) label(g, f, 140, 174, 'GOAL: EAT MEDITERRANEAN', '#2f7d5b', 320, 72);
+  if (st.shot === 3) label(g, f, 188, 238, 'THE MORTALS', '#2f6fb3', 320, 72);
+  if (st.shot === 4) { label(g, f, 250, 290, 'SMALL PROBLEM', '#e8483f', 320, 72); callout(g, f, 300, 404, proj(BAGP[0], BAGP[1] + 0.56, BAGP[2]), 'AMBROSIA?', { dx: 60, dy: -400, accent: '#ff8a1a', size: 56 }); }
+  if (st.shot === 5) label(g, f, 430, 500, 'HERA', '#2f6fb3', 320, 72);
+  if (st.shot === 6) phoneDocked(g, f);
+  if (st.shot === 7) label(g, f, 815, 850, 'SHAKEN.', '#2a1630', 320, 96, -0.05, '#ffd84a');
+  if (st.shot === 8) label(g, f, 862, 920, 'OLIVES + CRACKERS', '#2f7d5b', 320, 72);
   if (st.shot === 9) {
-    if (st.zap) bolt(g, f, proj(ZX9 - 0.46, 1.86, ZZ9 + 0.06), proj(COL[0] + 0.05, BOWL_Y + 0.32, COL[1]));
-    if (f >= ZAP + 6) { const p = proj(COL[0], BOWL_Y + 0.7, COL[1]); for (let i = 0; i < 6; i++) { const t = ((f - ZAP) * 0.04 + i / 6) % 1; g.save(); g.globalAlpha = Math.sin(Math.PI * t) * 0.9; sparkle(g, p.x + 170 * Math.cos(i * 1.05), p.y - 60 + 140 * Math.sin(i * 1.05), 14 + 16 * Math.sin(Math.PI * t), i % 2 ? '#fff3b0' : '#ffffff'); g.restore(); } }
-    stamp(g, f, 1022, 1068, W / 2, 330, 'OLYMPIC FLAME', { size: 104, fill: '#ffb347', rot: -0.05 });
+    if (st.zap) bolt(g, f, proj(ZX9 - 0.46, 1.86, ZZ9 + 0.06), proj(COL[0] + 0.05, BOWL_Y + 0.46, COL[1]));
+    if (f >= ZAP + 6) { const p = proj(COL[0], BOWL_Y + 0.7, COL[1]); for (let i = 0; i < 6; i++) { const t = ((f - ZAP) * 0.04 + i / 6) % 1; g.save(); g.globalAlpha = Math.sin(Math.PI * t) * 0.9; sparkle(g, p.x + 110 * Math.cos(i * 1.05), p.y - 40 + 110 * Math.sin(i * 1.05), 14 + 16 * Math.sin(Math.PI * t), i % 2 ? '#fff3b0' : '#ffffff'); g.restore(); } }
+    label(g, f, 1022, 1068, 'OLYMPIC FLAME', '#e8483f', 260, 84, -0.04, '#ffd84a');
   }
-  if (!(st.shot === 6 && (f < PHONE.f0 + 14 || f > PHONE.f1 - 2))) captions(g, f);
+  captions(g, f);
 }

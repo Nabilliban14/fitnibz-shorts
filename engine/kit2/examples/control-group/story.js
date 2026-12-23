@@ -17,6 +17,7 @@ export const SHOTS = [
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) ?? SHOTS[SHOTS.length - 1];
 export const ZX = -0.95, ZZ = -1.02;               // Zoe's mark (front-left of her table)
 export const JX = 1.12, JZ = -1.42;                // the judge, beside the board's right wing
+const ZOE5 = [-2.1, 0.78];
 const OX = 200;                                    // office set offset
 export const DX = OX + 1.72, DZ = -1.25;           // Dad / Steve at the vending machine (right of it, keypad on his left)
 const KEY = (i) => [OX + VEND.x + 0.287 + (i % 3) * 0.05, 1.317 - Math.floor(i / 3) * 0.06, VEND.z + 0.47];
@@ -49,19 +50,19 @@ export function frameState(f) {
   };
   switch (s.id) {
     case 1: { // Science fair. Zoe, age ten. (wide on the gym; Zoe beside her tri-fold, waves on her name)
-      st.cam = still(V(-0.25, 1.45, 4.3), V(-0.25, 1.42, 3.8), V(-0.3, 1.1, -1.8), 50);
+      st.cam = still(V(0, 1.45, 4.3), V(0, 1.42, 3.8), V(0, 1.15, -1.8), 50);
       const wv = f > 40 && f < 92 ? Math.sin((f - 40) * 0.45) * 0.05 : 0;
       zoe({ hands: f > 40 && f < 92 ? [kidRest[0], handAt(0.24 + wv, 1.16)] : kidRest, expr: 'grin', look: 0 });
       st.focus = st.cam.pos.distanceTo(V(ZX, 0.9, ZZ)); st.cInf = 0.8; break;
     }
     case 2: { // Her question: why is Dad starving by ten A.M.? (medium: Zoe gestures up at the board's title)
-      st.cam = still(V(-0.42, 2.15, 2.7), V(-0.42, 2.13, 2.55), V(-0.4, 0.72, -1.7), 46);
+      st.cam = still(V(-0.17, 2.75, 3.5), V(-0.17, 2.73, 3.35), V(-0.17, 0.6, -1.7), 46);
       const up = smooth((f - 150) / 10);
       zoe({ expr: f > 160 ? 'stern' : 'smile', look: f > 150 ? 0.6 : 0.2, facing: 0.3, headTilt: f > 160 ? -6 : 0, hands: [kidRest[0], handAt(lerp(0.15, 0.3, up), lerp(0.6, 1.08, up))] });
       st.focus = st.cam.pos.distanceTo(V(-0.4, 1.1, -1.4)); st.cInf = 1.2; st.flash = fin(); break;
     }
     case 3: { // Exhibit one: Dad's plain bagel. Two grams of fiber. (Zoe points at plate 1)
-      const cam = still(V(-0.37, 1.75, 2.25), V(-0.37, 1.73, 2.1), V(-0.37, 0.72, -1.4), 46); st.cam = cam;
+      const cam = still(V(-0.32, 2.8, 3.3), V(-0.32, 2.78, 3.15), V(-0.17, 0.72, -1.4), 46); st.cam = cam;
       const pt = planeHand(cam, ZX, ZZ, PLATE1[0] - 0.12, PLATE1[1] + 0.08, PLATE1[2]);
       const k = smooth((f - 232) / 9);
       zoe({ expr: f > 312 ? 'stern' : 'grin', look: 0.6, facing: 0.35, hands: [kidRest[0], handAt(...mixH([0.15, 0.6], [Math.min(pt[0], 0.36), Math.max(pt[1], 0.66)], k))] });
@@ -69,14 +70,14 @@ export function frameState(f) {
     }
     case 4: { // Ten-oh-two: Dad is at the vending machine. (office; Dad jabs the keypad)
       st.set = 'office';
-      const cam = still(V(OX + 1.3, 1.45, 2.5), V(OX + 1.3, 1.44, 2.35), V(OX + 1.3, 1.15, -1.5), 48); st.cam = cam;
+      const cam = still(V(OX + 1.36, 1.45, 2.75), V(OX + 1.36, 1.44, 2.6), V(OX + 1.36, 1.15, -1.5), 54); st.cam = cam;
       jabber('dad', DAD, cam, 372, f > 420 ? 'dazed' : 'nervous');
       st.focus = st.cam.pos.distanceTo(V(DX - 0.2, 1.3, DZ)); st.cInf = 1.2; st.flash = fin(); break;
     }
     case 5: { // So Zoe opened Fitnibz. Filters. Macros. High Fiber. Dave's Killer Bread mini bagels. Nine grams of fiber.
-      st.cam = still(V(-0.62, 0.95, 1.5), V(-0.62, 0.94, 1.38), V(-0.62, 0.74, -1.2), 46);
-      zoe({ prop: 'phone', expr: f > 700 ? 'grin' : 'smile', look: 0.1, facing: 0.1, hands: [kidRest[0], handAt(0.13, 0.64)] });
-      st.focus = st.cam.pos.distanceTo(V(ZX, 0.9, ZZ)); st.flash = fin();
+      st.cam = still(V(-0.15, 1.0, 2.45), V(-0.17, 0.99, 2.35), V(-3.6, 0.75, -1.4), 46);
+      put('zoe', ZOE, ZOE5[0], ZOE5[1], { expr: 'grin', facing: 0.15, look: 0.2, hands: kidRest, blink: blinkAt(f, 3), seed: 34, ...{ prop: 'phone', expr: f > 700 ? 'grin' : 'smile', look: 0.1, facing: 0.1, hands: [kidRest[0], handAt(0.13, 0.64)] } }, { blob: 0.35 });
+      st.focus = st.cam.pos.distanceTo(V(ZOE5[0], 0.9, ZOE5[1])); st.flash = fin();
       st.cInf = 1.4 + 3 * smooth((f - 505) / 10) * (1 - smooth((f - 716) / 10)); break;
     }
     case 6: { // Day two: Dad makes it all the way to lunch. (office, clock 12:00, Dad relaxed with his mug)

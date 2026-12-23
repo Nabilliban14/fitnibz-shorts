@@ -51,11 +51,11 @@ export function frameState(f) {
       st.focus = 5.8; st.cInf = 0; st.flash = flashIn(s.a); break;
     }
     case 3: { // Stop one: the bakery. Every cookie says may contain peanuts.
-      st.cam = still(V(ox + 0.25, 1.5, 3.7), V(ox + 0.2, 1.05, -0.9), 46);
+      st.cam = still(V(ox + 0.3, 1.55, 4.6), V(ox + 0.3, 1.05, -0.9), 46);
       const read = f > 236;
       marco({ expr: f > 289 ? 'shock' : read ? 'neutral' : 'smile', look: read ? -0.45 : 0, facing: -0.2, headTilt: read && f < 289 ? -6 : 0,
-        hands: [handAt(-0.2, 0.92), read ? handAt(-0.34, lerp(0.95, 1.05, smooth((f - 236) / 10))) : handAt(0.2, 0.92)] }, ox + 0.85, 0, -0.45);
-      leo({ expr: f > 292 ? 'nervous' : 'smile', look: -0.4, facing: -0.2, hands: [handAt(-0.1, 0.5), handAt(0.1, 0.5)] }, ox + 0.56, 0, 0.2);
+        hands: [handAt(-0.2, 0.92), read ? handAt(-0.34, lerp(0.95, 1.05, smooth((f - 236) / 10))) : handAt(0.2, 0.92)] }, ox + 1.15, 0, -0.2);
+      leo({ expr: f > 292 ? 'nervous' : 'smile', look: -0.4, facing: -0.2, hands: [handAt(-0.1, 0.5), handAt(0.1, 0.5)] }, ox + 0.82, 0, 0.3);
       st.focus = st.cam.pos.distanceTo(V(ox, 1.0, -0.4)); st.cInf = 1.0; st.flash = flashIn(s.a); st.kick = jolt(f, 289, 6); break;
     }
     case 5: { // Stop two: the gas station. Peanut butter everything.

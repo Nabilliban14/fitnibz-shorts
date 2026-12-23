@@ -36,15 +36,21 @@ function ringOn(g, f, f0, f1, proj, v) { if (f < f0 || f > f1) return; // v: fra
   g.save(); g.globalAlpha = out; g.lineWidth = 12; g.strokeStyle = '#f2c14e'; const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, rx = Math.abs(b.x - a.x) / 2 + 40, ry = Math.abs(b.y - a.y) / 2 + 30;
   g.beginPath(); g.ellipse(cx, cy, rx, ry, -0.04, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * k); g.stroke();
   if (k >= 1) { g.globalAlpha = out * (0.12 + 0.12 * Math.sin((f - f0 - 8) * 0.35)); g.fillStyle = '#f2c14e'; g.beginPath(); g.ellipse(cx, cy, rx, ry, -0.04, 0, 7); g.fill(); } g.restore(); }
+export const BOXES = [];
+const box2 = (x0, y0, x1, y1, name) => BOXES.push({ name, x0, y0, x1, y1 });
 export function drawOverlay(g, f, st, proj) {
+  BOXES.length = 0; box2(60, 1290, 1020, 1440, 'caption');
   if (st.shot === 2) ticket(g, f, 60, 76);
-  if (st.shot === 3) chip(g, f, 111, 142, 'BULKING', '#e8833a', 300, 70, -0.04);
+  if (st.shot === 3) { chip(g, f, 111, 142, 'BULKING', '#e8833a', 1590, 70, -0.04); if (f >= 111) box2(340, 1520, 740, 1660, 'chip'); }
   if (st.shot === 5) { ringOn(g, f, 200, 250, proj, 0.3); ringOn(g, f, 256, 292, proj, 0.3); chip(g, f, 258, 292, '35 CAL', '#d63a3a', 330, 76, 0.03); }
-  if (st.shot === 6) stamp(g, f, 300, 326, W / 2, 380, 'DENIED', { size: 170, fill: '#ffffff', box: '#d0302a', rot: -0.1 });
+  if (st.shot === 6 && f >= 300) box2(240, 1460, 840, 1720, 'banner');
+  if (st.shot === 8 && f >= 391) box2(240, 1460, 840, 1720, 'banner');
+  if (st.shot === 11 && f >= 748) box2(180, 1470, 900, 1710, 'banner');
+  if (st.shot === 6) stamp(g, f, 300, 326, W / 2, 1590, 'DENIED', { size: 170, fill: '#ffffff', box: '#d0302a', rot: -0.1 });
   if (st.shot === 7) { ringOn(g, f, 334, 384, proj, 0.62); chip(g, f, 340, 384, 'AGAIN?', '#d63a3a', 330, 76, -0.03); }
-  if (st.shot === 8) stamp(g, f, 391, 416, W / 2, 380, 'DENIED', { size: 170, fill: '#ffffff', box: '#d0302a', rot: 0.08 });
-  if (st.shot === 10) { const bob = (a, b) => (f > a && f < b ? 12 * Math.sin(Math.PI * (f - a) / (b - a)) : 0); g.save(); g.translate(0, bob(516, 550) + bob(670, 708)); drawPhone(g, f, PHONE); g.restore(); }
-  if (st.shot === 11) stamp(g, f, 748, 775, W / 2, 380, 'APPROVED', { size: 150, fill: '#ffffff', box: '#2e9a4a', rot: -0.06 });
-  if (st.shot === 13) chip(g, f, 838, 889, 'ETA: 6-8 WEEKS', '#2f4f7a', 330, 70, -0.03);
+  if (st.shot === 8) stamp(g, f, 391, 416, W / 2, 1590, 'DENIED', { size: 170, fill: '#ffffff', box: '#d0302a', rot: 0.08 });
+  if (st.shot === 10) { const bob = (a, b) => (f > a && f < b ? 12 * Math.sin(Math.PI * (f - a) / (b - a)) : 0); if (f >= PHONE.f0 && f <= PHONE.f1 + 8) { const a = Math.min(1, Math.max(0, (f - PHONE.f0) / 8)) * Math.min(1, Math.max(0, (PHONE.f1 + 8 - f) / 8)), fd = Math.max(PHONE.f0 + 12, Math.min(PHONE.f1, f)); const pc = (globalThis.__pc ??= Object.assign(document.createElement('canvas'), { width: W, height: 1920 })), pg = pc.getContext('2d'); pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalAlpha = 1; pg.clearRect(0, 0, W, 1920); pg.save(); pg.translate(-170, 120 + bob(516, 550) + bob(670, 708)); pg.translate(W / 2, 0); pg.scale(0.8, 0.8); pg.translate(-W / 2, 0); drawPhone(pg, fd, PHONE); pg.restore(); g.save(); g.globalAlpha = a; g.drawImage(pc, 0, 0); g.restore(); } if (f <= PHONE.f1) box2(40, 300, 560, 1300, 'phone'); }
+  if (st.shot === 11) stamp(g, f, 748, 775, W / 2, 1590, 'APPROVED', { size: 150, fill: '#ffffff', box: '#2e9a4a', rot: -0.06 });
+  if (st.shot === 13) { chip(g, f, 838, 889, 'ETA: 6-8 WEEKS', '#2f4f7a', 1590, 70, -0.03); if (f >= 838) box2(240, 1520, 840, 1660, 'chip'); }
   captions(g, f);
 }

@@ -28,7 +28,7 @@ box(G, mat('#efe9dc'), -2.25, TOP - 0.03, -2.4, 4.5, 0.03, 0.7);                
 box(G, mat('#8e7f63'), -2.2, 0, -1.74, 4.4, 0.1, 0.02, 0, { cast: false });      // kick plate
 // window numbers on the counter front (discs 3 cm proud)
 const numTex = (n) => ctex('dmvnum' + n, 128, 128, (g, w, h) => { g.fillStyle = '#2f4f7a'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.fillStyle = '#ffffff'; g.font = 'bold 84px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 64, 70); });
-add(G, new THREE.CircleGeometry(0.11, 28), flat('#ffffff', numTex(2)), 0, 0.62, -1.70, { cast: false, recv: false });
+const DISC = add(G, new THREE.CircleGeometry(0.11, 28), flat('#ffffff', numTex(2)), 0, 0.62, -1.70, { cast: false, recv: false });
 // ---- partition (z -2.02..-1.98): posts between windows + header band
 export const WIN = [-1.25, 0, 1.25], WW = 0.85, WTOP = 1.85;
 const pm = mat('#c9d3dc');
@@ -39,13 +39,14 @@ for (const x of WIN) { box(G, mat('#7f8b96'), x - WW / 2, WTOP - 0.04, -2.0, WW,
 // title sign (4 cm proud)
 const titleT = ctex('dmvTitle', 1024, 200, (g, w, h) => { g.fillStyle = '#1f3a5f'; g.fillRect(0, 0, w, h); g.strokeStyle = '#f2c14e'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20);
   g.fillStyle = '#f2c14e'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('STATE OF TEXAS', w / 2, 52); g.fillStyle = '#ffffff'; g.font = 'bold 74px sans-serif'; g.fillText('DEPARTMENT OF GAINS', w / 2, 128); });
+export const TEXTS = [];
 export const TITLE = add(G, new THREE.PlaneGeometry(1.3, 0.254), flat('#ffffff', titleT), 0, 2.08, -1.955, { cast: false, recv: false });
 // NOW SERVING display (box 6 cm deep, face 3 cm proud of the box)
 box(G, mat('#2b2e36'), -0.5, 2.36, -1.98, 1.0, 0.48, 0.06);
 const serveT = (n) => ctex('dmvServe' + n, 512, 240, (g, w, h) => { g.fillStyle = '#111317'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff5a4a'; g.font = 'bold 50px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('NOW SERVING', w / 2, 52);
   g.font = 'bold 132px monospace'; g.fillStyle = '#ff3b2f'; g.fillText(String(n), w / 2, 160); });
 const serveM = flat('#ffffff', serveT(47));
-const SERVE = add(G, new THREE.PlaneGeometry(0.92, 0.42), serveM, 0, 2.6, -1.89, { cast: false, recv: false });
+const SERVE = add(G, new THREE.PlaneGeometry(0.92, 0.42), serveM, 0, 2.6, -1.89, { cast: false, recv: false }); TEXTS.push(['title', TITLE], ['serve', SERVE]);
 const serveTex = { 47: serveT(47), 48: serveT(48) };
 // windows 1 and 3 are closed: roller shutters pulled down (slatted, no text), 3 cm in front of the partition
 const shutT = ctex('dmvShut', 256, 256, (g, w, h) => { g.fillStyle = '#c3c9d1'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(80,90,105,0.55)'; g.lineWidth = 4; for (let y = 8; y < h; y += 18) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } });
@@ -54,7 +55,7 @@ for (const x of [WIN[0], WIN[2]]) { add(G, new THREE.PlaneGeometry(WW, WTOP - TO
 // posters on the posts (3 cm proud)
 const posterT = (key, top, l1, l2, col) => ctex(key, 256, 340, (g, w, h) => { g.fillStyle = '#fbf6e9'; g.fillRect(0, 0, w, h); g.fillStyle = col; g.fillRect(0, 0, w, 90); g.fillStyle = '#ffffff'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(top, w / 2, 48);
   g.fillStyle = '#1f2937'; g.font = 'bold 44px sans-serif'; g.fillText(l1, w / 2, 170); g.font = 'bold 36px sans-serif'; g.fillText(l2, w / 2, 240); g.strokeStyle = col; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8); });
-add(G, new THREE.PlaneGeometry(0.3, 0.4), flat('#ffffff', posterT('dmvP2', 'NOTICE', 'HAVE YOUR', 'MACROS READY', '#2f4f7a')), (posts[2][0] + posts[2][1]) / 2, 1.42, -1.95, { cast: false, recv: false });
+if (false) add(G, new THREE.PlaneGeometry(0.3, 0.4), flat('#ffffff', posterT('dmvP2', 'NOTICE', 'HAVE YOUR', 'MACROS READY', '#2f4f7a')), (posts[2][0] + posts[2][1]) / 2, 1.42, -1.95, { cast: false, recv: false });
 // ---- the form (paper): one texture, states 0 blank, 1 breakfast DENIED, 2 both DENIED, 3 + APPROVED
 const formT = (s) => ctex('dmvForm' + s, 256, 340, (g, w, h) => { g.fillStyle = '#fdfcf7'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f3a5f'; g.fillRect(0, 0, w, 44);
   g.fillStyle = '#ffffff'; g.font = 'bold 26px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FORM 27-B', w / 2, 23);
@@ -67,8 +68,9 @@ const formTex = [0, 1, 2, 3].map(formT);
 const formM = flat('#ffffff', formTex[0]);
 export const FORM = { x: -0.05, z: -2.12, w: 0.21, h: 0.28 };
 const formFlat = add(G, new THREE.PlaneGeometry(FORM.w, FORM.h), formM, FORM.x, TOP + 0.003, FORM.z, { rx: -Math.PI / 2, cast: false });
+DISC.visible = false;
 const formHeld = add(G, new THREE.PlaneGeometry(FORM.w, FORM.h), formM, 0, 1.3, -2.3, { cast: false, recv: false });
-formHeld.material.side = THREE.DoubleSide;
+formHeld.material.side = THREE.DoubleSide; TEXTS.push(['formFlat', formFlat], ['formHeld', formHeld]);
 // ---- rubber stamp: wooden knob + handle + dark base (origin = bottom of the rubber)
 const STAMP = new THREE.Group(); G.add(STAMP);
 add(STAMP, new THREE.BoxGeometry(0.11, 0.035, 0.08), mat('#3b3f52'), 0, 0.0175, 0);
@@ -80,24 +82,28 @@ export const STAMP_GRIP = 0.10;  // the hand grips the knob from above  // knob 
 export const PRINTER = { x: 0.2, z: -2.2 };
 box(G, mat('#b9c0c9'), PRINTER.x - 0.13, TOP, PRINTER.z - 0.11, 0.26, 0.14, 0.22);
 box(G, mat('#3d7cc9'), PRINTER.x - 0.13, TOP + 0.1, PRINTER.z + 0.111, 0.26, 0.02, 0.003, 0, { cast: false });  // blue stripe
+box(G, mat('#8f97a2'), PRINTER.x - 0.125, TOP + 0.14, PRINTER.z - 0.02, 0.25, 0.006, 0.012, 0, { cast: false });   // lid seam
+box(G, mat('#3b3f52'), PRINTER.x + 0.06, TOP + 0.14, PRINTER.z - 0.09, 0.05, 0.008, 0.04, 0, { cast: false });    // feed button
+add(G, new THREE.SphereGeometry(0.008, 10, 8), mat('#4cd964'), PRINTER.x - 0.08, TOP + 0.145, PRINTER.z - 0.08, { cast: false });  // power LED
+box(G, mat('#d7dce2'), PRINTER.x - 0.11, TOP + 0.14, PRINTER.z + 0.0, 0.22, 0.004, 0.09, 0, { cast: false });    // paper-roll lid
 box(G, mat('#2b2e36'), PRINTER.x - 0.1, TOP + 0.012, PRINTER.z + 0.11, 0.2, 0.012, 0.012);      // slot (at the bottom)
 const rcptT = ctex('dmvRcpt', 256, 512, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f2937'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = 'bold 30px monospace'; g.fillText('DEPT. OF GAINS', w / 2, 40); g.font = 'bold 26px monospace'; g.fillText('TICKET #48', w / 2, 84); g.fillText('STATUS:', w / 2, 170);
   g.font = 'bold 34px monospace'; g.fillStyle = '#c0392b'; g.fillText('PROCESSING', w / 2, 214); g.fillStyle = '#1f2937'; g.font = 'bold 26px monospace'; g.fillText('PLEASE ALLOW', w / 2, 320); g.font = 'bold 44px monospace'; g.fillText('6-8 WEEKS', w / 2, 370);
   g.setLineDash([8, 8]); g.strokeStyle = '#9aa3ad'; g.lineWidth = 3; g.beginPath(); g.moveTo(10, 120); g.lineTo(w - 10, 120); g.moveTo(10, 270); g.lineTo(w - 10, 270); g.stroke(); });
 const RCPT = new THREE.Group(); G.add(RCPT);
-const rcptMesh = add(RCPT, new THREE.PlaneGeometry(0.18, 0.36), flat('#ffffff', rcptT), 0, 0, 0, { cast: false, recv: false }); rcptMesh.material.side = THREE.DoubleSide;
+const rcptMesh = add(RCPT, new THREE.PlaneGeometry(0.18, 0.36), flat('#ffffff', rcptT), 0, 0, 0, { cast: false, recv: false }); rcptMesh.material.side = THREE.DoubleSide; TEXTS.push(['receipt', rcptMesh]);
 // ---- customer side: waiting chairs (plastic, seat 0.45, front edge at z CZ facing +z, backrest on -z)
 export const SEATH = 0.45, CZ = -0.05;
-export const CHAIRS = [-2.75, -2.1, -1.45];
+export const CHAIRS = [-1.55, -1.0, -0.45];
 for (const [i, x] of CHAIRS.entries()) { const c = mat(['#e8833a', '#3d7cc9', '#e8833a'][i]);
   box(G, c, x - 0.22, 0.41, CZ - 0.44, 0.44, 0.04, 0.44); box(G, c, x - 0.22, 0.48, CZ - 0.48, 0.44, 0.42, 0.04);
   for (const dx of [-0.2, 0.18]) for (const dz of [-0.43, -0.05]) box(G, mat('#4a4f5c'), x + dx, 0, CZ + dz, 0.025, 0.41, 0.025); }
 box(G, mat('#4a4f5c'), CHAIRS[0] - 0.22, 0.2, CZ - 0.28, CHAIRS[2] - CHAIRS[0] + 0.44, 0.03, 0.03);   // tie bar
 // take-a-number dispenser (red head on a post) left of the chairs
-box(G, mat('#4a4f5c'), 2.27, 0, -0.62, 0.06, 1.1, 0.06); box(G, mat('#3b3f52'), 2.14, 0, -0.75, 0.32, 0.03, 0.32);
-box(G, mat('#d63a3a'), 2.17, 1.1, -0.7, 0.26, 0.22, 0.22);
-box(G, mat('#ffffff'), 2.26, 1.12, -0.47, 0.08, 0.06, 0.01, 0, { cast: false });   // ticket tongue
+box(G, mat('#4a4f5c'), 2.87, 0, -0.32, 0.06, 1.1, 0.06); box(G, mat('#3b3f52'), 2.74, 0, -0.45, 0.32, 0.03, 0.32);
+box(G, mat('#d63a3a'), 2.77, 1.1, -0.4, 0.26, 0.22, 0.22);
+box(G, mat('#ffffff'), 2.86, 1.12, -0.17, 0.08, 0.06, 0.01, 0, { cast: false });   // ticket tongue
 // flag on a pole (right corner, customer side)
 add(G, new THREE.CylinderGeometry(0.022, 0.022, 2.3, 10), mat('#c9b27a'), 2.75, 1.15, -1.3);
 add(G, new THREE.SphereGeometry(0.045, 12, 10), mat('#d9b44a'), 2.75, 2.33, -1.3);

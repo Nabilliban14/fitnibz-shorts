@@ -15,7 +15,7 @@ export const SHOTS = [
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) ?? SHOTS[SHOTS.length - 1];
 export const KX = BENCH.x, KZ = BENCH.front + 0.05;   // Keisha's seated mark (card on the paving just in front of the seat edge)
 export const VX = -2.0, VY = 0.8, VZ = -4.85;          // vendor stands on the truck floor behind the serving window
-const PATH = [[KX, 0.45], [2.1, 1.5], [3.3, 0.6], [3.8, -8.7]];
+const PATH = [[KX, 0.45], [2.1, 1.5], [3.3, 0.6], [5.8, -8.7]];
 function pathAt(d) { // distance along PATH -> [x, z, dirx, dirz]
   for (let i = 0; i < PATH.length - 1; i++) {
     const [x0, z0] = PATH[i], [x1, z1] = PATH[i + 1], L = Math.hypot(x1 - x0, z1 - z0);
@@ -41,22 +41,22 @@ export function frameState(f) {
       st.focus = st.cam.pos.distanceTo(V(KX, 1.0, KZ)); st.cInf = 0.8; break;
     }
     case 2: { // Keisha is on a cut. Breathe in. (medium on Keisha, eyes closed, inhale)
-      st.cam = still(V(1.25, 1.2, 3.0), V(1.2, 1.0, 0.2), 48);
+      st.cam = still(V(1.3, 1.2, 3.0), V(1.42, 1.0, 0.2), 48);
       keisha({ headTilt: -6 * breath(f) });
       st.focus = st.cam.pos.distanceTo(V(KX, 1.2, KZ)); st.cInf = 2.0; st.flash = fin(); break;
     }
     case 3: { // Notice the warm, glazed donuts. (the open box on the truck counter; scent wisps drift toward the bench)
-      st.cam = still(V(-2.05, 2.3, -3.1), V(-2.4, 1.9, -4.55), 46, 0.0009);
+      st.cam = still(V(-2.2, 2.45, -2.75), V(-2.45, 1.82, -4.5), 50, 0.0009);
       st.focus = st.cam.pos.distanceTo(V(...DBOX)); st.cInf = 3.0; st.flash = fin(); break;
     }
     case 4: { // Breathe out. Walk toward the truck. (Keisha in the foreground, truck behind; she sways toward it, eyes still closed)
-      st.cam = still(V(2.6, 1.4, 3.3), V(-0.6, 1.3, -2.8), 50);
+      st.cam = still(V(2.3, 1.6, 5.0), V(-0.75, 1.4, -2.8), 50);
       const lean = smooth((f - 305) / 24) * (0.8 + 0.2 * Math.sin((f - 305) * 0.12));
       keisha({ tilt: -14 * lean, headTilt: -8 * lean, expr: f > 300 ? 'smile' : 'smile_closed' }); vendor({ expr: 'smile' });
       st.focus = st.cam.pos.distanceTo(V(KX, 1.1, KZ)); st.cInf = 1.4; st.flash = fin(); break;
     }
     case 5: { // Keisha opens one eye. (closer: eyes open, side glance at the truck, suspicious)
-      st.cam = still(V(1.3, 1.3, 3.2), V(1.18, 1.12, 0.2), 48);
+      st.cam = still(V(1.3, 1.3, 3.2), V(1.4, 1.12, 0.2), 48);
       const open = f >= 372;
       keisha({ blink: open ? blinkAt(f, 3) * 0 : 1, expr: open ? (f > 392 ? 'stern' : 'neutral') : 'smile_closed', look: open ? -0.7 : 0, facing: open ? -0.2 : 0, tilt: open ? 0 : -8, headTilt: open ? 4 : -5 });
       st.focus = st.cam.pos.distanceTo(V(KX, 1.3, KZ)); st.cInf = 2.2; st.flash = fin(); break;
@@ -74,8 +74,8 @@ export function frameState(f) {
     }
     case 7: { // Keisha? Where are you going? Breathe in… (she stands and walks off toward the H-E-B, phone in hand)
       const dd = 1.5 * Math.max(0, f - 700) / 30 + 0.12, P7 = f < 700 ? [KX, KZ] : pathAt(dd);
-      const DOOR = [3.8, -9.0], kk = smooth((f - 700) / 50), lx = lerp(KX + 0.9, lerp(P7[0], DOOR[0], 0.12), kk), lz = lerp(KZ - 2.5, lerp(P7[1], DOOR[1], 0.12), kk);
-      st.cam = { pos: V(0.4 + 1.2 * kk, 1.75, 4.6 + 0.4 * kk), look: V(lx, 1.2, lz), fov: 50, roll: 0 };
+      const DOOR = [5.8, -9.0], kk = smooth((f - 700) / 50), lx = lerp(KX + 0.9, lerp(P7[0], DOOR[0], 0.12), kk), lz = lerp(KZ - 2.5, lerp(P7[1], DOOR[1], 0.12), kk);
+      st.cam = { pos: V(0.4 + 1.2 * kk, 2.45, 4.6 + 0.4 * kk), look: V(lx, 1.05, lz), fov: 50, roll: 0 };
       if (f < 700) {
         const k = smooth((f - 689) / 10);
         st.actors.push({ id: 'keisha', o: KEISHA, view: 'front', x: KX, y: 0, z: KZ + 0.15 * k, blob: 0.4,
@@ -89,7 +89,7 @@ export function frameState(f) {
             st.focus = st.cam.pos.distanceTo(V(KX + 1.2, 1.0, 0)); st.cInf = 0.8; st.flash = fin(); break;
     }
     case 8: { // Fine. Session over. Donuts, half off. (reveal: the truck guy on a headset mic; he spins the counter sign)
-      st.cam = still(V(-1.95, 1.88, -2.0), V(-2.0, 1.8, -4.8), 50, 0.0008);
+      st.cam = still(V(-1.9, 2.6, -2.5), V(-1.9, 1.92, -4.7), 46, 0.0008);
       const SX = SIGN[0] + 0.15 - VX, SY = 1.1;   // hand on the sign card's right edge       // the sign's right edge / frame post, card-relative (m)
       const R0 = [0.18, 0.85], R1 = [SX, SY], R2 = [SX - 0.1, SY + 0.02];
       let h1 = R0;

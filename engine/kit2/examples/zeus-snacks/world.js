@@ -11,6 +11,8 @@ import * as P from './paint.js';
 import { ctex } from './paint.js';
 
 const G = new THREE.Group(); scene.add(G);
+export const TEXTPROPS = []; // {name, set, obj}: text-bearing / must-be-whole props checked by main.js checkFrame
+const reg = (name, set, obj, opt = {}) => { TEXTPROPS.push({ name, set, obj, ...opt }); return obj; };
 const TG = new THREE.Group(); scene.add(TG);
 const cyl = (g, r0, r1, h, c, x, y, z, o = {}, seg = 24) => add(g, new THREE.CylinderGeometry(r0, r1, h, seg), typeof c === 'string' ? mat(c) : c, x, y + h / 2, z, o);
 const sph = (g, r, c, x, y, z, o = {}) => add(g, new THREE.SphereGeometry(r, 16, 12), typeof c === 'string' ? mat(c) : c, x, y, z, o);
@@ -39,8 +41,8 @@ add(G, new THREE.PlaneGeometry(1.0, 2.0), flat('#5a4032'), 0, 1.42, -5.16, { cas
 for (let i = 0; i < 5; i++) { const x = -2.2 + i * 1.1; cyl(G, 0.2, 0.2, 0.08, MARBLE, x, 0.42, -4.25); cyl(G, 0.16, 0.18, 2.62, FLUTE, x, 0.5, -4.25); cyl(G, 0.24, 0.18, 0.1, MARBLE, x, 3.12, -4.25); }
 box(G, MARBLE, -2.65, 3.22, -4.55, 5.3, 0.36, 1.45, 1.2);
 const frieze = ctex('zFrieze', 512, 64, (g, w, h) => { g.fillStyle = '#e9e1d2'; g.fillRect(0, 0, w, h); g.fillStyle = '#d9b45a'; for (let x = 0; x < w; x += 32) { g.fillRect(x + 4, 18, 6, 28); g.fillRect(x + 14, 18, 6, 28); } });
-add(G, new THREE.PlaneGeometry(5.3, 0.36), flat('#ffffff', frieze), 0, 3.4, -3.06, { cast: false, recv: false });
-const ped = add(G, new THREE.CylinderGeometry(1, 1, 1.45, 3), MARBLE, 0, 3.95, -3.83, { rx: Math.PI / 2 });
+reg('frieze', 'olympus', add(G, new THREE.PlaneGeometry(5.3, 0.36), flat('#ffffff', frieze), 0, 3.4, -3.06, { cast: false, recv: false }), { shots: [1] });
+const ped = reg('pediment', 'olympus', add(G, new THREE.CylinderGeometry(1, 1, 1.45, 3), MARBLE, 0, 3.95, -3.83, { rx: Math.PI / 2 }), { shots: [1] });   // architecture: whole in the hook wide
 ped.scale.set(2.75, 1, 0.55); ped.rotation.set(Math.PI / 2, 0, Math.PI / 2);   // triangular pediment, apex up
 // throne (back-left)
 export const THRONE = [-1.6, -2.7];
@@ -85,7 +87,7 @@ const bagT = ctex('zBag', 256, 384, (g, w, h) => { g.fillStyle = '#ff8a1a'; g.fi
   for (const [x, y] of [[40, 330], [200, 320], [70, 90], [190, 95]]) { g.fillStyle = '#ffb347'; g.beginPath(); g.ellipse(x, y, 20, 12, 0.4, 0, 7); g.fill(); g.lineWidth = 4; g.stroke(); } });
 export const BAG = new THREE.Group(); G.add(BAG);
 const bagSide = mat('#ff8a1a'), bagFront = flat('#ffffff', bagT);
-export const bagBody = add(BAG, new THREE.BoxGeometry(0.42, 0.52, 0.17), [bagSide, bagSide, bagSide, bagSide, bagFront, bagFront], 0, 0.26, 0);
+export const bagBody = reg('PUFFS bag', 'olympus', add(BAG, new THREE.BoxGeometry(0.42, 0.52, 0.17), [bagSide, bagSide, bagSide, bagSide, bagFront, bagFront], 0, 0.26, 0));
 add(BAG, new THREE.BoxGeometry(0.44, 0.035, 0.05), mat('#e8483f'), 0, 0.535, -0.07, { rx: -0.25 });  // crimp, back lip (open top)
 add(BAG, new THREE.BoxGeometry(0.44, 0.035, 0.05), mat('#e8483f'), 0, 0.535, 0.07, { rx: 0.25 });   // crimp, front lip
 add(BAG, new THREE.BoxGeometry(0.4, 0.01, 0.13), flat('#5a2a10'), 0, 0.515, 0, { cast: false });   // dark opening
@@ -95,6 +97,7 @@ export const FLAME = new THREE.Group(); G.add(FLAME); FLAME.position.set(COL[0],
 const FL = [];
 for (const [dx, dz, h, r, c] of [[0, 0, 0.95, 0.3, '#ff6a1a'], [-0.14, 0.05, 0.65, 0.2, '#ff8f2a'], [0.15, -0.03, 0.7, 0.21, '#ff8f2a'], [0, 0.06, 0.6, 0.18, '#ffd23a'], [0.04, 0.1, 0.32, 0.1, '#fff2b0']]) {
   const m = add(FLAME, new THREE.ConeGeometry(r, h, 14), flat(c), dx, h / 2, dz, { cast: false, recv: false }); m.userData = { h, dx, dz }; FL.push(m); }
+reg('flame', 'olympus', FL[0], { shots: [9], noCover: true });
 
 // ---------- TOWN (14 m below, toward +z) ----------
 export const TY = -14, TC = [0, 15];
