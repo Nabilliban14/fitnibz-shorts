@@ -2208,7 +2208,7 @@
     "twist": "the watcher joins in (requests his own tiny mug; it gets placed beside him)",
     "set": "Christmas-morning living room: fireplace + mantel, stockings, tree, counter with cocoa (new)",
     "file": "videos/2026-12-25_0900_mantel-report.mp4",
-    "status": "drafted, awaiting Nabil's approval"
+    "status": "approved (post all, Dec 24 07:14 CST) and scheduled"
   },
   {
     "date": "2026-12-25",
@@ -2231,7 +2231,8 @@
     "twist": "played off by the music mid-speech; keeps eating",
     "set": "home dining room dressed for Christmas lunch (makeHome reuse) + sepia flashback",
     "file": "videos/2026-12-25_1200_most-improved-plate.mp4",
-    "status": "drafted, awaiting Nabil's approval"
+    "status": "approved (post all, Dec 24 07:14 CST) and scheduled",
+    "youtube": "Yqd2MQ659iw"
   },
   {
     "date": "2026-12-25",
@@ -2255,7 +2256,8 @@
     "twist": "the doubter becomes the convert (the defense attorney switches sides for a Chocobite)",
     "set": "courtroom (examples/courtroom reuse) with garland",
     "file": "videos/2026-12-25_1700_cookie-court.mp4",
-    "status": "drafted, awaiting Nabil's approval"
+    "status": "approved (post all, Dec 24 07:14 CST) and scheduled",
+    "youtube": "8mWMc1vKrrk"
   },
   {
     "date": "2026-12-25",
@@ -2277,7 +2279,8 @@
     "twist": "honest anti-climax (cheesecake goes back unharmed; negotiations resume tomorrow)",
     "set": "night kitchen with island and hollow open fridge (makeHome night reuse, new fridge)",
     "file": "videos/2026-12-25_1900_fridge-negotiator.mp4",
-    "status": "drafted, awaiting Nabil's approval; X drafted, publish only if vidIQ balance >= 10 (was 5, renews Dec 24 6:12 PM CST)"
+    "status": "approved (post all, Dec 24 07:14 CST) and scheduled; X skipped (vidIQ balance 5 < 10)",
+    "youtube": "GjKGvkx4caA"
   },
   {
     "date": "2026-12-25",
@@ -2299,6 +2302,6 @@
     "twist": "tiny-stakes market report (net worth up forty cents; 'we'll take it')",
     "set": "TV news studio (new) + Jay's night kitchenette with pantry (new)",
     "file": "videos/2026-12-25_2200_pantry-news.mp4",
-    "status": "drafted, awaiting Nabil's approval"
+    "status": "approved (post all, Dec 24 07:14 CST) and scheduled"
   }
 ]
