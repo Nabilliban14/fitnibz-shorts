@@ -2303,5 +2303,114 @@
     "set": "TV news studio (new) + Jay's night kitchenette with pantry (new)",
     "file": "videos/2026-12-25_2200_pantry-news.mp4",
     "status": "approved (post all, Dec 24 07:14 CST) and scheduled"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "09:00",
+    "niche": "vegetarian",
+    "title": "Reason for Return: Beef",
+    "voice": "Liz (wvk9Caj0nEx4l3I9LaR6), eleven_v4, one take",
+    "lead": "Lila (new) + returns clerk (new) + Uncle Gus (new)",
+    "app": "Nibz chat: 'Jerky with no meat? I'm vegetarian' -> It's Jerky Y'all Plant-Based Jerky (140 cal, 7 g protein) -> product sheet: SoCo H-E-B, Aisle 5, B18, $7.98",
+    "music": [
+      "cute-lofi_tiny-tea-dreams",
+      "sting_triumphant-tiny-fanfare-a",
+      "cute-lofi_pocketful-of-sugar"
+    ],
+    "ig_location": "2430399500433474",
+    "postId": "e88c8900-490b-488a-90e4-83e0e955dd1b",
+    "concept": "day-after-Christmas returns desk: returning a meat gift",
+    "twist": "mirror: the gift-giver is next in line returning her gift",
+    "set": "H-E-B returns desk (new)",
+    "format": null,
+    "file": "videos/2026-12-26_0900_returns-desk.mp4",
+    "status": "drafted, awaiting Nabil's approval"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "12:00",
+    "niche": "diabetes",
+    "title": "Mom Speaks Fluent 'Just a Little'",
+    "voice": "Brady J (eVbXsk380msCd98VvvmQ), eleven_v4, one take",
+    "lead": "Ray (recurring) + Mom (new)",
+    "app": "Filters -> Health: Diabetes, search 'cookies' -> Voortman Zero Sugar Oatmeal (80 cal, 0 g sugar), 'A good fit for you'",
+    "music": [
+      "cute-lofi_bunny-cloud-drift",
+      "toy-box_toybox-afternoon-a"
+    ],
+    "ig_location": "651478941569464",
+    "postId": "563c19e2-8eea-4327-b639-3035a81dba1c",
+    "concept": "subtitled 'translation' of a mom's food-pushing phrases at the end of a visit",
+    "twist": "the hero speaks the code back ('just a little' = keeping the box)",
+    "set": "Mom's front porch + doorway (new)",
+    "format": null,
+    "file": "videos/2026-12-26_1200_just-a-little.mp4",
+    "status": "drafted, awaiting Nabil's approval"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "17:00",
+    "niche": "bulking",
+    "title": "Survey Says: Too Small",
+    "voice": "Adam (wBXNqKUATyqu0RtYt25i), eleven_v4, one take",
+    "lead": "Devon (new) + host (new)",
+    "app": "Goal Presets -> Bulking, Sort by Calories -> Power Crunch Pro 20g (330 cal, 20 g protein) -> Manvel H-E-B, Aisle 4, A13, $6.98",
+    "music": [
+      "game-show_big-ta-da-a",
+      "sting_triumphant-tiny-fanfare-b",
+      "toy-box_toybox-afternoon-b"
+    ],
+    "ig_location": "140515962794149",
+    "postId": "56196237-4a94-4240-8e25-3b8a3d47624d",
+    "concept": "family-feud style game show (format): name something too small for a bulk",
+    "twist": "the #1 survey answer is the contestant himself",
+    "set": "game-show studio re-dressed as SNACK FEUD with a survey board",
+    "format": "game-show",
+    "file": "videos/2026-12-26_1700_snack-feud.mp4",
+    "status": "drafted, awaiting Nabil's approval"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "19:00",
+    "niche": "acid-reflux",
+    "title": "Engine One to the Stomach Gate",
+    "voice": "Evan (TWutjvRaJqAX89preB4e), eleven_v4, one take",
+    "lead": "Gabe (new) + tiny fire crew + chief (new)",
+    "app": "Filters -> Health: Acid Reflux -> Snyder's Pretzel Rounds (120 cal, 3 g protein), 'A good fit for you'",
+    "music": [
+      "flashback_memory-drift",
+      "heist_sneak-and-sting",
+      "cute-lofi_sugar-cloud-groove"
+    ],
+    "ig_location": "2430399500433474",
+    "postId": "d2c7cf79-0188-46da-ab35-61aba1e84830",
+    "concept": "emergency-dispatch fire crew inside the chest fighting late-night heartburn",
+    "twist": "scale flip: the tiny chief climbs out for one pretzel the size of a tire",
+    "set": "night game room with recliner (new) + inside-the-chest fire station (adapted from gut city)",
+    "format": null,
+    "file": "videos/2026-12-26_1900_engine-one.mp4",
+    "status": "drafted, awaiting Nabil's approval"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "22:00",
+    "niche": "cutting",
+    "title": "Fifteen-Minute Spot, Forty Minutes of Fudge",
+    "voice": "Jon (sd63ZkbzEI8aQTTWX7VK), eleven_v4, one take",
+    "lead": "Tom (new) + Officer Reyes (new)",
+    "app": "Goal Presets -> Cutting, Sort by Protein -> Atkins Brownie Delight (200 cal, 15 g protein) -> I-35 & William Cannon H-E-B, Aisle 25, A13, $7.67",
+    "music": [
+      "toy-box_toybox-afternoon-a",
+      "sting_triumphant-tiny-fanfare-a",
+      "cute-lofi_candy-sky-bounce"
+    ],
+    "ig_location": "651478941569464",
+    "postId": "8011d886-a179-415a-9863-75da744a7a0f",
+    "concept": "parking-enforcement officer tickets a man eating fudge in a 15-minute spot",
+    "twist": "the punishment is the help (the ticket is the aisle number; fine $0, fudge impounded)",
+    "set": "H-E-B parking lot with 15-min curbside spot (new)",
+    "format": null,
+    "file": "videos/2026-12-26_2200_fifteen-minute.mp4",
+    "status": "drafted, awaiting Nabil's approval"
   }
 ]
