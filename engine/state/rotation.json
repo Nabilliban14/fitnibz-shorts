@@ -41,7 +41,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 12,
+  "pool_next": 15,
   "formats": [
     "wild-doc",
     "standoff",
@@ -53,7 +53,7 @@
     "sports-commentary",
     "time-loop"
   ],
-  "format_next": 5,
+  "format_next": 6,
   "next": 0,
   "slots": {
     "2026-12-05": {
@@ -202,6 +202,13 @@
       "17:00": "gut",
       "19:00": "cutting",
       "22:00": "budget"
+    },
+    "2026-12-26": {
+      "09:00": "vegetarian",
+      "12:00": "diabetes",
+      "17:00": "bulking",
+      "19:00": "acid-reflux",
+      "22:00": "cutting"
     }
   },
   "format_log": {
@@ -250,6 +257,9 @@
     },
     "2026-12-25": {
       "17:00": "courtroom"
+    },
+    "2026-12-26": {
+      "17:00": "game-show"
     }
   },
   "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
@@ -267,5 +277,6 @@
   "_note_2026-12-22": "pool_next 0->3: took heart, dairy-free, glp1. Format: standoff (heart, 19:00); road-trip next.",
   "_note_2026-12-23": "pool_next 3->6: took mediterranean, high-fiber, nut-allergy. Format: road-trip (nut-allergy, 17:00); heist next.",
   "_note_2026-12-24": "pool_next 6->9: took pcos, high-volume, gluten-free. Format: heist (cutting, 17:00); courtroom next.",
-  "_note_2026-12-25": "pool_next 9->12: took gut, low-sugar, budget. Format: courtroom (gut, 17:00); game-show next."
+  "_note_2026-12-25": "pool_next 9->12: took gut, low-sugar, budget. Format: courtroom (gut, 17:00); game-show next.",
+  "_note_2026-12-26": "pool_next 12->15: took acid-reflux, vegetarian, diabetes. Format: game-show (bulking, 17:00); noir-detective next."
 }
