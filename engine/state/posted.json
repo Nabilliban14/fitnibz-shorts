@@ -2415,5 +2415,121 @@
     "format": null,
     "file": "videos/2026-12-26_2200_fifteen-minute.mp4",
     "status": "approved (post all, Dec 26 00:53 CST) and scheduled"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "09:00",
+    "niche": "seed-oil-free",
+    "format": "noir-detective",
+    "title": "The Case of the Kettle Chips",
+    "voice": "Jon (sd63ZkbzEI8aQTTWX7VK), eleven_v4, 1 take",
+    "lead": "J. Lane, P.I. (fedora, trench, moustache) + Odile, client (new, red coat, black bun)",
+    "app": "Scan tab barcode -> Kettle Brand Sea Salt: Misses: No Seed Oils -> Filters -> Tags -> Attributes: No Seed Oils -> Siete Chile Lime Kettle Chips (140 cal, avocado oil) -> Clear Lake Marketplace H-E-B, Aisle 10, B5, $3.94",
+    "music": [
+      "spooky-cute_moonlit-trinkets",
+      "sting_triumphant-tiny-fanfare-b",
+      "spooky-cute_mischief-box",
+      "cute-lofi_sugar-cloud-afternoon"
+    ],
+    "ig_location": "140515962794149",
+    "postId": "ee71c901-98f2-420a-8350-3e2b5d6dda86",
+    "concept": "noir detective (format): 'all natural' kettle chips hide sunflower oil",
+    "twist": "the client did it (she pulls out her own receipt)",
+    "set": "noir P.I. office at night (iron-noir reuse)",
+    "file": "videos/2026-12-27_0900_kettle-case.mp4",
+    "status": "drafted Dec 26, awaiting Nabil's approval"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "12:00",
+    "niche": "cutting",
+    "title": "Yellow Card",
+    "voice": "Brady J (eVbXsk380msCd98VvvmQ), eleven_v4, 1 take",
+    "lead": "Nina (new, orange puffer vest) + daughter Lily (new, 8, teal soccer jersey) + Grandpa (new, bald, glasses)",
+    "app": "Goal Presets -> Cutting, Sort by Protein -> Legendary Protein Donuts (240 cal, 20 g protein) -> Westlake H-E-B, Aisle 6, B8, $2.98",
+    "music": [
+      "cute-lofi_puffy-pop-parade",
+      "game-show_big-ta-da-b",
+      "heist_midnight-misdirection",
+      "sting_triumphant-tiny-fanfare-a",
+      "cute-lofi_bunny-cloud-drift"
+    ],
+    "ig_location": "2430399500433474",
+    "postId": "e73fc1b4-acb4-4a3d-a19c-de59e5ce33e8",
+    "concept": "role reversal: an 8-year-old soccer kid referees mom's cut with a whistle and cards",
+    "twist": "the referee goes too far (Grandpa bowls a gutter ball: red card)",
+    "set": "bowling alley on family night: lanes, ball return, lane-side snack table (new)",
+    "file": "videos/2026-12-27_1200_yellow-card.mp4",
+    "status": "drafted Dec 26, awaiting Nabil's approval"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "17:00",
+    "niche": "menopause",
+    "title": "It Was Hot Yoga",
+    "voice": "Lauren (DODLEQrClDo8wCz460ld), eleven_v4, 1 take",
+    "lead": "Denise (new, 50s, silver bun, glasses) + Bev (new, blonde, advice-giver) + Theo (new)",
+    "app": "Filters -> Health: Menopause, Sort by Protein -> Pure Protein Chocolate Mint Cookie bar (180 cal, 19 g protein)",
+    "music": [
+      "cozy-vlog_cozy-vlog-stroll",
+      "toy-box_toybox-afternoon-b",
+      "spooky-cute_moonlit-jack-in-the-box",
+      "sting_triumphant-tiny-fanfare-b",
+      "cute-lofi_sugar-cloud-groove"
+    ],
+    "ig_location": "651478941569464",
+    "postId": "e25a8571-8c75-4963-b8ad-14d8aa7d072a",
+    "concept": "myth vs. fact cards at a yoga class",
+    "twist": "it was never what she thought: today it really was hot yoga (105F sign)",
+    "set": "yoga studio with mats + HOT YOGA sign (new)",
+    "file": "videos/2026-12-27_1700_hot-yoga.mp4",
+    "status": "drafted Dec 26, awaiting Nabil's approval"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "19:00",
+    "niche": "bulking",
+    "title": "Bought in Bulk",
+    "voice": "Adam (wBXNqKUATyqu0RtYt25i), eleven_v4, 1 take",
+    "lead": "Rafi (new, skinny, mustard hoodie) + Dre (new, tank top, cap)",
+    "app": "Goal Presets -> Bulking, Sort by Calories -> MET-Rx Big 100 (410 cal, 30 g protein)",
+    "music": [
+      "toy-box_toybox-afternoon-a",
+      "cute-lofi_pocketful-of-sugar",
+      "sting_triumphant-tiny-fanfare-a",
+      "cute-lofi_puffy-pop-parade"
+    ],
+    "ig_location": "140515962794149",
+    "postId": "d72932b7-2bfc-4dae-95b6-6a4e749f93e7",
+    "concept": "misunderstanding: 'bulking' taken as buying in bulk (48 rice cakes)",
+    "twist": "callback: he still bought the 48-pack, of the bars",
+    "set": "warehouse-club aisle with pallet racks + flatbed cart (new)",
+    "file": "videos/2026-12-27_1900_bulk-buy.mp4",
+    "status": "drafted Dec 26, awaiting Nabil's approval",
+    "x": "included (5 credits on publish)"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "22:00",
+    "niche": "pescatarian",
+    "title": "Caught These Myself",
+    "voice": "Mike (zfc8CJQpe8Kqyl0vvCzo), eleven_v4, 1 take",
+    "lead": "Gil (new, olive fishing vest, green cap, stubble)",
+    "app": "Filters -> Tags -> Dietary: Pescatarian, Sort by Protein -> Arctic Fish Salmon Bites (200 cal, 27 g protein)",
+    "music": [
+      "nature-doc_great-tiny-wonder",
+      "flashback_memory-drift",
+      "cute-lofi_tiny-tea-dreams",
+      "toy-box_toybox-afternoon-b",
+      "sting_triumphant-tiny-fanfare-b",
+      "cute-lofi_candy-sky-bounce"
+    ],
+    "ig_location": "2430399500433474",
+    "postId": "387ddce6-849e-4a08-9ca9-e3b3c791784f",
+    "concept": "hour-by-hour fishing fail: catch your own lunch, reel in the same boot twice",
+    "twist": "the tall tale: he poses with store-bought salmon bites, caption 'Caught these myself.'",
+    "set": "wooden fishing pier on the Gulf (new)",
+    "file": "videos/2026-12-27_2200_gil-catch.mp4",
+    "status": "drafted Dec 26, awaiting Nabil's approval"
   }
 ]
