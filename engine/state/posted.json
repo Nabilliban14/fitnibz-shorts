@@ -2324,7 +2324,7 @@
     "set": "H-E-B returns desk (new)",
     "format": null,
     "file": "videos/2026-12-26_0900_returns-desk.mp4",
-    "status": "drafted, awaiting Nabil's approval"
+    "status": "approved (post all, Dec 26 00:53 CST) and scheduled"
   },
   {
     "date": "2026-12-26",
@@ -2345,7 +2345,8 @@
     "set": "Mom's front porch + doorway (new)",
     "format": null,
     "file": "videos/2026-12-26_1200_just-a-little.mp4",
-    "status": "drafted, awaiting Nabil's approval"
+    "status": "approved (post all, Dec 26 00:53 CST) and scheduled",
+    "youtube_id": "pJeme0IoE6k"
   },
   {
     "date": "2026-12-26",
@@ -2367,7 +2368,8 @@
     "set": "game-show studio re-dressed as SNACK FEUD with a survey board",
     "format": "game-show",
     "file": "videos/2026-12-26_1700_snack-feud.mp4",
-    "status": "drafted, awaiting Nabil's approval"
+    "status": "approved (post all, Dec 26 00:53 CST) and scheduled",
+    "youtube_id": "PwWmF3rQ0nw"
   },
   {
     "date": "2026-12-26",
@@ -2389,7 +2391,8 @@
     "set": "night game room with recliner (new) + inside-the-chest fire station (adapted from gut city)",
     "format": null,
     "file": "videos/2026-12-26_1900_engine-one.mp4",
-    "status": "drafted, awaiting Nabil's approval"
+    "status": "approved (post all, Dec 26 00:53 CST) and scheduled",
+    "youtube_id": "GiZgtfv6IjY"
   },
   {
     "date": "2026-12-26",
@@ -2411,6 +2414,6 @@
     "set": "H-E-B parking lot with 15-min curbside spot (new)",
     "format": null,
     "file": "videos/2026-12-26_2200_fifteen-minute.mp4",
-    "status": "drafted, awaiting Nabil's approval"
+    "status": "approved (post all, Dec 26 00:53 CST) and scheduled"
   }
 ]
