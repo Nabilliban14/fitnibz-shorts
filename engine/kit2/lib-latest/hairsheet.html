@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<style>body{margin:0;background:#cfe3ef} canvas{display:inline-block}</style></head>
+<body><div id="grid"></div>
+<script type="module">
+import { Pen, bodyFront, bodySide, HAIR_STYLES } from './lib/toon.js';
+
+const cols=['#2a1a12','#6b3a1e','#c9883a','#1b1b1b','#8a4fb8','#d8b26a','#3a2216','#b5462e','#222','#e2c27a','#5a2d82','#4a2a1a'];
+const skins=['#f2c9a0','#8d5a3b','#e8b48a','#5b3a29','#f6d3b3','#c68e63','#ffe0bd','#a0663f','#e0ac69','#f1c27d','#6f4630','#d29b6c'];
+const grid=document.getElementById('grid');
+const view=new URLSearchParams(location.search).get('view')||'front';
+HAIR_STYLES.forEach((st,i)=>{ const cv=document.createElement('canvas'); cv.width=600; cv.height=1000; cv.style.width='200px'; cv.style.height='333px'; grid.appendChild(cv);
+  const o={hat:'hair', style:st, hair:cols[i], skin:skins[i], jacket:['#3d7fd6','#e85d75','#2fa36b','#f2a93b'][i%4], pants:'#334', boots:'#222', build:'adult'};
+  const op={mode:'stand', expr:'smile', facing:i%3===2?-1:1};
+  const p=new Pen(cv.getContext('2d')); (view==='side'?bodySide:bodyFront)(p,o,op); });
+window.done=true;
+</script></body></html>

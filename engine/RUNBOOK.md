@@ -30,6 +30,7 @@ Work order: setup once → for each of the 5 videos do steps 1–7 → step 8 on
 - Word timings: `python3 tools/align.py voice/voice.mp3 script.txt work/words.json` (pocketsphinx forced alignment).
 
 ## 4. Build
+- Engine files (Dec 26): start every project from `engine/kit2/lib-latest/` — copy main.js, kit.js, phone.js, ui.js → web/, lib/toon.js → web/lib/, align.py → tools/ (it carries the new hairstyles `o.style`, the automatic idle motion — breathing, head sway, glances, blinks — and the newest OOV words). Copy `engine/sfx` into the project as `sfx/` for `lib()` cues. When a batch changes an engine file, copy the new version back into lib-latest in the same commit.
 - Copy `web/story.js` / `web/overlay.js` as the pattern: SHOTS with frames from words.json, camera keys, actors, overlays (captions chunks, timestamps/labels, stamps, phone screen with real app wording). Reuse/extend sets in `web/world.js` (move niche sets into `web/sets/<niche>.js` as they grow). Characters: `web/lib/toon.ts` (+ compiled toon.js) bodyFront/bodySide with props mug, donut, phone, cup, offer.
 - Captions on, phone UI elegant and aligned (equal-width pills, no squished icons).
 - Moving vehicles (Nabil, Dec 13: "the car looks like it's driving backwards"): the scenery must recede behind the car the way it faces. kit2 `web/carset.js` (car faces the camera, +z) is fixed: the world slides toward −z as it drives. Check a 1 s strip of any driving shot before the full render: trees and posts must shrink toward the horizon, never grow toward the camera.
@@ -40,6 +41,7 @@ Work order: setup once → for each of the 5 videos do steps 1–7 → step 8 on
 - End card: `python3 tools/endcard.py <N-1> web/assets/celebrate.png` (54 frames).
 
 ## 5. Sound
+- SFX: real recorded cues from `engine/sfx/` via `lib(name, take)` in cues.py (see engine/sfx/README.md) for bites, cans, crowds, phone sounds, footsteps etc.; synth cues only for UI pops/whooshes.
 - Music only from the library: `engine/music/*.mp3` in this repo (same files as the Fitnibz Music Library artifact cfc3038a-9d1b-43fc-8e12-e99b2be37d48); pick by niche mood, avoid the last tracks used on that channel. Pattern: `tools/music_from_lib.py` (−16 LUFS per segment, cut, fades). SFX: `tools/audio.py` cue pattern (stems only). Mix: `python3 tools/mix.py` (music ≈ −6 dB under voice, final −14.5 LUFS, TP ≤ −1 dBFS).
 
 ## 6. Encode + audit

@@ -87,6 +87,24 @@ def rattle(d=1.0):
     out = np.zeros(int(d * SR) + SR)
     for k in range(int(d * 9)): place(out, thump(140 + 40 * rng.random(), 0.12) * 0.6, k / 9); place(out, tick() * 0.6, k / 9)
     return out
+# ---- recorded SFX library (Dec 26, ElevenLabs sound effects, Nabil: "generate some more useful audio"): engine/sfx/<name>-<take>.mp3,
+# trimmed, mono 48 kHz, peaked at -3 dBFS. lib('crunch-bite') -> numpy array ready for ONE.append((lib('crunch-bite', 'b') * 0.5, F(300))).
+# Names: see engine/sfx/README.md. Mix recorded and synthesized cues freely; recorded ones sound far more real for bites, cans, crowds.
+import subprocess, glob
+def _sfx_dir():
+    for d in [os.environ.get('SFX_DIR', ''), 'sfx', os.path.join(os.path.dirname(__file__), '..', '..', 'sfx'), '/home/claude/fitnibz-shorts/engine/sfx']:
+        if d and os.path.isdir(d): return d
+    raise FileNotFoundError('engine/sfx not found: copy engine/sfx into the project as sfx/ or set SFX_DIR')
+_lib_cache = {}
+def lib(name, take='a', gain=1.0, maxdur=None):
+    path = os.path.join(_sfx_dir(), f'{name}-{take}.mp3')
+    if path not in _lib_cache:
+        raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+        _lib_cache[path] = np.frombuffer(raw, np.int16).astype(float) / 32768
+    x = _lib_cache[path] * gain
+    if maxdur: n = int(maxdur * SR); x = x[:n] * np.minimum(1, np.linspace(30, 0, len(x[:n])))
+    return x
+def lib_names(): return sorted({os.path.basename(f).rsplit('-', 1)[0] for f in glob.glob(os.path.join(_sfx_dir(), '*.mp3'))})
 ONE = []; BEDS = []
 F = lambda f: f / 30
 def save():
