@@ -41,7 +41,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 18,
+  "pool_next": 21,
   "formats": [
     "wild-doc",
     "standoff",
@@ -53,7 +53,7 @@
     "sports-commentary",
     "time-loop"
   ],
-  "format_next": 7,
+  "format_next": 8,
   "next": 0,
   "slots": {
     "2026-12-05": {
@@ -216,6 +216,13 @@
       "17:00": "menopause",
       "19:00": "bulking",
       "22:00": "pescatarian"
+    },
+    "2026-12-28": {
+      "09:00": "cutting",
+      "12:00": "halal",
+      "17:00": "ibs",
+      "19:00": "anti-inflammatory",
+      "22:00": "bulking"
     }
   },
   "format_log": {
@@ -270,6 +277,9 @@
     },
     "2026-12-27": {
       "09:00": "noir-detective"
+    },
+    "2026-12-28": {
+      "19:00": "sports-commentary"
     }
   },
   "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
@@ -289,5 +299,6 @@
   "_note_2026-12-24": "pool_next 6->9: took pcos, high-volume, gluten-free. Format: heist (cutting, 17:00); courtroom next.",
   "_note_2026-12-25": "pool_next 9->12: took gut, low-sugar, budget. Format: courtroom (gut, 17:00); game-show next.",
   "_note_2026-12-26": "pool_next 12->15: took acid-reflux, vegetarian, diabetes. Format: game-show (bulking, 17:00); noir-detective next.",
-  "_note_2026-12-27": "pool_next 15->18: took seed-oil-free, pescatarian, menopause. Format: noir-detective (seed-oil-free, 09:00); sports-commentary next."
+  "_note_2026-12-27": "pool_next 15->18: took seed-oil-free, pescatarian, menopause. Format: noir-detective (seed-oil-free, 09:00); sports-commentary next.",
+  "_note_2026-12-28": "pool_next 18->21: took halal, anti-inflammatory, ibs. Format: sports-commentary (anti-inflammatory, 19:00); time-loop next."
 }
