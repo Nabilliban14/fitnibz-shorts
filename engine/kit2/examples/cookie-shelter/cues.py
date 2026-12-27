@@ -1,0 +1,21 @@
+import sys; sys.path.insert(0, 'tools')
+from sfxlib import *
+# The Front Desk Is a Cookie Shelter (Dec 28): door bell, tin set down, cut whooshes, sparkle on the tag, phone taps + ding, bite, sad fruitcake
+for f in [93, 177, 260, 361, 442, 725, 765]: ONE.append((lib('whoosh', 'a' if f % 2 else 'b') * 0.35, F(f)))
+ONE.append((bell() * 0.5, F(96)))
+ONE.append((clink() * 0.8, F(139)))
+ONE.append((sparkle(0.7, 7) * 0.5, F(264)))
+ONE.append((pop() * 0.6, F(296))); ONE.append((pop() * 0.6, F(330)))
+for f in [380, 388]: ONE.append((tap() * 0.6, F(f)))
+ONE.append((pop() * 0.5, F(378)))
+ONE.append((lib('ui-pop', 'a') * 0.5, F(446)))
+for f in [474, 532, 548, 564, 620]: ONE.append((tap(), F(f)))
+ONE.append((lib('ding-correct', 'a') * 0.45, F(684)))
+ONE.append((lib('bag-crinkle', 'a') * 0.4, F(726)))
+ONE.append((lib('crunch-bite', 'b') * 0.5, F(741))); ONE.append((lib('chew', 'a') * 0.35, F(748)))
+ONE.append((pop() * 0.5, F(782)))
+ONE.append((lib('stamp-thump', 'a') * 0.55, F(868)))
+ONE.append((lib('store-ambience', 'b', 0.08), F(0)))
+N = 904
+ONE.append((whoosh(0.4, True, 500, 6000), F(N))); ONE.append((pop(), F(N + 5))); ONE.append((sparkle(0.9, 8), F(N + 12)))
+save()
