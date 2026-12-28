@@ -41,7 +41,7 @@
     "gout",
     "kidneys"
   ],
-  "pool_next": 21,
+  "pool_next": 24,
   "formats": [
     "wild-doc",
     "standoff",
@@ -53,7 +53,7 @@
     "sports-commentary",
     "time-loop"
   ],
-  "format_next": 8,
+  "format_next": 0,
   "next": 0,
   "slots": {
     "2026-12-05": {
@@ -223,6 +223,13 @@
       "17:00": "ibs",
       "19:00": "anti-inflammatory",
       "22:00": "bulking"
+    },
+    "2026-12-29": {
+      "09:00": "vegan",
+      "12:00": "bulking",
+      "17:00": "cutting",
+      "19:00": "bone-health",
+      "22:00": "low-fat"
     }
   },
   "format_log": {
@@ -280,6 +287,9 @@
     },
     "2026-12-28": {
       "19:00": "sports-commentary"
+    },
+    "2026-12-29": {
+      "22:00": "time-loop"
     }
   },
   "_note_2026-12-11": "pool_next 1->5: took dairy-free, mediterranean, high-fiber; glp1 skipped (used 2026-12-09).",
@@ -300,5 +310,6 @@
   "_note_2026-12-25": "pool_next 9->12: took gut, low-sugar, budget. Format: courtroom (gut, 17:00); game-show next.",
   "_note_2026-12-26": "pool_next 12->15: took acid-reflux, vegetarian, diabetes. Format: game-show (bulking, 17:00); noir-detective next.",
   "_note_2026-12-27": "pool_next 15->18: took seed-oil-free, pescatarian, menopause. Format: noir-detective (seed-oil-free, 09:00); sports-commentary next.",
-  "_note_2026-12-28": "pool_next 18->21: took halal, anti-inflammatory, ibs. Format: sports-commentary (anti-inflammatory, 19:00); time-loop next."
+  "_note_2026-12-28": "pool_next 18->21: took halal, anti-inflammatory, ibs. Format: sports-commentary (anti-inflammatory, 19:00); time-loop next.",
+  "_note_2026-12-29": "pool_next 21->24: took bone-health, vegan, low-fat. Format: time-loop (low-fat, 22:00); wild-doc next (format_next wraps 8->0)."
 }
