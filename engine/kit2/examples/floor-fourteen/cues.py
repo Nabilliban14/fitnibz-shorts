@@ -1,0 +1,26 @@
+import sys; sys.path.insert(0, 'tools')
+from sfxlib import *
+# Fourteen Floors of Donuts (Dec 29): elevator dings on each floor flip, cut whooshes, lid flap, phone taps/typing/notify,
+# doors sliding, crowd cheer, lighter flick, box spin whoosh, bite + chew, end card
+for f in [147, 220, 308, 585, 677]: ONE.append((lib('ding-correct', 'a' if f % 2 else 'b') * 0.4, F(f)))
+for f in [139, 244, 299, 332, 576, 669, 740, 863]: ONE.append((whoosh(0.3, True) * 0.35, F(f)))
+ONE.append((pop() * 0.4, F(12)))
+ONE.append((flap() * 0.6, F(262)))
+ONE.append((lib('ui-pop', 'a') * 0.4, F(336)))
+for f in [348, 358, 392, 494]: ONE.append((tap(), F(f)))
+ONE.append((lib('phone-typing', 'a', 0.35, 0.9), F(362)))
+ONE.append((lib('phone-notify', 'a') * 0.35, F(426)))
+ONE.append((lib('ui-pop', 'b') * 0.4, F(498)))
+ONE.append((lib('ding-correct', 'b') * 0.3, F(520)))
+ONE.append((whoosh(0.7, False, 200, 1800) * 0.4, F(684)))
+ONE.append((lib('applause', 'a', 0.3, 2.6), F(706)))
+ONE.append((lib('audience-laugh', 'a', 0.18, 1.6), F(712)))
+ONE.append((click := tick() * 0.6, F(748)))
+ONE.append((sparkle(0.5, 5) * 0.3, F(752)))
+ONE.append((whoosh(0.4, True, 400, 3000) * 0.4, F(782)))
+ONE.append((sparkle(0.7, 7) * 0.3, F(800)))
+ONE.append((lib('crunch-bite', 'a') * 0.3, F(890)))
+ONE.append((lib('chew', 'a', 0.3, 0.6), F(896)))
+N = 911
+ONE.append((whoosh(0.4, True, 500, 6000), F(N))); ONE.append((pop(), F(N + 5))); ONE.append((sparkle(0.9, 8), F(N + 12)))
+save()
