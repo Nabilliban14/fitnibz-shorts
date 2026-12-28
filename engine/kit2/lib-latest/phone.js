@@ -9,7 +9,7 @@ const ICONS = {
   atkins: ['bar', '#5a3420', '#e8483f'], fudgeb: ['box', '#7a4a2f', '#d63a3a'], kindd: ['bar', '#2a2a2a', '#f2c14e'], fiberb: ['bar', '#7a4a2f', '#56a85e'],
   hebnog: ['box', '#fff6dc', '#b3263f'], bordnog: ['box', '#ffffff', '#2f6fb3'], calinog: ['bottle', '#f4f1ea', '#2a9d8f'], abnog: ['box', '#4f8fd6', '#ffffff'],
   tunacan: ['can', '#3d7cc9', '#ffd84a'], puff: ['bar', '#f4ecd8', '#e8483f'], vburger: ['box', '#3f8f4f', '#f2c14e'], grillers: ['box', '#e8833a', '#ffffff'], oatbite: ['bag', '#f4ecd8', '#c98a4a'], mintcookie: ['box', '#56a85e', '#6b3e22'], naked: ['bottle', '#5fb84a', '#fff6d6'], clifb: ['bar', '#3b3f52', '#e8833a'],
-  olipop: ['can', '#3fb3a3', '#f6e7c8'], poppi: ['can', '#f06ea9', '#ffd24a'], sprite: ['can', '#56a85e', '#ffffff'], cola: ['can', '#d63a3a', '#ffffff'],
+  ketop: ['tub', '#f4ecd8', '#2a9d8f'], bbcnc: ['tub', '#ffffff', '#2a1630'], bbvan: ['tub', '#fff6dc', '#c0392b'], olipop: ['can', '#3fb3a3', '#f6e7c8'], poppi: ['can', '#f06ea9', '#ffd24a'], sprite: ['can', '#56a85e', '#ffffff'], cola: ['can', '#d63a3a', '#ffffff'],
   mwbar: ['bar', '#20243a', '#4f8fd6'], bbar: ['bar', '#f4ecd8', '#c0392b'], qbar: ['bar', '#3b3f52', '#f2c14e'], kitkat: ['bar', '#d63a3a', '#ffffff'],
   ahoy: ['bag', '#2f6fb3', '#d9a05a'], oreo: ['bag', '#2f3f8f', '#ffffff'], qcookie: ['box', '#3b3f52', '#d9a05a'], llcookie: ['box', '#f2a02c', '#7a3b1f'],
   nesq: ['bottle', '#ffd24a', '#7a4a2f'], fshake: ['bottle', '#ffffff', '#2f6fb3'], tmoo: ['bottle', '#f4f1ea', '#7a4a2f'], mmilk: ['bottle', '#2a1630', '#e8483f'],
@@ -31,10 +31,13 @@ const ICONS = {
   duds: ['box', '#f2c14e', '#7a3b1f'], czcar: ['box', '#2a1630', '#e9c46a'], czgum: ['bag', '#f06ea9', '#ffffff'], hzero: ['bag', '#3b2a24', '#c0c4cc'],
   eggo: ['box', '#f2c14e', '#e8483f'], kodiak: ['box', '#7a4a2f', '#f4ecd8'], kodiak2: ['box', '#2a6f5a', '#f4ecd8'], waffle2: ['box', '#4f8fd6', '#f2c14e'],
   frap: ['bottle', '#6b3e22', '#f4ecd8'], ppcafe: ['bottle', '#f4ecd8', '#7a4a2f'], clif: ['bar', '#3b3f52', '#e8833a'], fbar: ['bar', '#7cc36a', '#ffffff'], mgbar: ['bar', '#fff1d6', '#56a85e'], pnbar: ['bar', '#c98a4a', '#e8483f'], tnbar: ['bar', '#4f8fd6', '#f2c14e'],
-  spop: ['bag', '#ffffff', '#4fb3d9'], lays: ['bag', '#ffd24a', '#e8483f'], nacho: ['bag', '#e8483f', '#f2a02c'], qtort: ['bag', '#c39be0', '#2a1630'], vsoda: ['bottle', '#ffffff', '#c39be0'],
+  spop: ['bag', '#ffffff', '#4fb3d9'], lays: ['bag', '#ffd24a', '#e8483f'], bakedl: ['bag', '#fbf3df', '#2f6fb3'], nacho: ['bag', '#e8483f', '#f2a02c'], qtort: ['bag', '#c39be0', '#2a1630'], vsoda: ['bottle', '#ffffff', '#c39be0'],
   cereal: ['box', '#4f8fd6', '#ffd24a'], cerealz: ['box', '#ffffff', '#e8483f'], cereal2: ['box', '#f2c14e', '#7a3b1f'], cereal3: ['box', '#7a3b1f', '#f2c14e'], noodle: ['cup', '#ffffff', '#e8483f'], noodle2: ['cup', '#f2c14e', '#e8483f'], soupc: ['can', '#ffffff', '#e8483f'], soupc2: ['can', '#e8483f', '#ffffff'], qchips: ['bag', '#c39be0', '#2a1630'], pchips: ['bag', '#4f8fd6', '#f2c14e'], pint: ['tub', '#6b3e22', '#f4f1ea'], pintq: ['tub', '#ffffff', '#4f8fd6'], pint2: ['tub', '#f8bbd0', '#ffffff'], pint3: ['tub', '#ffffff', '#e8483f'], nug: ['box', '#f2a02c', '#4f8fd6'], nugh: ['box', '#2a9d8f', '#ffffff'], nugb: ['box', '#e8483f', '#ffd24a'], nugc: ['box', '#c98a4a', '#2a9d8f'], kefir: ['bottle', '#ffffff', '#c39be0'], triscuit: ['box', '#3f7f3a', '#e3b96a'], neonchip: ['bag', '#ff7a1a', '#ffd24a'], puffs: ['bag', '#ffb000', '#e8483f'], pita: ['bag', '#f4ecd8', '#2f6fb3'], brownie: ['box', '#4a2a18', '#f2c14e'], pbrown: ['bar', '#5a3420', '#f4ecd8'], bakery: ['box', '#f8bbd0', '#7a3b1f'], ccgran: ['bag', '#2a1630', '#f2a02c'], pegran2: ['bag', '#e9c46a', '#c0392b'], nvgran2: ['bag', '#56a85e', '#f4ecd8'], kashigo: ['box', '#7a3b1f', '#e8833a'], mallowc: ['box', '#f06ea9', '#ffffff'], branc: ['box', '#c9a36a', '#7a4a2f'], sodel: ['tub', '#3b2a24', '#c39be0'], cdough: ['tub', '#f4ecd8', '#c98a4a'], rroad: ['tub', '#6b3e22', '#f4ecd8'], chcake: ['tub', '#fff1c9', '#e8483f'], oatd: ['tub', '#f4ecd8', '#4f8fd6'], kimchi: ['jar', '#e8483f', '#56a85e'], olives: ['jar', '#3a2340', '#56a85e'], sardine: ['can', '#9fb4c7', '#e8483f'],
+  gummyb: ['bag', '#f06ea9', '#ffd84a'], gworm: ['bag', '#7cc36a', '#f06ea9'], bunnyfs: ['box', '#5fae5a', '#ffffff'], darkchoc: ['bar', '#3b1f14', '#d4a72c'], trailv: ['bag', '#c9a36a', '#56a85e'],
   gfpretz: ['bag', '#2f9d6a', '#ffffff'], rpretz: ['bag', '#2f6fb3', '#ffd23a'],
+  lpdonut: ['donut', '#d9a05a', '#fbf1dc'],
   ricos: ['bag', '#ffffff', '#f2a02c'], skpop: ['bag', '#ffffff', '#2bb3a3'], starkist: ['pouch', '#f2a02c', '#ffffff'], starkist2: ['pouch', '#f2c14e', '#ffffff'], granb: ['bar', '#e9d3a5', '#4f8fd6'], kindmax: ['bar', '#2a1630', '#f2a02c'], david: ['bar', '#f4f1ea', '#1f2937'], candyk: ['bar', '#6b3e22', '#e8483f'], larab: ['bar', '#c98a4a', '#f4ecd8'], ricecake: ['disc', '#f3e3c3', '#d9b98a'],
+  gator: ['bar', '#23232b', '#f26b1d'], cuke: ['cuke', '#3f8f4f', '#a5dc8f'],
 };
 export function productIcon(g, kind, x, y, s = 1) {
   const [shape, c1, c2] = ICONS[kind] || ['box', '#cccccc', '#999999'];
@@ -50,7 +53,9 @@ export function productIcon(g, kind, x, y, s = 1) {
   else if (shape === 'can') { g.fillStyle = c1; rr(g, -20, -34, 40, 68, 8); g.fill(); g.save(); g.clip(); g.fillStyle = c2; g.fillRect(-20, -6, 40, 14); g.restore(); g.stroke(); }
   else if (shape === 'bottle') { g.fillStyle = c1; g.beginPath(); g.moveTo(-10, -36); g.lineTo(10, -36); g.lineTo(10, -22); g.lineTo(20, -10); g.lineTo(20, 34); g.lineTo(-20, 34); g.lineTo(-20, -10); g.lineTo(-10, -22); g.closePath(); g.fill(); g.save(); g.clip(); g.fillStyle = c2; g.fillRect(-20, 0, 40, 16); g.restore(); g.stroke(); }
   else if (shape === 'disc') { g.fillStyle = c1; g.beginPath(); g.ellipse(0, 0, 34, 26, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = c2; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(-18 + (i % 4) * 12, -8 + Math.floor(i / 4) * 14, 3, 0, 7); g.fill(); } }
+  else if (shape === 'cuke') { g.rotate(-0.45); g.fillStyle = c1; rr(g, -40, -14, 80, 28, 14); g.fill(); g.stroke(); g.fillStyle = c2; for (const k of [-24, -8, 8, 24]) { g.beginPath(); g.ellipse(k, -2, 4, 2.4, 0, 0, 7); g.fill(); } }
   else if (shape === 'pod') { g.fillStyle = '#7cc36a'; g.beginPath(); g.ellipse(0, 0, 38, 18, -0.4, 0, 7); g.fill(); g.stroke(); for (const k of [-18, 0, 18]) { g.beginPath(); g.arc(k * 0.92, -k * 0.4, 9, 0, 7); g.fillStyle = '#a5dc8f'; g.fill(); } }
+  else if (shape === 'donut') { g.fillStyle = c1; g.beginPath(); g.ellipse(0, 4, 36, 28, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = c2; g.beginPath(); g.ellipse(0, 0, 30, 21, 0, 0, 7); g.fill(); g.fillStyle = c1; g.beginPath(); g.ellipse(0, 1, 10, 7, 0, 0, 7); g.fill(); g.stroke(); }
   else if (shape === 'bagel') { g.fillStyle = '#d9a05a'; g.beginPath(); g.ellipse(0, 0, 34, 28, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(0, 0, 10, 7, 0, 0, 7); g.fill(); g.stroke(); }
   else if (shape === 'bowl') { for (const [a, b, c] of [[-14, -10, '#56a85e'], [6, -16, '#7cc36a'], [18, -8, '#3f8f4f'], [-2, -6, '#e8483f']]) { g.fillStyle = c; g.beginPath(); g.arc(a, b, 12, 0, 7); g.fill(); } g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-34, -4); g.lineTo(34, -4); g.lineTo(20, 24); g.lineTo(-20, 24); g.closePath(); g.fill(); g.stroke(); }
   g.restore();
@@ -214,9 +219,17 @@ export function drawPhone(g, f, P) {
   g.fillStyle = '#fff7ed'; rr(g, sx + sw - 150, sy + 88, 120, 56, 28); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fed7aa'; g.stroke();
   g.fillStyle = '#c2410c'; g.font = '600 24px Manrope'; g.textAlign = 'center'; g.fillText('Filters', sx + sw - 90, sy + 117); g.textAlign = 'left';
   POS.filters = [sx + sw - 90, sy + 116];
-  // active filter chips
   let y = sy + 172;
-  const act = Object.entries(S.sel).filter(([, t]) => f >= t).map(([k]) => k.split(':')[1]);
+  // search field (SearchAndFilter: "Search products..."), P.search = { a, b, text } types the query between frames a..b (from examples/just-a-little)
+  if (P.search) { const Q = P.search, bx = sx + 26, bw = sw - 52, n = Math.max(0, Math.min(Q.text.length, Math.floor((f - Q.a) / Math.max(1, (Q.b - Q.a) / Q.text.length)) + 1));
+    g.fillStyle = '#ffffff'; rr(g, bx, y, bw, 66, 33); g.fill(); g.lineWidth = 3; g.strokeStyle = f >= Q.a - 6 ? ORANGE : '#e5e7eb'; g.stroke();
+    g.strokeStyle = GREY; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.arc(bx + 40, y + 31, 11, 0, 7); g.moveTo(bx + 48, y + 39); g.lineTo(bx + 57, y + 48); g.stroke();
+    g.font = '600 27px Manrope'; g.textBaseline = 'middle'; g.textAlign = 'left';
+    if (f < Q.a) { g.fillStyle = '#9ca3af'; g.fillText('Search products...', bx + 72, y + 34); }
+    else { const t = Q.text.slice(0, n); g.fillStyle = INKT; g.fillText(t, bx + 72, y + 34); if (f < Q.b + 6 && f % 16 < 9) { const cw = g.measureText(t).width; g.fillStyle = ORANGE; g.fillRect(bx + 74 + cw, y + 16, 3, 36); } }
+    POS.search = [bx + bw / 2, y + 33]; y += 84; }
+  // active filter chips (search queries 'q:' are not chips)
+  const act = Object.entries(S.sel).filter(([k, t]) => f >= t && !k.startsWith('q:')).map(([k]) => k.split(':')[1]);
   if (act.length) {
     g.font = '600 22px Manrope'; let cx = sx + 26;
     for (const l of act) { const cw = g.measureText(l).width + 60; g.fillStyle = '#ffedd5'; rr(g, cx, y, cw, 44, 22); g.fill(); g.fillStyle = '#9a3412'; g.fillText(l, cx + 18, y + 23); g.fillText('×', cx + cw - 30, y + 22); cx += cw + 10; }
@@ -235,7 +248,7 @@ export function drawPhone(g, f, P) {
   const prods = scr === 'list' ? (P.products || []) : [], key = { Calories: 'cal', Protein: 'protein', Carbs: 'carbs', Fat: 'fat', Price: 'price' }[S.sort];
   const order1 = key ? [...prods].sort((a, b) => (S.sort === 'Price' || S.sort === 'Carbs' ? a[key] - b[key] : b[key] - a[key])) : prods;
   const k = key ? smooth((f - S.sortF - 2) / 12) : 0;
-  const wgt = (p) => { let w = 1; for (const id of p.fails || []) if (S.sel[id] !== undefined) w = Math.min(w, 1 - smooth((f - S.sel[id] - 2) / 10)); return w; };
+  const wgt = (p) => { let w = p.from !== undefined ? smooth((f - p.from) / 10) : 1; for (const id of p.fails || []) if (S.sel[id] !== undefined) w = Math.min(w, 1 - smooth((f - S.sel[id] - 2) / 10)); return w; };
   const yIn = (order, p) => { let acc = 0; for (const q of order) { if (q === p) return acc; acc += wgt(q); } return acc; };
   const RH = 124;
   for (const p of prods) {
@@ -400,8 +413,10 @@ export function drawWhere(g, sx, sy, sw, sh, f, C) {
     for (const st of C.stores) { const i0 = byD.indexOf(st), i1 = byP.indexOf(st), ry = y + (i0 + (i1 - i0) * (cheap ? k : 0)) * RH;
       const hi = C.hi && f >= C.hi[0] && f <= C.hi[1] && st.name === C.hi[2];
       g.fillStyle = hi ? '#fff7ed' : '#ffffff'; rr(g, X, ry, Wd, RH - 12, 16); g.fill(); g.lineWidth = hi ? 5 : 2.5; g.strokeStyle = hi ? ORANGE : '#e5e7eb'; g.stroke();
-      g.fillStyle = INKT; g.font = '700 22px Manrope'; g.fillText(st.name, X + 18, ry + 28); g.fillStyle = GREY; g.font = '600 18px Manrope'; g.fillText(`${st.addr} · ${st.dist} mi`, X + 18, ry + 56);
-      if (st.aisle) { g.fillStyle = '#c2410c'; g.font = '700 18px Manrope'; g.fillText(`Aisle: ${st.aisle}`, X + 18, ry + 86); }
+      const tx = st.logo ? X + 112 : X + 18; // store logo as the row icon (real brand-logo PNG)
+      if (st.logo) { const lw = 82, lh = lw * st.logo.naturalHeight / Math.max(1, st.logo.naturalWidth); g.drawImage(st.logo, X + 16, ry + (RH - 12) / 2 - lh / 2, lw, lh); }
+      g.fillStyle = INKT; g.font = '700 22px Manrope'; g.fillText(st.name, tx, ry + 28); g.fillStyle = GREY; g.font = '600 18px Manrope'; g.fillText(`${st.addr} · ${st.dist} mi`, tx, ry + 56);
+      if (st.aisle) { g.fillStyle = '#c2410c'; g.font = '700 18px Manrope'; g.fillText(`Aisle: ${st.aisle}`, tx, ry + 86); }
       g.textAlign = 'right'; g.fillStyle = ORANGE; g.font = '700 30px Manrope'; g.fillText(`$${st.price.toFixed(2)}`, X + Wd - 18, ry + 34);
       const bc = st.brand === 'Walmart' ? ['#dbeafe', '#1e40af'] : ['#fee2e2', '#b91c1c']; g.font = '700 16px Manrope'; const bw = g.measureText(st.brand).width + 20;
       g.fillStyle = bc[0]; rr(g, X + Wd - 18 - bw, ry + 62, bw, 30, 15); g.fill(); g.fillStyle = bc[1]; g.textAlign = 'center'; g.fillText(st.brand, X + Wd - 18 - bw / 2, ry + 78); g.textAlign = 'left'; }

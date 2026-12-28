@@ -1986,9 +1986,24 @@ export const bodyFront = (p, o, opts)=>{
             p.poly([R(-13, -30), R(13, -30), R(13, -14), R(-13, -14)], "#d63a3a", 1.8 * u);
             const t = R(0, -22), g = p.g; g.save(); g.translate(t[0], t[1]); g.rotate(A); g.fillStyle = "#ffffff"; g.font = `bold ${Math.round(11 * u)}px "Arial Black", Arial, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("FN7", 0, 0.5 * u); g.restore();
             p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "tmic") { // toy karaoke mic (no text): pink handle, silver mesh ball
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            p.band([R(0, 12), R(0, -26)], "#f06ea9", 8 * u, 2 * u, "round");
+            p.band([R(0, -6), R(0, -10)], "#ffd84a", 8.4 * u, 0, "butt");
+            const c = R(0, -38); p.ell(c[0], c[1], 12 * u, 12 * u, "#c9ccd2", 2.2 * u);
+            p.stroke([R(-8, -40), R(8, -40)], 1.4 * u, "#8a919c"); p.stroke([R(-8, -35), R(8, -35)], 1.4 * u, "#8a919c"); p.stroke([R(0, -48), R(0, -28)], 1.4 * u, "#8a919c");
+            p.dot(hx, hy, 5.5 * u);
         } else if (prop === "phone") {
             p.poly(rrect(hx - 13 * u, hy - 44 * u, hx + 13 * u, hy + 4 * u, 4 * u), "#2c2f38", 2.4 * u);
             p.dot(hx - 6 * u, hy - 36 * u, 2.6 * u, "#555b66");
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "remote") { // TV remote (Dec 29): long dark body held at its lower end, red power button + coloured keys; tilts with propAng; opts.press 0..1 = thumb on the big key, which lights up
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            p.poly([R(-7, 12), R(7, 12), R(8, -46), R(-8, -46)], "#2b2e36", 2.2 * u);
+            const pw = R(0, -39); p.dot(pw[0], pw[1], 2.8 * u, "#e8483f");
+            for (const [dx, dy, c] of [[-4, -30, "#9aa3ad"], [4, -30, "#9aa3ad"], [-4, -24, "#9aa3ad"], [4, -24, "#9aa3ad"]]) { const q = R(dx, dy); p.dot(q[0], q[1], 1.8 * u, c); }
+            const pr = opts.press || 0, big = R(0, -14); p.dot(big[0], big[1], 4.2 * u, pr > 0.5 ? "#ffd84a" : "#4f8fd6");
+            if (pr > 0.5) p.dot(big[0], big[1], 6.5 * u, "rgba(255,216,74,0.35)");
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "cereal") {
             p.poly([[hx - 17 * u, hy - 66 * u], [hx + 17 * u, hy - 66 * u], [hx + 17 * u, hy + 6 * u], [hx - 17 * u, hy + 6 * u]], "#4f8fd6", 2.4 * u);
@@ -2041,15 +2056,15 @@ export const bodyFront = (p, o, opts)=>{
             for (const k of [-5, 0, 5]) { const t = R(2 + k, -48); p.stroke([t, [t[0] + k * 0.3 * u, t[1] + 20 * u]], 2.2 * u, "#f2c14e"); }
             p.dot(hx, hy, 5.5 * u);
 
-        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1","puff1","olive1","candyk","david","granb","kindmax","larab","pretz1","pretzh","fudge","fudgeh"].includes(prop)) {
+        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1","puff1","olive1","candyk","david","granb","kindmax","larab","pretz1","pretzh","fudge","fudgeh","gator"].includes(prop)) {
             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
             const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
-            const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"], frap: ["#6b3e22", "#f4ecd8"], ppcafe: ["#f4ecd8", "#7a4a2f"], clif: ["#3b3f52", "#e8833a"], fbar: ["#7cc36a", "#ffffff"], mgbar: ["#fff1d6", "#56a85e"], pnbar: ["#c98a4a", "#e8483f"], tnbar: ["#4f8fd6", "#f2c14e"], candyk: ["#6b3e22", "#e8483f"], david: ["#f4f1ea", "#1f2937"], granb: ["#e9d3a5", "#4f8fd6"], kindmax: ["#2a1630", "#f2a02c"], larab: ["#c98a4a", "#f4ecd8"] }[prop] || ["#e0a24a", "#6b3e22"];
+            const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"], frap: ["#6b3e22", "#f4ecd8"], ppcafe: ["#f4ecd8", "#7a4a2f"], clif: ["#3b3f52", "#e8833a"], fbar: ["#7cc36a", "#ffffff"], mgbar: ["#fff1d6", "#56a85e"], pnbar: ["#c98a4a", "#e8483f"], tnbar: ["#4f8fd6", "#f2c14e"], candyk: ["#6b3e22", "#e8483f"], david: ["#f4f1ea", "#1f2937"], granb: ["#e9d3a5", "#4f8fd6"], kindmax: ["#2a1630", "#f2a02c"], larab: ["#c98a4a", "#f4ecd8"], gator: ["#23232b", "#f26b1d"] }[prop] || ["#e0a24a", "#6b3e22"];
             if (prop === "cola" || prop === "olipop") {
                 Q([[-10, -36], [10, -36], [10, 4], [-10, 4]], C[0], 2.4 * u);
                 Q([[-10, -24], [10, -24], [10, -12], [-10, -12]], C[1], 0);
                 Q([[-8, -40], [8, -40], [10, -36], [-10, -36]], "#c9ccd2", 1.8 * u);
-            } else if (["mwbar","bbar","bar1","bar2","bar3","bar4","clif","fbar","mgbar","pnbar","tnbar","candyk","david","granb","kindmax","larab"].includes(prop)) {
+            } else if (["mwbar","bbar","bar1","bar2","bar3","bar4","clif","fbar","mgbar","pnbar","tnbar","candyk","david","granb","kindmax","larab","gator"].includes(prop)) {
                 const top = 4 - 48 * (opts.barLeft ?? 1);   // bitten bars get shorter from the top (hand end stays put)
                 Q([[-7, 4], [7, 4], [7, top], [-7, top]], C[0], 2.2 * u);
                 if (top < -20) Q([[-7, Math.max(top, -28)], [7, Math.max(top, -28)], [7, -18], [-7, -18]], C[1], 0);
@@ -2180,7 +2195,7 @@ export const bodyFront = (p, o, opts)=>{
             p.band([R(0, 4), R(2, -40)], "#c9ccd2", 3 * u, 1.2 * u, "round");
             const b = R(2, -47), c = R(2, -48);
             p.ell(b[0], b[1], 8 * u, 6 * u, "#c9ccd2", 1.6 * u);
-            p.ell(c[0], c[1], 6 * u, 4 * u, prop === "spoon" ? "#7a4a2f" : "#f4ecd8", 0);
+            if (opts.forkFood !== false) p.ell(c[0], c[1], 6 * u, 4 * u, opts.forkFoodColor || (prop === "spoon" ? "#7a4a2f" : "#f4ecd8"), 0);
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "fork") {
             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];

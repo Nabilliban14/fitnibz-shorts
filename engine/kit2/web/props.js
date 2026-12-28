@@ -43,7 +43,7 @@ export function cerealBowl(flakes = '#f2c14e') {
 /** ice-cream pint (origin at base centre) */
 export function pint(kind) {
   const g = new THREE.Group();
-  const K = { protein: ['#ffffff', '#4f8fd6', '40g'], sodel: ['#3b2a24', '#c39be0', 'DF'], cdough: ['#f4ecd8', '#c98a4a', 'DOUGH'], rroad: ['#6b3e22', '#f4ecd8', 'ROAD'], chcake: ['#fff1c9', '#e8483f', 'CHEESE'] };
+  const K = { protein: ['#ffffff', '#4f8fd6', '40g'], sodel: ['#3b2a24', '#c39be0', 'DF'], cdough: ['#f4ecd8', '#c98a4a', 'DOUGH'], rroad: ['#6b3e22', '#f4ecd8', 'ROAD'], chcake: ['#fff1c9', '#e8483f', 'CHEESE'], enl: ['#2a1630', '#f2c14e', ''] };
   const [c1, c2, word] = K[kind] || ['#6b3e22', '#f4f1ea', 'CHOC'];
   const tex = ctex('pint' + kind, 512, 128, (q, w, h) => { q.fillStyle = c1; q.fillRect(0, 0, w, h); q.fillStyle = c2; q.fillRect(0, h * 0.3, w, h * 0.4); q.fillStyle = kind === 'protein' ? '#ffffff' : c1; q.font = word.length > 6 ? 'bold 26px sans-serif' : 'bold 44px sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; for (const x of [0.125, 0.375, 0.625, 0.875]) q.fillText(word, w * x, h * 0.5 + 2); });
   add(g, new THREE.CylinderGeometry(0.052, 0.045, 0.11, 24), [flat('#ffffff', tex), mat(c1), mat(c1)], 0, 0.055, 0);

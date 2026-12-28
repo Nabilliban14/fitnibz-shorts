@@ -87,11 +87,11 @@ window.checkFrame = (f) => {
   const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); right.y = 0; right.normalize();
   let edge = 0; for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { if ((x < 40 || x >= 1040 || y < 40 || y >= 1880) && al(x, y) > 80) edge++; }
   if (edge > 4) bad.push('overlay@edge(' + edge + ')');
-  const rects = st.actors.map((a) => { const h = a.op.mode === 'sit' ? (a.op.seat ?? 0.51) + 1.12 : 1.85, w = 0.3; const pts = [];
+  const rects = st.actors.map((a) => { const sc = a.scale ?? 1, h = (a.op.mode === 'sit' ? (a.op.seat ?? 0.51) + 1.12 : 1.85) * sc, w = 0.3 * sc; const pts = [];
     for (const sx of [-w, w]) for (const y of [0, h]) pts.push(project(a.x + right.x * sx, a.y + y, a.z + right.z * sx));
     return { id: a.id, d: camera.position.distanceTo(new THREE.Vector3(a.x, a.y + 1, a.z)), x0: Math.min(...pts.map((q) => q.x)), x1: Math.max(...pts.map((q) => q.x)), y0: Math.min(...pts.map((q) => q.y)), y1: Math.max(...pts.map((q) => q.y)) }; });
   // faces are protected: no overlay pixels on any character's head
-  for (const a of st.actors) { const top = a.op.mode === 'sit' ? (a.op.seat ?? 0.51) + 1.06 : 1.86, bot = top - 0.44, w = 0.2, pts = [];
+  for (const a of st.actors) { const sc = a.scale ?? 1, top = (a.op.mode === 'sit' ? (a.op.seat ?? 0.51) + 1.06 : 1.86) * sc, bot = top - 0.44 * sc, w = 0.2 * sc, pts = []; // scaled cards (kids) have scaled heads
     for (const sx of [-w, w]) for (const y of [bot, top]) pts.push(project(a.x + right.x * sx, a.y + y, a.z + right.z * sx));
     const fx0 = Math.max(0, Math.min(...pts.map((q) => q.x))), fx1 = Math.min(W - 1, Math.max(...pts.map((q) => q.x))), fy0 = Math.max(0, Math.min(...pts.map((q) => q.y))), fy1 = Math.min(H - 1, Math.max(...pts.map((q) => q.y)));
     let n = 0, on = 0; for (let y = fy0; y < fy1; y += 4) for (let x = fx0; x < fx1; x += 4) { n++; if (al(x, y) > 60) on++; }
@@ -112,7 +112,7 @@ window.checkFrame = (f) => {
     const fullyIn = !behind.some(Boolean) && P.every((q) => inside(q, 40));
     if (!fullyIn && !fullyOut) { bad.push(t.name + '[' + [x0, y0, x1, y1].map(Math.round).join(',') + ']'); continue; }
     if (!fullyIn) continue;
-    for (const u of TEXTPROPS) { if (u === t || u.set !== st.set || !u.obj.visible || !(u.obj.parent?.visible ?? true)) continue;
+    for (const u of TEXTPROPS) { if (u === t || u.set !== st.set || !u.obj.visible || !(u.obj.parent?.visible ?? true) || (u.shots && !u.shots.includes(st.shot))) continue;
       const g2 = u.obj.geometry; g2.computeBoundingBox(); const b2 = g2.boundingBox, q = [];
       for (const X of [b2.min.x, b2.max.x]) for (const Y of [b2.min.y, b2.max.y]) for (const Z of [b2.min.z, b2.max.z]) q.push(new THREE.Vector3(X, Y, Z).applyMatrix4(u.obj.matrixWorld));
       const dU = Math.min(...q.map((p) => camera.position.distanceTo(p))), dTt = Math.min(...pts.map((p) => camera.position.distanceTo(p)));
