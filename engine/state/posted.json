@@ -2553,7 +2553,7 @@
   "set": "dental-office reception with COOKIE SHELTER banner and tins with adoption tags (new)",
   "format": null,
   "file": "videos/2026-12-28_0900_cookie-shelter.mp4",
-  "status": "drafted Dec 27, awaiting Nabil's approval"
+  "status": "approved (post all, Dec 27) and scheduled"
  },
  {
   "date": "2026-12-28",
@@ -2578,7 +2578,8 @@
   "set": "middle-school cafeteria lunch table with TRADING FLOOR banner (adapted from bulk-bowl)",
   "format": null,
   "file": "videos/2026-12-28_1200_trading-floor.mp4",
-  "status": "drafted Dec 27, awaiting Nabil's approval"
+  "status": "approved (post all, Dec 27) and scheduled",
+  "youtube_id": "eVWq_eJW26U"
  },
  {
   "date": "2026-12-28",
@@ -2604,7 +2605,8 @@
   "set": "living room at night dressed as a rose ceremony (adapted from movie-night)",
   "format": null,
   "file": "videos/2026-12-28_1700_final-rose.mp4",
-  "status": "drafted Dec 27, awaiting Nabil's approval"
+  "status": "approved (post all, Dec 27) and scheduled",
+  "youtube_id": "ubyXJCAghZw"
  },
  {
   "date": "2026-12-28",
@@ -2627,8 +2629,9 @@
   "twist": "instant-replay review: cheese puffs in her cart; ruling on the field, they're for her husband",
   "set": "H-E-B snack aisle 7 (makeAisle restock, cheese-puff display) + new produce corner",
   "file": "videos/2026-12-28_1900_aisle-seven.mp4",
-  "status": "drafted Dec 27, awaiting Nabil's approval",
-  "x": "included (5 credits on publish)"
+  "status": "approved (post all, Dec 27) and scheduled",
+  "x": "included (5 credits on publish)",
+  "youtube_id": "GEvy4mMhnUI"
  },
  {
   "date": "2026-12-28",
@@ -2652,6 +2655,6 @@
   "set": "gym floor (makeGym reuse) with plyo box and dumbbell stand",
   "format": null,
   "file": "videos/2026-12-28_2200_grandma-trainer.mp4",
-  "status": "drafted Dec 27, awaiting Nabil's approval"
+  "status": "approved (post all, Dec 27) and scheduled"
  }
 ]
