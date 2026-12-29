@@ -91,7 +91,7 @@ window.checkFrame = (f) => {
     for (const sx of [-w, w]) for (const y of [0, h]) pts.push(project(a.x + right.x * sx, a.y + y, a.z + right.z * sx));
     return { id: a.id, d: camera.position.distanceTo(new THREE.Vector3(a.x, a.y + 1, a.z)), x0: Math.min(...pts.map((q) => q.x)), x1: Math.max(...pts.map((q) => q.x)), y0: Math.min(...pts.map((q) => q.y)), y1: Math.max(...pts.map((q) => q.y)) }; });
   // faces are protected: no overlay pixels on any character's head
-  for (const a of st.actors) { const sc = a.scale ?? 1, top = (a.op.mode === 'sit' ? (a.op.seat ?? 0.51) + 1.06 : 1.86) * sc, bot = top - 0.44 * sc, w = 0.2 * sc, pts = []; // scaled cards (kids) have scaled heads
+  for (const a of st.actors) { const sc = a.scale ?? 1, top = (a.op.mode === 'sit' ? (a.op.seat ?? 0.51) + 1.06 : 1.86) * sc, bot = top - 0.48 * sc, w = 0.27 * sc, pts = []; // Dana's ponytail-and-hair head is ~0.5 m wide on the card (review, Dec 30) // scaled cards (kids) have scaled heads
     for (const sx of [-w, w]) for (const y of [bot, top]) pts.push(project(a.x + right.x * sx, a.y + y, a.z + right.z * sx));
     const fx0 = Math.max(0, Math.min(...pts.map((q) => q.x))), fx1 = Math.min(W - 1, Math.max(...pts.map((q) => q.x))), fy0 = Math.max(0, Math.min(...pts.map((q) => q.y))), fy1 = Math.min(H - 1, Math.max(...pts.map((q) => q.y)));
     let n = 0, on = 0; for (let y = fy0; y < fy1; y += 4) for (let x = fx0; x < fx1; x += 4) { n++; if (al(x, y) > 60) on++; }

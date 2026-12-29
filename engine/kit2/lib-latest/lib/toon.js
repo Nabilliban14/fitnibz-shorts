@@ -2066,8 +2066,17 @@ export const bodyFront = (p, o, opts)=>{
                 Q([[-8, -40], [8, -40], [10, -36], [-10, -36]], "#c9ccd2", 1.8 * u);
             } else if (["mwbar","bbar","bar1","bar2","bar3","bar4","clif","fbar","mgbar","pnbar","tnbar","candyk","david","granb","kindmax","larab","gator"].includes(prop)) {
                 const top = 4 - 48 * (opts.barLeft ?? 1);   // bitten bars get shorter from the top (hand end stays put)
+                if (opts.peel) { // Dec 30: wrapper peeled back — the bar's top sticks out of the opened wrapper, flaps folded outward
+                    const wt = Math.max(top + 10, -22);
+                    Q([[-6, 4], [6, 4], [6, top], [-6, top]], "#6b3e22", 2.2 * u);
+                    Q([[-7, 4], [7, 4], [7, wt], [-7, wt]], C[0], 2.2 * u);
+                    if (wt < -12) Q([[-7, wt], [7, wt], [7, Math.min(-6, wt + 7)], [-7, Math.min(-6, wt + 7)]], C[1], 0);
+                    Q([[-7, wt], [-13, wt - 7], [-10, wt - 10], [-3, wt]], C[0], 1.8 * u);
+                    Q([[7, wt], [13, wt - 7], [10, wt - 10], [3, wt]], C[0], 1.8 * u);
+                } else {
                 Q([[-7, 4], [7, 4], [7, top], [-7, top]], C[0], 2.2 * u);
                 if (top < -20) Q([[-7, Math.max(top, -28)], [7, Math.max(top, -28)], [7, -18], [-7, -18]], C[1], 0);
+                }
                 if ((opts.barLeft ?? 1) < 1) for (let i = 0; i < 3; i++) { const c = R(-5 + i * 5, top); p.ell(c[0], c[1], 2.6 * u, 2.2 * u, "#4a2a18", 0); }
                 if (prop === "bbar") { const c = R(0, -40); p.ell(c[0], c[1], 5 * u, 3 * u, "#7a4a2f", 0); }
             } else if (prop === "nesq" || prop === "fshake" || prop === "frap" || prop === "ppcafe") {
@@ -2077,9 +2086,19 @@ export const bodyFront = (p, o, opts)=>{
                 Q([[-5, -48], [5, -48], [5, -42], [-5, -42]], prop === "nesq" ? "#7a4a2f" : prop === "frap" ? "#ffffff" : prop === "ppcafe" ? "#7a4a2f" : "#2f6fb3", 1.8 * u);
             } else if (prop === "waffle" || prop === "kwaffle") {
                 const body = prop === "kwaffle" ? "#b9783f" : "#f2c14e", line = prop === "kwaffle" ? "#7a4a22" : "#c98a2c";
-                Q([[-12, -30], [12, -30], [12, -4], [-12, -4]], body, 2.2 * u);
-                for (const k of [-6, 0, 6]) { p.band([R(k, -29), R(k, -5)], line, 1.6 * u, 0, "round"); }
-                for (const k of [-24, -17, -10]) { p.band([R(-11, k), R(11, k)], line, 1.6 * u, 0, "round"); }
+                // never-willpower: opts.barLeft shrinks the waffle from the top (bitten edge), opts.stack draws a second one behind, opts.syrup glazes it
+                const left = Math.max(0, opts.barLeft ?? 1), top = -4 - 26 * left;
+                const one = (ox, oy) => {
+                    Q([[-12 + ox, top + oy], [12 + ox, top + oy], [12 + ox, -4 + oy], [-12 + ox, -4 + oy]], body, 2.2 * u);
+                    for (const k of [-6, 0, 6]) if (top + oy < -6 + oy) p.band([R(k + ox, top + 1 + oy), R(k + ox, -5 + oy)], line, 1.6 * u, 0, "round");
+                    for (const k of [-24, -17, -10]) if (k > top + 1) p.band([R(-11 + ox, k + oy), R(11 + ox, k + oy)], line, 1.6 * u, 0, "round");
+                };
+                if (left > 0.02) {
+                    if (opts.stack) one(4, -3);
+                    one(0, 0);
+                    if (opts.syrup) { Q([[-12, top], [12, top], [12, top + 6], [6, top + 6], [5, top + 11], [3, top + 6], [-5, top + 6], [-6, top + 9], [-8, top + 6], [-12, top + 6]], "#b8641c", 1.2 * u); }
+                    if (left < 1) for (let i = 0; i < 3; i++) { const c = R(-7 + i * 7, top); p.ell(c[0], c[1], 2.6 * u, 2.2 * u, line, 0); }
+                }
             } else if (prop === "fudge" || prop === "fudgeh") { // fudge square (Dec 26): bitten half keeps the hand end
                 const hh = prop === "fudge" ? 17 : 9;
                 Q([[-9, -2 - hh], [9, -2 - hh], [9, -2], [-9, -2]], "#5a3420", 2 * u);
@@ -2114,6 +2133,15 @@ export const bodyFront = (p, o, opts)=>{
                 const c = R(2, -14); p.ell(c[0], c[1], 13 * u, 11 * u, prop === "qcookie" ? "#7a4a2f" : "#d9a05a", 2 * u);
                 for (const [a2, b2] of [[-5, -4], [4, -7], [6, 3], [-2, 5], [0, -1]]) p.ell(c[0] + a2 * u, c[1] + b2 * u, 2.2 * u, 1.8 * u, prop === "qcookie" ? "#f4ecd8" : "#4a2a18", 0);
             }
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "ricec") { // plain rice cake (Dec 30, eat-a-ton): puffed disc held at its lower edge; opts.bites = bite notches taken from the top
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            const nb = opts.bites || 0, pts = [];
+            for (let i = 0; i < 48; i++) { const t = (i / 48) * Math.PI * 2; let k = 1;
+                for (let j = 0; j < nb; j++) { const tc = -Math.PI / 2 + (j - (nb - 1) / 2) * 0.55, d = Math.atan2(Math.sin(t - tc), Math.cos(t - tc)); if (Math.abs(d) < 0.42) k = Math.min(k, 1 - 0.32 * Math.cos(d / 0.42 * Math.PI / 2)); }
+                pts.push(R(2 + 21 * k * Math.cos(t), -20 + 18 * k * Math.sin(t))); }
+            p.poly(pts, "#f3e3c3", 2 * u);
+            for (const [a2, b2] of [[-8, -18], [6, -24], [10, -14], [-3, -10], [-10, -26], [2, -20], [12, -22]]) { if (nb && b2 < -26 + 4 * nb) continue; const c = R(a2 + 2, b2); p.ell(c[0], c[1], 1.8 * u, 1.4 * u, "#d9b98a", 0); }
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "chip1") {
             p.ell(hx + 2 * u, hy - 12 * u, 9 * u, 7 * u, "#f2c14e", 1.8 * u);

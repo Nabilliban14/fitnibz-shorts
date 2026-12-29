@@ -1,0 +1,27 @@
+import sys; sys.path.insert(0, 'tools')
+from sfxlib import *
+# Eleven Mondays (Dec 30): calendar ticks + stamp, NO SNACKS stamps, keypad beeps, machine whir + candy drop, wrapper,
+# bites + chews (recorded), callout pop, plan card, phone taps + verdict ding, tote rustle, keyboard typing, end card.
+for f in [107, 201, 261, 353, 477, 559, 839, 879, 954]: ONE.append((whoosh(0.3, True) * 0.3, F(f)))
+for i in range(11): ONE.append((tick() * 0.5, F(50 + i * 4.4 + 2)))
+ONE.append((lib('stamp-thump', 'a') * 0.5, F(97)))
+ONE.append((lib('stamp-thump', 'b') * 0.45, F(173))); ONE.append((lib('stamp-thump', 'a') * 0.45, F(233)))
+for f in [109, 203, 263, 880, 957]: ONE.append((pop() * 0.35, F(f)))
+ONE.append((beep(1700, 0.06) * 0.5, F(296))); ONE.append((beep(2100, 0.06) * 0.5, F(301)))
+ONE.append((rattle(0.25) * 0.5, F(306)))
+ONE.append((thump(85, 0.25), F(322)))
+ONE.append((lib('bag-crinkle', 'a', 0.6, 0.7), F(340)))
+ONE.append((lib('ui-pop', 'a') * 0.4, F(369)))
+for b in [430, 450]: ONE.append((lib('crunch-bite', 'a' if b == 430 else 'b') * 0.35, F(b + 5))); ONE.append((lib('chew', 'a', 0.3, 0.6), F(b + 12)))
+ONE.append((whoosh(0.4, True, 400, 2500) * 0.35, F(479)))
+ONE.append((pop() * 0.4, F(520)))
+ONE.append((lib('ui-pop', 'b') * 0.4, F(570)))
+for f in [612, 650, 664, 683, 720]: ONE.append((tap(), F(f)))
+ONE.append((ding(), F(798))); ONE.append((sparkle(0.6, 6) * 0.3, F(802)))
+ONE.append((lib('bag-crinkle', 'b', 0.6, 0.7), F(853)))
+ONE.append((lib('bag-crinkle', 'a', 0.6, 0.7), F(890)))
+for b in [918, 936]: ONE.append((lib('crunch-bite', 'c') * 0.3, F(b + 5))); ONE.append((lib('chew', 'b', 0.3, 0.6), F(b + 12)))
+ONE.append((lib('phone-typing', 'a', 0.25, 2.2), F(962)))
+N = 1040
+ONE.append((whoosh(0.4, True, 500, 6000), F(N))); ONE.append((pop(), F(N + 5))); ONE.append((sparkle(0.9, 8), F(N + 12)))
+save()
