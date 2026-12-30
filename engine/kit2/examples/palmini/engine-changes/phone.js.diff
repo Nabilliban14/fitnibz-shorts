@@ -1,0 +1,10 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/phone.js	2026-12-30 01:42:07.161190118 -0600
++++ web/phone.js	2026-12-30 02:05:00.479461587 -0600
+@@ -38,6 +38,7 @@
+   lpdonut: ['donut', '#d9a05a', '#fbf1dc'],
+   ricos: ['bag', '#ffffff', '#f2a02c'], skpop: ['bag', '#ffffff', '#2bb3a3'], starkist: ['pouch', '#f2a02c', '#ffffff'], starkist2: ['pouch', '#f2c14e', '#ffffff'], granb: ['bar', '#e9d3a5', '#4f8fd6'], kindmax: ['bar', '#2a1630', '#f2a02c'], david: ['bar', '#f4f1ea', '#1f2937'], candyk: ['bar', '#6b3e22', '#e8483f'], larab: ['bar', '#c98a4a', '#f4ecd8'], ricecake: ['disc', '#f3e3c3', '#d9b98a'],
+   gator: ['bar', '#23232b', '#f26b1d'], cuke: ['cuke', '#3f8f4f', '#a5dc8f'],
++  palm: ['pouch', '#f4f1e2', '#3f8f4f'], banza: ['box', '#f2c14e', '#e8483f'], redlen: ['box', '#e8833a', '#f4ecd8'], bprot: ['box', '#2f6fb3', '#f2c46a'], // palmini (Dec 31)
+ };
+ export function productIcon(g, kind, x, y, s = 1) {
+   const [shape, c1, c2] = ICONS[kind] || ['box', '#cccccc', '#999999'];

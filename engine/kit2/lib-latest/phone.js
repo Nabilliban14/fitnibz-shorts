@@ -37,7 +37,10 @@ const ICONS = {
   gfpretz: ['bag', '#2f9d6a', '#ffffff'], rpretz: ['bag', '#2f6fb3', '#ffd23a'],
   lpdonut: ['donut', '#d9a05a', '#fbf1dc'],
   ricos: ['bag', '#ffffff', '#f2a02c'], skpop: ['bag', '#ffffff', '#2bb3a3'], starkist: ['pouch', '#f2a02c', '#ffffff'], starkist2: ['pouch', '#f2c14e', '#ffffff'], granb: ['bar', '#e9d3a5', '#4f8fd6'], kindmax: ['bar', '#2a1630', '#f2a02c'], david: ['bar', '#f4f1ea', '#1f2937'], candyk: ['bar', '#6b3e22', '#e8483f'], larab: ['bar', '#c98a4a', '#f4ecd8'], ricecake: ['disc', '#f3e3c3', '#d9b98a'],
-  gator: ['bar', '#23232b', '#f26b1d'], cuke: ['cuke', '#3f8f4f', '#a5dc8f'],
+  gator: ['bar', '#23232b', '#f26b1d'], thinbag: ['bag', '#f6f1e4', '#e8833a'], hpbag: ['bag', '#f6f1e4', '#2f6fb3'], jalbag: ['bag', '#f6f1e4', '#56a85e'], rustbag: ['bag', '#e9d3a5', '#7a4a2f'], cuke: ['cuke', '#3f8f4f', '#a5dc8f'],
+  palm: ['pouch', '#f4f1e2', '#3f8f4f'], banza: ['box', '#f2c14e', '#e8483f'], redlen: ['box', '#e8833a', '#f4ecd8'], bprot: ['box', '#2f6fb3', '#f2c46a'], // palmini (Dec 31)
+  cbt: ['pouch', '#f6f2e6', '#3f9a4f'], bzt: ['pouch', '#fbf3df', '#e8483f'], sft: ['pouch', '#ffffff', '#2f6fb3'], hst: ['pouch', '#f4ecd8', '#c98a4a'], // Dec 31 tortilla packs
+  winky: ['cup', '#1f2f5e', '#f2c14e'], reina: ['cup', '#f4ecd8', '#6b3e22'], hebbp: ['cup', '#ffffff', '#ffd84a'], ppot: ['tub', '#fbf3df', '#6b3e22'], snackp: ['cup', '#ffffff', '#7a4a2f'],
 };
 export function productIcon(g, kind, x, y, s = 1) {
   const [shape, c1, c2] = ICONS[kind] || ['box', '#cccccc', '#999999'];

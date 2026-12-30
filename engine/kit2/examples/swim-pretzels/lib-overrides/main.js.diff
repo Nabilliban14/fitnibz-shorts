@@ -1,0 +1,21 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/main.js	2026-12-30 01:42:07.161190118 -0600
++++ web/main.js	2026-12-30 01:57:08.318965807 -0600
+@@ -65,6 +65,7 @@
+     if (a.view === 'side') flip = a.dir ? a.dir[0] * right.x + a.dir[1] * right.z < 0 : a.vx * right.x < 0;
+     cd.place(a.x, a.y, a.z, camera, { flip, scale: a.scale ?? 1, tint: a.tint ?? SETS[st.set].light.tint, blob: a.blob ?? 0.55, blobY: a.blobY ?? null });
+     if (a.rz) cd.mesh.rotation.z = a.rz; else cd.mesh.rotation.z = 0;
++    cd.mesh.rotation.x = a.rx || 0; // tilted cards (Dec 31, swim-pretzels: a swimmer floating on her back)
+   }
+   for (const [id, cd] of cards) if (!used.has(id)) cd.hide();
+   GRADE.flash = Math.max(0, st.flash || 0);
+@@ -92,7 +93,9 @@
+     return { id: a.id, d: camera.position.distanceTo(new THREE.Vector3(a.x, a.y + 1, a.z)), x0: Math.min(...pts.map((q) => q.x)), x1: Math.max(...pts.map((q) => q.x)), y0: Math.min(...pts.map((q) => q.y)), y1: Math.max(...pts.map((q) => q.y)) }; });
+   // faces are protected: no overlay pixels on any character's head
+   for (const a of st.actors) { const sc = a.scale ?? 1, top = (a.op.mode === 'sit' ? (a.op.seat ?? 0.51) + 1.06 : 1.86) * sc, bot = top - 0.48 * sc, w = 0.27 * sc, pts = []; // Dana's ponytail-and-hair head is ~0.5 m wide on the card (review, Dec 30) // scaled cards (kids) have scaled heads
+-    for (const sx of [-w, w]) for (const y of [bot, top]) pts.push(project(a.x + right.x * sx, a.y + y, a.z + right.z * sx));
++    if (a.rx || a.rz) { const o3 = new THREE.Object3D(); o3.position.set(a.x, a.y, a.z); o3.rotation.set(a.rx || 0, Math.atan2(camera.position.x - a.x, camera.position.z - a.z), a.rz || 0); o3.updateMatrixWorld(true); // tilted card: head box through the card's own transform
++      for (const sx of [-w, w]) for (const y of [bot, top]) { const v = new THREE.Vector3(sx, y, 0).applyMatrix4(o3.matrixWorld); pts.push(project(v.x, v.y, v.z)); } }
++    else for (const sx of [-w, w]) for (const y of [bot, top]) pts.push(project(a.x + right.x * sx, a.y + y, a.z + right.z * sx));
+     const fx0 = Math.max(0, Math.min(...pts.map((q) => q.x))), fx1 = Math.min(W - 1, Math.max(...pts.map((q) => q.x))), fy0 = Math.max(0, Math.min(...pts.map((q) => q.y))), fy1 = Math.min(H - 1, Math.max(...pts.map((q) => q.y)));
+     let n = 0, on = 0; for (let y = fy0; y < fy1; y += 4) for (let x = fx0; x < fx1; x += 4) { n++; if (al(x, y) > 60) on++; }
+     if (n && on / n > 0.02) bad.push('face-covered:' + a.id + Math.round(on / n * 100) + '%');

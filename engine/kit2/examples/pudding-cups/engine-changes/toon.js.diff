@@ -1,0 +1,30 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/lib/toon.js	2026-12-30 01:42:07.161190118 -0600
++++ web/lib/toon.js	2026-12-30 04:26:45.593315842 -0600
+@@ -1323,7 +1323,9 @@
+     const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+     const legW = 5.8 * u, footW = 7.5 * u;
+     p.rot = null;
+-    if (mode === "sit") {
++    if (mode === "sit" && opts.kneesUp) {
++        /* knees drawn later, in front of the torso (very low seat: Dec 31, pudding-cups) */
++    } else if (mode === "sit") {
+         for (const side of [
+             -1,
+             1
+@@ -1872,6 +1874,16 @@
+         }
+         p.inkRing(tp, ow, thick);
+     }
++    // knees-up sitting (Dec 31, pudding-cups): seat far lower than the legs are long, so the knees rise above the hips, in front of the torso
++    if (mode === "sit" && opts.kneesUp) {
++        const L = Bd.legs * HH, kneeY = Math.min(hipY - 6 * u, sole - 0.74 * L);
++        for (const side of [-1, 1]){
++            const h = [300 + side * 16 * u, hipY], k = [300 + side * 27 * u, kneeY], f = [300 + side * 34 * u, sole - 8 * u];
++            p.stroke([k, f], legW + 3, INK); p.stroke([k, f], legW, legCol);
++            footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
++            p.ell(k[0], k[1] + 4 * u, 13 * u, 15 * u, o.pants, 2.2 * u); // knee (thigh foreshortened toward the camera); the shin hangs from it to the foot
++        }
++    }
+     const drawFrontArms = ()=>{ for (const a of arms)if (a.front) {
+         drawArm(a);
+         if (a === arms[0] && arms.length > 1) continue;

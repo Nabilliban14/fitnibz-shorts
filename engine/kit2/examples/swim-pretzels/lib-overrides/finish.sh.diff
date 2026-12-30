@@ -1,0 +1,11 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/tools/finish.sh	2026-12-28 12:33:09.954275111 -0600
++++ tools/finish.sh	2026-12-30 03:43:48.106664024 -0600
+@@ -3,7 +3,7 @@
+ set -e
+ N=$1; MASCOT=$2; OUT=$3
+ export TOTAL_FRAMES=$((N + 54))
+-python3 tools/endcard.py $((N - 1)) $MASCOT
++[ -f frames/f$((N + 53)).jpg ] || python3 tools/endcard.py $((N - 1)) $MASCOT
+ python3 tools/cues.py
+ python3 tools/music_lib.py "$(cat work/music.json)"
+ python3 tools/mix.py

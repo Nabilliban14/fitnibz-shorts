@@ -1,0 +1,16 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/tools/endcard.py	2026-12-28 12:33:09.954275111 -0600
++++ tools/endcard.py	2026-12-30 04:59:36.358175481 -0600
+@@ -27,10 +27,11 @@
+     im = base.copy()
+     wipe = ss(i / 9)
+     mask = Image.new('L', (W, H), 0); md = ImageDraw.Draw(mask)
+-    R = wipe * 1320; md.ellipse((W / 2 - R, H * 0.45 - R, W / 2 + R, H * 0.45 + R), fill=235)
++    R = 320 + wipe * 1000; md.ellipse((W / 2 - R, H * 0.45 - R, W / 2 + R, H * 0.45 + R), fill=int(235 * min(1, (i + 1) / 3)))  # taco-truck: starts large + soft (no black blob)
++    mask = mask.filter(ImageFilter.GaussianBlur(28))
+     im.paste(Image.new('RGB', (W, H), TEAL), (0, 0), mask)
+     d = ImageDraw.Draw(im)
+-    k = back((i - 3) / 11)
++    k = back((i - 1) / 10)
+     if k > 0.01:
+         r = 330 * k; d.ellipse((W / 2 - r, 780 - r, W / 2 + r, 780 + r), fill=CREAM, outline=PLUM, width=10)
+     if k > 0.01:

@@ -1,0 +1,12 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/tools/endcard.py	2026-12-28 12:33:09.954275111 -0600
++++ tools/endcard.py	2026-12-30 05:29:08.199076716 -0600
+@@ -27,7 +27,8 @@
+     im = base.copy()
+     wipe = ss(i / 9)
+     mask = Image.new('L', (W, H), 0); md = ImageDraw.Draw(mask)
+-    R = wipe * 1320; md.ellipse((W / 2 - R, H * 0.45 - R, W / 2 + R, H * 0.45 + R), fill=235)
++    R = 380 + wipe * 940; md.ellipse((W / 2 - R, H * 0.45 - R, W / 2 + R, H * 0.45 + R), fill=int(235 * ss(i / 5))) # starts large and fades in (no tiny hard disc)
++    from PIL import ImageFilter; mask = mask.filter(ImageFilter.GaussianBlur(60 * (1 - wipe) + 4))
+     im.paste(Image.new('RGB', (W, H), TEAL), (0, 0), mask)
+     d = ImageDraw.Draw(im)
+     k = back((i - 3) / 11)

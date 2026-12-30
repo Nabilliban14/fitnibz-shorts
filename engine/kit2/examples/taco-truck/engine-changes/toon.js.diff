@@ -1,0 +1,69 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/lib/toon.js	2026-12-30 01:42:07.161190118 -0600
++++ web/lib/toon.js	2026-12-30 04:59:41.246148712 -0600
+@@ -1133,6 +1133,19 @@
+             ];
+             p.poly(tuft, col, ow * 0.8);
+         }
++    } else if (o.hat === "bandana") { // red bandana tied over short hair (Dec 31, taco-truck): hair shows below the band, knot tails at one side
++        const arcAt = (k, sc)=>{ const cut = crown + k * HH, keep = (x, y)=>y < cut, n = hp.length;
++            const st = Math.max(0, hp.findIndex(([x, y], i)=>keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
++            return [...hp.slice(st), ...hp.slice(0, st)].filter(([x, y])=>keep(x, y)).map(([x, y])=>[cx + (x - cx) * sc, hc + (y - hc) * sc]); };
++        const hair = arcAt(0.42, 1.03); if (hair.length >= 3) { p.shadedFill(hair, o.hair || "#1a1414", mul(o.hair || "#1a1414", SH_FELT), light, H.a, 0.35); p.poly(hair, null, ow); }
++        const col = o.hatCol || "#d6332f", bnd = arcAt(0.33, 1.06);
++        if (bnd.length >= 3) { const [x0, y0] = bnd[bnd.length - 1], [x1, y1] = bnd[0]; for (let i = 1; i < 6; i++) bnd.push([x0 + (x1 - x0) * i / 6, y0 + (y1 - y0) * i / 6 + 3 * u * Math.sin(i / 6 * Math.PI)]);
++            p.shadedFill(bnd, col, mul(col, SH_FELT), light, H.a, 0.35);
++            p.clip(bnd, ()=>{ for (let r = 0; r < 4; r++) for (let c = -5; c <= 5; c++) { const q = R([[cx + c * 0.11 * W + (r % 2) * 0.055 * W, crown + (0.05 + 0.08 * r) * HH]])[0]; p.ell(q[0], q[1], 2.6 * u, 2.2 * u, "#fff4ea", 0); } });
++            p.poly(bnd, null, ow); }
++        const s = side ? -1 : -(Math.sign(facing) || 1), kx = cx + s * 0.5 * W, ky = crown + 0.27 * HH;
++        for (const [dx, dy] of [[s * 16, 10], [s * 13, 22]]) p.poly(R([[kx, ky - 3 * u], [kx + dx * u, ky + (dy - 6) * u], [kx + (dx - s * 4) * u, ky + dy * u], [kx - s * 2 * u, ky + 4 * u]]), col, ow * 0.7);
++        { const q = R([[kx, ky]])[0]; p.ell(q[0], q[1], 5 * u, 5 * u, shade(col, 0.85), ow * 0.7); }
+     } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "pony") {
+         const cut = crown + (o.hat === "cap" ? 0.3 : o.hat === "pony" ? 0.31 : 0.42) * HH;
+         const keep = (x, y)=>y < cut || side && o.hat !== "cap" && x < cx - 6 * u && y < hc + 0.42 * H.b;
+@@ -1757,6 +1770,12 @@
+                     torsoBot - 0.32 * HH
+                 ]
+             ], o.sash, 0.13 * HH, 1.8 * u);
++            if (o.apron) { const L = torsoBot - chin, ac = o.apron === true ? "#fbfaf6" : o.apron, w0 = 0.5 * T.a, w1 = 0.98 * T.a, y0 = chin + 0.3 * L, yb = torsoBot + 0.5 * HH; // white bib apron (Dec 31, taco-truck)
++                p.stroke([[tcx - w0 + 3 * u, y0], [tcx - 8 * u, chin + 0.02 * HH]], 2.6 * u, "#d8d4ca"); p.stroke([[tcx + w0 - 3 * u, y0], [tcx + 8 * u, chin + 0.02 * HH]], 2.6 * u, "#d8d4ca");
++                p.poly([[tcx - w0, y0], [tcx + w0, y0], [tcx + w0, chin + 0.62 * L], [tcx + w1, torsoBot - 0.05 * L], [tcx + w1 * 1.05, yb], [tcx - w1 * 1.05, yb], [tcx - w1, torsoBot - 0.05 * L], [tcx - w0, chin + 0.62 * L]], ac, 1.8 * u);
++                p.band([[tcx - w1, torsoBot - 0.08 * L], [tcx + w1, torsoBot - 0.08 * L]], "#e6e1d6", 0.035 * HH, 0);
++                p.poly([[tcx - 0.42 * w1, torsoBot + 0.08 * HH], [tcx + 0.42 * w1, torsoBot + 0.08 * HH], [tcx + 0.42 * w1, torsoBot + 0.24 * HH], [tcx - 0.42 * w1, torsoBot + 0.24 * HH]], "#f1eee6", 1.4 * u);
++                p.stroke([[tcx, torsoBot + 0.08 * HH], [tcx, torsoBot + 0.24 * HH]], 1.2 * u, "#cfcabd"); }
+             if (o.vest) { const L = torsoBot - chin;
+                 for (const sd of [-1, 1]) { p.poly([[tcx + sd * 17 * u, chin - 0.06 * HH], [tcx + sd * 1.6 * T.a, chin - 0.06 * HH], [tcx + sd * 1.6 * T.a, torsoBot + 0.1 * HH], [tcx + sd * 21 * u, torsoBot + 0.1 * HH]], o.vest, 1.8 * u);
+                     for (const k of [0.42, 0.7]) p.band([[tcx + sd * 19 * u, chin + k * L], [tcx + sd * 1.6 * T.a, chin + k * L]], "#e9eef3", 0.06 * HH, 1.2 * u); }
+@@ -2137,6 +2156,33 @@
+                 for (const [a2, b2] of [[-5, -4], [4, -7], [6, 3], [-2, 5], [0, -1]]) p.ell(c[0] + a2 * u, c[1] + b2 * u, 2.2 * u, 1.8 * u, prop === "qcookie" ? "#f4ecd8" : "#4a2a18", 0);
+             }
+             p.dot(hx, hy, 5.5 * u);
++        } else if (prop === "taco" || prop === "burrito" || prop === "spat") { // Dec 31, taco-truck: small soft taco / big wrapped burrito (opts.barLeft 0..1, bitten end up) / griddle spatula
++            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
++            const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
++            const left = opts.barLeft ?? 1;
++            if (prop === "taco") {
++                const L = 10 + 46 * left, top = -2 - L, n = 14, shell = [];
++                for (let i = 0; i <= n; i++) { const t = i / n, y = -2 - L * t, full = (y + 2) / -56; shell.push([-7 + 21 * Math.sqrt(Math.max(0, Math.sin(Math.PI * Math.min(1, full * 56 / 56))) ), y]); }
++                const out = [[-8, -2], ...shell.map(([x, y]) => [x, y]), [-8, top]];
++                Q(out, "#f2deb0", 2 * u);
++                for (let i = 0; i < 6; i++) { const y = -6 - i * (L - 6) / 6; if (y < top + 3) break; Q([[-8, y + 2], [-13, y - 2], [-10, y - 6], [-7, y - 6]], i % 2 ? "#6fbf4a" : "#8a5530", 1.2 * u); }
++                for (let i = 0; i < 4; i++) { const y = -10 - i * 12; if (y < top + 4) break; const c = R(-11, y); p.ell(c[0], c[1], 2.6 * u, 2.2 * u, "#d6332f", 0); }
++                if (left < 0.99) { const c = R(-1, top + 1); p.ell(c[0], c[1], 7 * u, 3 * u, "#8a5530", 1.4 * u); }
++                for (const k of [0.35, 0.7]) { const y = -2 - L * k; if (y > top + 3) Q([[2, y], [8, y - 1]], null, 1 * u); }
++            } else if (prop === "burrito") {
++                const L = 18 + 62 * left, top = -L, w = 13, O = -8; // body shifted up 8 so the hand grips just under the paper
++                Q([[-w, 2], [w, 2], [w, top + 6], [w - 4, top], [-w + 4, top], [-w, top + 6]], "#f0d9a4", 2.2 * u);
++                for (const k of [0.45, 0.75]) { const y = 2 + (top - 2) * k; p.stroke([R(-w + 3, y), R(w - 3, y - 6)], 1.2 * u, "#c9a466"); }
++                if (left < 0.99) { const c = R(0, top + 2); p.ell(c[0], c[1], (w - 2) * u, 5 * u, "#f6f1e4", 1.4 * u); for (const [a2, b2, cl] of [[-6, 0, "#8a5530"], [3, -1, "#8a5530"], [8, 1, "#3a2a22"], [-1, 2, "#6fbf4a"], [-10, 1, "#d6332f"]]) { const q = R(a2, top + 2 + b2); p.ell(q[0], q[1], 2.8 * u, 1.8 * u, cl, 0); } }
++                Q([[-w - 1.5, -5], [w + 1.5, -5], [w + 1.5, -30], [0, -36], [-w - 1.5, -28]], "#ffffff", 2 * u);
++                p.stroke([R(-w, -20), R(w - 2, -24)], 1 * u, "#d0cec8");
++            } else {
++                Q([[-2.5, 10], [2.5, 10], [2.5, -26], [-2.5, -26]], "#3a2a22", 1.6 * u);
++                Q([[-1.5, -26], [1.5, -26], [1.5, -34], [-1.5, -34]], "#9aa0a8", 1.2 * u);
++                Q([[-12, -34], [12, -34], [13, -56], [-13, -56]], "#c9ccd2", 1.8 * u);
++                for (const k of [-6, 0, 6]) p.stroke([R(k, -38), R(k, -52)], 1 * u, "#8a9098");
++            }
++            p.dot(hx, hy, 5.5 * u);
+         } else if (prop === "ricec") { // plain rice cake (Dec 30, eat-a-ton): puffed disc held at its lower edge; opts.bites = bite notches taken from the top
+             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+             const nb = opts.bites || 0, pts = [];

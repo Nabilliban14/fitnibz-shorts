@@ -1,0 +1,50 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/lib/toon.js	2026-12-30 01:42:07.161190118 -0600
++++ web/lib/toon.js	2026-12-30 07:14:08.676679303 -0600
+@@ -837,7 +837,7 @@
+         mx + s * (stout ? 19 : 15) * u,
+         cy + (stout ? 10.5 : 15) * u
+     ], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
+-    if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
++    if (expr === "nervous") p.ell(cx + 43 * u * (Math.sign(facing) || 1), cy + 8 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u); // sweat drop on the temple, under a hat brim (palmini)
+ };
+ const faceSide = (p, hx, hy, W, expr, lid, brim, skin, moustache, stout = false)=>{
+     const u = W / 100, F = FACE[expr], ex = hx + 27 * u, ey = hy;
+@@ -1318,7 +1318,7 @@
+     const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
+     const brY = -(opts.breath || 0) * 0.006 * tall; // idle breathing (main.js idle layer): chest rises a few px, feet stay planted
+     const torsoBot = mode === "sit" ? sole - (opts.seat ? opts.seat / 0.00216 : 0.2 * HH) + brY * 0.6 : sole - Bd.legs * HH + bob + brY;
+-    const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
++    const chin = torsoBot - Bd.torso * HH, hc = chin - H.b + (opts.nod || 0) * u, crown = hc - H.b, hipY = torsoBot - 0.12 * HH; // opts.nod: head dips n u (a nod; palmini)
+     const thick = thickAngle(light), ow = 5 * u;
+     const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+     const legW = 5.8 * u, footW = 7.5 * u;
+@@ -1871,6 +1871,15 @@
+             ], o.sash, 1.6 * u);
+         }
+         p.inkRing(tp, ow, thick);
++        if (o.apron) { // shop apron (palmini, Dec 31): neck strap, bib over the chest widening to the waist, skirt to above the knees, waist tie, grease smudges
++            const L = torsoBot - chin, ax = tcx + 2 * u * facing, bw = 0.42 * T.a, ww = 0.86 * T.a, sw = 0.9 * T.a, yb = chin + 0.22 * L, yw = torsoBot - 0.12 * HH, yk = torsoBot + (mode === 'sit' ? 0.12 : 0.5) * HH;
++            p.stroke([[ax - bw + 3 * u, yb], [ax - 13 * u, chin - 0.03 * HH]], 2.6 * u, shade(o.apron, 0.7)); p.stroke([[ax + bw - 3 * u, yb], [ax + 13 * u, chin - 0.03 * HH]], 2.6 * u, shade(o.apron, 0.7));
++            const ap = [[ax - bw, yb], [ax + bw, yb], [ax + ww, yw], [ax + sw, yk], [ax - sw, yk], [ax - ww, yw]];
++            p.gradFill(ap, o.apron, mul(o.apron, SH_CLOTH), light); p.poly(ap, null, 1.8 * u);
++            p.band([[ax - ww, yw], [ax + ww, yw]], shade(o.apron, 0.72), 2.2 * u, 1.0 * u);
++            p.stroke([[ax - 0.38 * T.a, yw + 0.12 * HH], [ax + 0.38 * T.a, yw + 0.12 * HH]], 1.4 * u, shade(o.apron, 0.7));
++            for (const [dx, dy, r] of [[-0.3, 0.12, 5], [0.35, 0.42, 4], [-0.12, 0.7, 5], [0.28, 0.85, 4]]) p.ell(ax + dx * sw, yb + dy * (yk - yb), r * u, r * 0.6 * u, o.smudge || '#6a6e78', 0);
++        }
+     }
+     const drawFrontArms = ()=>{ for (const a of arms)if (a.front) {
+         drawArm(a);
+@@ -2391,6 +2400,13 @@
+     }
+     if (o.stubble) { const bx = 300 + 6 * u * facing, by = hc + 30 * u; // scruffy stubble along the jaw (drawn under the mouth)
+         for (let i = 0; i < 26; i++) { const a = Math.PI * (0.08 + 0.84 * ((i * 0.618) % 1)), r = 0.8 + 0.2 * ((i * 0.37) % 1); p.dot(bx + Math.cos(a) * 34 * u * r, by - 6 * u + Math.sin(a) * 20 * u * r, 1.3 * u, o.stubble); } }
++    if (o.sbeard) { // short full beard along the jaw (palmini, Dec 31); the mouth is drawn on top
++        const bx = 300 + 6 * u * facing, by = hc + 22 * u, bp = [];
++        for (let i = 0; i <= 20; i++) { const a = Math.PI * (-0.06 + 1.12 * i / 20), r = 1 + 0.05 * Math.sin(i * 2.3); bp.push([bx + Math.cos(a) * 41 * u * r, by + Math.sin(a) * 27 * u * r]); }
++        bp.push([bx - 30 * u, by - 4 * u], [bx - 14 * u, by + 2 * u], [bx + 14 * u, by + 2 * u], [bx + 30 * u, by - 4 * u]);
++        p.shadedFill(bp, o.sbeard, mul(o.sbeard, SH_FELT), light, H.a, 0.35); p.poly(bp, null, ow * 0.7);
++        p.ell(bx, by + 4 * u, 13 * u, 6 * u, skin, 0);
++    }
+     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+     if (o.wreath || o.diadem) { // laurel wreath / gold diadem around the hairline (Dec 23)
+         let x0 = 1e9, x1 = -1e9, y0 = 1e9; for (const [x, y] of hp) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); }

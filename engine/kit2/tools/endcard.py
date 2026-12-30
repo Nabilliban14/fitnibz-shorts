@@ -25,9 +25,10 @@ def star(d, cx, cy, r, col):
     d.polygon([(cx, cy - r), (cx + w, cy - w), (cx + r, cy), (cx + w, cy + w), (cx, cy + r), (cx - w, cy + w), (cx - r, cy), (cx - w, cy - w)], fill=col, outline=PLUM, width=5)
 for i in range(N):
     im = base.copy()
-    wipe = ss(i / 9)
+    wipe = ss(i / 8)  # palmini: the iris starts large and soft (no dark dot) and overshoots the corners
     mask = Image.new('L', (W, H), 0); md = ImageDraw.Draw(mask)
-    R = wipe * 1320; md.ellipse((W / 2 - R, H * 0.45 - R, W / 2 + R, H * 0.45 + R), fill=235)
+    R = 240 + wipe * 1380; md.ellipse((W / 2 - R, H * 0.45 - R, W / 2 + R, H * 0.45 + R), fill=int(235 * ss((i + 1) / 4)))
+    mask = mask.filter(ImageFilter.GaussianBlur(40 * (1 - wipe) + 2))
     im.paste(Image.new('RGB', (W, H), TEAL), (0, 0), mask)
     d = ImageDraw.Draw(im)
     k = back((i - 3) / 11)
