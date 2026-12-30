@@ -1997,6 +1997,9 @@ export const bodyFront = (p, o, opts)=>{
             p.poly(rrect(hx - 13 * u, hy - 44 * u, hx + 13 * u, hy + 4 * u, 4 * u), "#2c2f38", 2.4 * u);
             p.dot(hx - 6 * u, hy - 36 * u, 2.6 * u, "#555b66");
             p.dot(hx, hy, 5.5 * u);
+            if (opts.grip) { // Dec 30: fingers wrapped round the phone's right edge + thumb on the left edge
+                for (const dy of [-30, -22, -14]) p.ell(hx + 13 * u, hy + dy * u, 4.2 * u, 3.4 * u, skin, 1.6 * u);
+                p.ell(hx - 13 * u, hy - 12 * u, 3.6 * u, 6.5 * u, skin, 1.6 * u); }
         } else if (prop === "remote") { // TV remote (Dec 29): long dark body held at its lower end, red power button + coloured keys; tilts with propAng; opts.press 0..1 = thumb on the big key, which lights up
             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
             p.poly([R(-7, 12), R(7, 12), R(8, -46), R(-8, -46)], "#2b2e36", 2.2 * u);
@@ -2142,6 +2145,11 @@ export const bodyFront = (p, o, opts)=>{
                 pts.push(R(2 + 21 * k * Math.cos(t), -20 + 18 * k * Math.sin(t))); }
             p.poly(pts, "#f3e3c3", 2 * u);
             for (const [a2, b2] of [[-8, -18], [6, -24], [10, -14], [-3, -10], [-10, -26], [2, -20], [12, -22]]) { if (nb && b2 < -26 + 4 * nb) continue; const c = R(a2 + 2, b2); p.ell(c[0], c[1], 1.8 * u, 1.4 * u, "#d9b98a", 0); }
+            p.dot(hx, hy, 5.5 * u);
+        } else if (prop === "dchip") { // nacho tortilla chip (Dec 30): orange triangle with dusting, held at its lower edge; tilts with propAng
+            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+            p.poly([R(-10, -2), R(12, -4), R(2, -24)], "#f08a2c", 1.8 * u);
+            for (const [a, b] of [[-2, -9], [4, -13], [1, -6], [6, -7]]) { const c = R(a, b); p.dot(c[0], c[1], 1.3 * u, "#c0392b"); }
             p.dot(hx, hy, 5.5 * u);
         } else if (prop === "chip1") {
             p.ell(hx + 2 * u, hy - 12 * u, 9 * u, 7 * u, "#f2c14e", 1.8 * u);
@@ -2393,6 +2401,13 @@ export const bodyFront = (p, o, opts)=>{
             const back = pts.map(([x, y]) => [x, y + 7 * u]).reverse(); const mid = pts[6];
             p.poly([...pts.slice(0, 6), [mid[0] - 9 * u, mid[1]], [mid[0], mid[1] - 18 * u], [mid[0] + 9 * u, mid[1]], ...pts.slice(7), ...back], '#e8b730', 1.6 * u);
             p.ell(mid[0], mid[1] - 4 * u, 4 * u, 4 * u, '#4f8fd6', 1.2 * u); }
+    }
+    if (o.headset) { // gaming headset (Dec 30, twelve-chips): band over the crown, ear cups, mic boom on the left
+        const cx = 300 + 4 * u * facing, band = [];
+        for (let i = 0; i <= 16; i++) { const a = Math.PI * (1 + i / 16); band.push([cx + Math.cos(a) * H.a * 1.04, hc - 6 * u + Math.sin(a) * H.b * 1.08]); }
+        p.stroke(band, 9 * u, INK); p.stroke(band, 5.5 * u, '#2b2e36');
+        for (const sd of [-1, 1]) { p.ell(cx + sd * H.a * 1.02, hc + 2 * u, 12 * u, 17 * u, o.headset, 2.6 * u); p.ell(cx + sd * H.a * 1.02, hc + 2 * u, 5 * u, 9 * u, '#2b2e36', 0); }
+        p.stroke([[cx - H.a * 1.02, hc + 12 * u], [cx - H.a * 0.62, hc + H.b * 0.78]], 3.2 * u, '#2b2e36'); p.dot(cx - H.a * 0.6, hc + H.b * 0.8, 4 * u, o.headset);
     }
     if (o.glasses) for (const sd of [
         -1,
