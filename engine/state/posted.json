@@ -2938,7 +2938,7 @@
   "date": "2026-12-31",
   "type": "B",
   "file": "videos/2026-12-31_0900_pudding-cups.mp4",
-  "status": "drafted; awaiting Nabil's approval",
+  "status": "approved (\"post all\", Dec 30) and scheduled",
   "accounts": "TikTok + Instagram"
  },
  {
@@ -2963,8 +2963,9 @@
   "date": "2026-12-31",
   "type": "B",
   "file": "videos/2026-12-31_1200_taco-truck.mp4",
-  "status": "drafted; awaiting Nabil's approval",
-  "accounts": "TikTok + Instagram + YouTube"
+  "status": "approved (\"post all\", Dec 30) and scheduled",
+  "accounts": "TikTok + Instagram + YouTube",
+  "youtube_id": "kpQRd0Ir5DQ"
  },
  {
   "slot": "17:00",
@@ -2989,8 +2990,9 @@
   "date": "2026-12-31",
   "type": "B",
   "file": "videos/2026-12-31_1700_swim-pretzels.mp4",
-  "status": "drafted; awaiting Nabil's approval",
-  "accounts": "TikTok + Instagram + YouTube"
+  "status": "approved (\"post all\", Dec 30) and scheduled",
+  "accounts": "TikTok + Instagram + YouTube",
+  "youtube_id": "kwP_kqCHodA"
  },
  {
   "slot": "19:00",
@@ -3016,9 +3018,10 @@
   "date": "2026-12-31",
   "type": "B",
   "file": "videos/2026-12-31_1900_bagel-thin.mp4",
-  "status": "drafted; awaiting Nabil's approval",
+  "status": "approved (\"post all\", Dec 30) and scheduled",
   "x": "7 PM X post (5 vidIQ credits)",
-  "accounts": "TikTok + Instagram + YouTube + X"
+  "accounts": "TikTok + Instagram + YouTube + X",
+  "youtube_id": "MVLMw5C9f8s"
  },
  {
   "slot": "22:00",
@@ -3045,7 +3048,7 @@
   "date": "2026-12-31",
   "type": "B",
   "file": "videos/2026-12-31_2200_palmini.mp4",
-  "status": "drafted; awaiting Nabil's approval",
+  "status": "approved (\"post all\", Dec 30) and scheduled",
   "accounts": "TikTok + Instagram"
  }
 ]
