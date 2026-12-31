@@ -1,0 +1,339 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/lib/toon.js	2026-12-30 13:33:14.495642364 -0600
++++ web/lib/toon.js	2026-12-31 02:02:31.508170378 -0600
+@@ -911,7 +911,7 @@
+         const arc = [...hp.slice(start), ...hp.slice(0, start)].filter(keep).map(([x, y]) => [cx + (x - cx) * 1.03, hc + (y - hc) * 1.03]); if (arc.length < 3) return;
+         const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0]; for (let i = 1; i < 9; i++) arc.push([x0 + (x1 - x0) * i / 9, y0 + (y1 - y0) * i / 9 + (i % 2 ? jag * u : 0)]);
+         p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(arc, null, ow); };
+-    if (st === 'bangs' || st === 'bob') fringe(hc - (side ? 0.42 : 0.34) * H.b, side ? 3 : 5); // front fringe stops above the eyes (Dec 31: at 0.02 it hid them)
++    if (st === 'bangs' || st === 'bob') fringe(hc - (side ? 0.42 : 0.34) * H.b, side ? 3 : 5); // front fringe stops above the eyes (Dec 31)
+     else if (st === 'curly' || st === 'afro') { for (let i = 0; i <= 8; i++) { const t = side ? Math.PI * (0.75 + 0.75 * i / 8) : Math.PI * (1.08 + 0.84 * i / 8); p.ell(cx + Math.cos(t) * 0.86 * H.a, hc - 0.1 * H.b + Math.sin(t) * 0.78 * H.b, 9 * u, 8 * u, col, ow * 0.6); } }
+     else if (st === 'spiky' || st === 'mohawk') { const a0 = st === 'mohawk' ? 1.38 : 1.1, a1 = st === 'mohawk' ? 1.62 : 1.9, nS = st === 'mohawk' ? 4 : 7, L = st === 'mohawk' ? 1.42 : 1.22;
+         for (let i = 0; i < nS; i++) { const t = Math.PI * (a0 + (a1 - a0) * (i + 0.5) / nS), dt = Math.PI * (a1 - a0) / nS * 0.6, cy = hc - 0.08 * H.b;
+@@ -1133,19 +1133,6 @@
+             ];
+             p.poly(tuft, col, ow * 0.8);
+         }
+-    } else if (o.hat === "bandana") { // red bandana tied over short hair (Dec 31, taco-truck): hair shows below the band, knot tails at one side
+-        const arcAt = (k, sc)=>{ const cut = crown + k * HH, keep = (x, y)=>y < cut, n = hp.length;
+-            const st = Math.max(0, hp.findIndex(([x, y], i)=>keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
+-            return [...hp.slice(st), ...hp.slice(0, st)].filter(([x, y])=>keep(x, y)).map(([x, y])=>[cx + (x - cx) * sc, hc + (y - hc) * sc]); };
+-        const hair = arcAt(0.42, 1.03); if (hair.length >= 3) { p.shadedFill(hair, o.hair || "#1a1414", mul(o.hair || "#1a1414", SH_FELT), light, H.a, 0.35); p.poly(hair, null, ow); }
+-        const col = o.hatCol || "#d6332f", bnd = arcAt(0.33, 1.06);
+-        if (bnd.length >= 3) { const [x0, y0] = bnd[bnd.length - 1], [x1, y1] = bnd[0]; for (let i = 1; i < 6; i++) bnd.push([x0 + (x1 - x0) * i / 6, y0 + (y1 - y0) * i / 6 + 3 * u * Math.sin(i / 6 * Math.PI)]);
+-            p.shadedFill(bnd, col, mul(col, SH_FELT), light, H.a, 0.35);
+-            p.clip(bnd, ()=>{ for (let r = 0; r < 4; r++) for (let c = -5; c <= 5; c++) { const q = R([[cx + c * 0.11 * W + (r % 2) * 0.055 * W, crown + (0.05 + 0.08 * r) * HH]])[0]; p.ell(q[0], q[1], 2.6 * u, 2.2 * u, "#fff4ea", 0); } });
+-            p.poly(bnd, null, ow); }
+-        const s = side ? -1 : -(Math.sign(facing) || 1), kx = cx + s * 0.5 * W, ky = crown + 0.27 * HH;
+-        for (const [dx, dy] of [[s * 16, 10], [s * 13, 22]]) p.poly(R([[kx, ky - 3 * u], [kx + dx * u, ky + (dy - 6) * u], [kx + (dx - s * 4) * u, ky + dy * u], [kx - s * 2 * u, ky + 4 * u]]), col, ow * 0.7);
+-        { const q = R([[kx, ky]])[0]; p.ell(q[0], q[1], 5 * u, 5 * u, shade(col, 0.85), ow * 0.7); }
+     } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "pony") {
+         const cut = crown + (o.hat === "cap" ? 0.3 : o.hat === "pony" ? 0.31 : 0.42) * HH;
+         const keep = (x, y)=>y < cut || side && o.hat !== "cap" && x < cx - 6 * u && y < hc + 0.42 * H.b;
+@@ -1194,17 +1181,6 @@
+                 ],
+                 [
+                     cx + 40 * u,
+-    } else if (o.hat === "helmet") { // hockey helmet (bagel-thin): hard dome to the brow, dark brow band, vents, ear guards
+-        const yb = crown + 0.36 * HH, ht = 0.5 * HH, wb = 0.55 * W, col = o.hatCol || "#1f2d5a";
+-        const dome = []; for (let i = 0; i <= 16; i++) { const t = Math.PI * i / 16; dome.push([cx - wb * Math.cos(t), yb - 0.06 * HH - ht * Math.pow(Math.sin(t), 0.7)]); }
+-        const body = R([...sag(yb, wb).reverse(), ...dome]);
+-        p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.5);
+-        p.clip(body, ()=>{ p.band(R([[cx - wb - 8 * u, yb - 0.05 * HH], [cx + wb + 8 * u, yb - 0.05 * HH]]), "#15171c", 0.09 * HH, 0);
+-            for (const k of [-0.3, 0, 0.3]) { const v = R([[cx + k * W, yb - 0.4 * HH]])[0]; p.ell(v[0], v[1], 6 * u, 2.6 * u, "#15171c", 0); }
+-            p.band(R([[cx, yb - 0.1 * HH], [cx, yb - 0.6 * HH]]), o.hatCol2 || "#f2c14e", 5 * u, 0); });
+-        p.poly(body, null, ow);
+-        if (!side) for (const sd of [-1, 1]) { const e = R([[cx + sd * (wb - 2 * u), yb + 0.05 * HH]])[0]; p.ell(e[0], e[1], 9 * u, 15 * u, col, ow * 0.7); }
+-        else { const e = R([[cx - 4 * u, yb + 0.05 * HH]])[0]; p.ell(e[0], e[1], 10 * u, 15 * u, col, ow * 0.7); }
+                     cut + 6 * u
+                 ]
+             ]), shade(col, 0.8), ow);
+@@ -1218,13 +1194,6 @@
+                 p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
+             }
+         }
+-    } else if (o.hat === "swimcap") { // silicone swim cap (Dec 31, swim-pretzels): smooth dome to the brow, shine
+-        const yb = crown + 0.36 * HH, ht = 0.46 * HH, wb = 0.53 * W, col = o.hatCol || "#e8483f";
+-        const dome = []; for (let i = 0; i <= 16; i++) { const t = Math.PI * i / 16; dome.push([cx - wb * Math.cos(t), yb - 0.04 * HH - ht * Math.pow(Math.sin(t), 0.7)]); }
+-        const body = R([...sag(yb, wb).reverse(), ...dome]);
+-        p.shadedFill(body, col, mul(col, SH_FELT), light, wb, 0.4);
+-        p.poly(body, null, ow);
+-        const [sx0, sy0] = R([[cx - 0.22 * W, yb - 0.32 * HH]])[0]; p.ell(sx0, sy0, 9 * u, 4.5 * u, "rgba(255,255,255,0.55)", 0, 0, 360, -30);
+     } else if (o.hat === "beanie") { // knit beanie (Dec 25): dome down to the brow, folded cuff, ribs, pompom
+         const yb = crown + 0.34 * HH, ht = 0.5 * HH, wb = 0.53 * W, col = o.hatCol || "#3b3f52";
+         const dome = []; for (let i = 0; i <= 16; i++) { const t = Math.PI * i / 16; dome.push([cx - wb * Math.cos(t), yb - 0.08 * HH - ht * Math.pow(Math.sin(t), 0.8)]); }
+@@ -1314,7 +1283,6 @@
+         legs: 1.32,
+         tw: 0.92
+     },
+-    lanky: { a: 112, torso: 1.15, legs: 1.6, tw: 0.68 }, // bagel-thin: tall and thin
+     kid: {
+         a: 112,
+         torso: 0.85,
+@@ -1322,27 +1290,6 @@
+         tw: 0.72
+     }
+ };
+-// bagel-thin (Dec 31): skate blade under a foot stroke; bagel half held upright (cut face with cream cheese toward us)
+-const skateBlade = (p, a, b, u)=>{ const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, s = ny < 0 ? -1 : 1;
+-    const o = (pt, k, e)=>[pt[0] + nx * s * k * u + dx / L * e * u, pt[1] + ny * s * k * u + dy / L * e * u];
+-    p.stroke([o(a, 4.5, -2), o(a, 7.5, -2)], 2.2 * u, INK); p.stroke([o(b, 4.5, 0), o(b, 7.5, 0)], 2.2 * u, INK);
+-    p.stroke([o(a, 8, -4), o(b, 8, 3)], 4.2 * u, INK); p.stroke([o(a, 8, -4), o(b, 8, 3)], 2.2 * u, "#d9dde3"); };
+-export const BAGEL = { bagelt: { r: 18, t: 3.5, hole: 2.6 }, bagelh: { r: 24, t: 11, hole: 5 } };
+-export const drawBagel = (p, hx, hy, u, kind, ang = 0, bites = 0)=>{
+-    const B = BAGEL[kind], r = B.r, cy0 = -(r + 2), ca = Math.cos(ang), sa = Math.sin(ang), R = (dx, dy)=>[hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+-    const notch = (t)=>{ let k = 1; for (let j = 0; j < bites; j++) { const tc = -Math.PI / 2 + (j - (bites - 1) / 2) * 0.62, d = Math.atan2(Math.sin(t - tc), Math.cos(t - tc)); if (Math.abs(d) < 0.45) k = Math.min(k, 1 - 0.3 * Math.cos(d / 0.45 * Math.PI / 2)); } return k; };
+-    const ring = (cx, cy, rx, ry, cut = true)=>{ const pts = []; for (let i = 0; i < 56; i++) { const t = i / 56 * Math.PI * 2, k = cut ? notch(t) : 1; pts.push(R(cx + rx * Math.cos(t) * (k < 1 ? 1 : 1), cy + ry * Math.sin(t) * k + (k < 1 ? ry * (1 - k) * 0.0 : 0))); } return pts; };
+-    const crust = "#c98a42", crustD = "#a86a2c", cream = "#fbf6ea";
+-    p.poly(ring(0, cy0 + B.t, r, r * 0.92), crustD, 2.2 * u);
+-    const side = []; for (let i = 0; i <= 28; i++) { const t = i / 28 * Math.PI, k = notch(t); side.push(R(r * Math.cos(t), cy0 + r * 0.92 * Math.sin(t) * k)); }
+-    for (let i = 28; i >= 0; i--) { const t = i / 28 * Math.PI, k = notch(t); side.push(R(r * Math.cos(t), cy0 + B.t + r * 0.92 * Math.sin(t) * k)); }
+-    p.poly(side, crust, 0);
+-    for (const [a2, b2] of [[-0.8, 0.5], [0.9, 0.55], [0, 0.95], [-0.45, 0.85], [0.5, 0.85]]) { const c = R(r * a2, cy0 + B.t * 0.5 + r * 0.92 * b2); p.ell(c[0], c[1], 1.3 * u, 1 * u, a2 > 0 ? "#2a1630" : "#fff6dc", 0); }
+-    p.poly(ring(0, cy0, r, r * 0.92), crust, 2.2 * u);
+-    p.poly(ring(0, cy0, r - 3.2, (r - 3.2) * 0.92), cream, 1.4 * u);
+-    const hc = R(0, cy0); if (bites < 3) p.ell(hc[0], hc[1], B.hole * u, B.hole * 0.85 * u, crustD, 1.4 * u);
+-    for (const [a2, b2, c2] of [[-0.95, -0.2, "#2a1630"], [0.93, 0.3, "#fff6dc"], [-0.6, 0.72, "#fff6dc"], [0.65, -0.72, "#2a1630"], [0.2, 0.96, "#2a1630"], [-0.3, -0.94, "#fff6dc"]]) { const t = Math.atan2(b2, a2); if (notch(t) < 0.98) continue; const c = R(r * 0.93 * a2, cy0 + r * 0.86 * b2); p.ell(c[0], c[1], 1.2 * u, 0.9 * u, c2, 0); }
+-    p.dot(hx, hy, 5.5 * u); };
+ const footStroke = (p, a, b, w, col)=>{
+     if (col !== INK) p.stroke([
+         a,
+@@ -1376,9 +1323,7 @@
+     const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+     const legW = 5.8 * u, footW = 7.5 * u;
+     p.rot = null;
+-    if (mode === "sit" && opts.kneesUp) {
+-        /* knees drawn later, in front of the torso (very low seat: Dec 31, pudding-cups) */
+-    } else if (mode === "sit") {
++    if (mode === "sit") {
+         for (const side of [
+             -1,
+             1
+@@ -1401,7 +1346,6 @@
+                 f[0] + side * 12 * u,
+                 f[1] - 5 * u
+             ], footW, footCol);
+-            if (o.skates) skateBlade(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], u);
+         }
+     } else if (mode === "fall") {
+         const legs = [
+@@ -1497,7 +1441,6 @@
+                 fx + side * 13 * u,
+                 fy + 0.5 * u
+             ], footW, footCol);
+-            if (o.skates) skateBlade(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], u);
+         }
+     }
+     const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1.0 * Math.sin(two * phase) : 0;
+@@ -1708,7 +1651,6 @@
+         p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), aw * u, ac);
+         if (o.bare && o.sleeve) { const s0 = a.pts[0], s1 = [0.7 * a.pts[0][0] + 0.3 * a.pts[1][0], 0.7 * a.pts[0][1] + 0.3 * a.pts[1][1]]; p.stroke([s0, s1], (aw + 6) * u, INK); p.stroke([s0, s1], (aw + 2) * u, o.jacket); }
+         p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u);
+-        if (o.gloves) { p.dot(a.pts[2][0], a.pts[2][1], 9.5 * u); p.dot(a.pts[2][0], a.pts[2][1], 7.2 * u, o.gloves); }
+     };
+     if (rifle) {
+         p.band([
+@@ -1813,19 +1755,8 @@
+                 [
+                     tcx + 1.3 * T.a,
+                     torsoBot - 0.32 * HH
+-            if (o.pvest) { const L = torsoBot - chin; // puffer vest over a hoodie (Dec 31, swim-pretzels)
+-                for (const sd of [-1, 1]) { const pts = [[tcx + sd * 9 * u, chin - 0.04 * HH], [tcx + sd * 1.6 * T.a, chin - 0.06 * HH], [tcx + sd * 1.6 * T.a, torsoBot + 0.1 * HH], [tcx + sd * 11 * u, torsoBot + 0.1 * HH]];
+-                    p.poly(pts, o.pvest, 1.8 * u);
+-                    for (let i = 1; i < 5; i++) { const y = chin + i * L / 5; p.stroke([[tcx + sd * 10 * u, y], [tcx + sd * 1.55 * T.a, y + 2 * u]], 1.6 * u, shade(o.pvest, 0.7)); } }
+-            }
+                 ]
+             ], o.sash, 0.13 * HH, 1.8 * u);
+-            if (o.apron) { const L = torsoBot - chin, ac = o.apron === true ? "#fbfaf6" : o.apron, w0 = 0.5 * T.a, w1 = 0.98 * T.a, y0 = chin + 0.3 * L, yb = torsoBot + 0.5 * HH; // white bib apron (Dec 31, taco-truck)
+-                p.stroke([[tcx - w0 + 3 * u, y0], [tcx - 8 * u, chin + 0.02 * HH]], 2.6 * u, "#d8d4ca"); p.stroke([[tcx + w0 - 3 * u, y0], [tcx + 8 * u, chin + 0.02 * HH]], 2.6 * u, "#d8d4ca");
+-                p.poly([[tcx - w0, y0], [tcx + w0, y0], [tcx + w0, chin + 0.62 * L], [tcx + w1, torsoBot - 0.05 * L], [tcx + w1 * 1.05, yb], [tcx - w1 * 1.05, yb], [tcx - w1, torsoBot - 0.05 * L], [tcx - w0, chin + 0.62 * L]], ac, 1.8 * u);
+-                p.band([[tcx - w1, torsoBot - 0.08 * L], [tcx + w1, torsoBot - 0.08 * L]], "#e6e1d6", 0.035 * HH, 0);
+-                p.poly([[tcx - 0.42 * w1, torsoBot + 0.08 * HH], [tcx + 0.42 * w1, torsoBot + 0.08 * HH], [tcx + 0.42 * w1, torsoBot + 0.24 * HH], [tcx - 0.42 * w1, torsoBot + 0.24 * HH]], "#f1eee6", 1.4 * u);
+-                p.stroke([[tcx, torsoBot + 0.08 * HH], [tcx, torsoBot + 0.24 * HH]], 1.2 * u, "#cfcabd"); }
+             if (o.vest) { const L = torsoBot - chin;
+                 for (const sd of [-1, 1]) { p.poly([[tcx + sd * 17 * u, chin - 0.06 * HH], [tcx + sd * 1.6 * T.a, chin - 0.06 * HH], [tcx + sd * 1.6 * T.a, torsoBot + 0.1 * HH], [tcx + sd * 21 * u, torsoBot + 0.1 * HH]], o.vest, 1.8 * u);
+                     for (const k of [0.42, 0.7]) p.band([[tcx + sd * 19 * u, chin + k * L], [tcx + sd * 1.6 * T.a, chin + k * L]], "#e9eef3", 0.06 * HH, 1.2 * u); }
+@@ -1910,19 +1841,12 @@
+                     p.poly([[vx, by], [vx + 17 * u, by - 9 * u], [vx + 17 * u, by + 9 * u]], o.bowtie, 1.8 * u);
+                     p.ell(vx, by, 4.5 * u, 4.5 * u, o.bowtie, 1.6 * u); }
+             }
+-            if (o.whistle) { const L = torsoBot - chin, bx = tcx + 4 * u, by = chin + 0.42 * L; // coach whistle on a cord (Dec 31)
+-                p.stroke([[tcx - 16 * u, chin - 0.03 * HH], [bx - 2 * u, by - 6 * u]], 1.8 * u, o.whistle); p.stroke([[tcx + 16 * u, chin - 0.03 * HH], [bx + 2 * u, by - 6 * u]], 1.8 * u, o.whistle);
+-                p.poly([[bx - 9 * u, by - 6 * u], [bx + 7 * u, by - 6 * u], [bx + 7 * u, by + 3 * u], [bx - 9 * u, by + 3 * u]], "#c9ccd2", 1.4 * u);
+-                p.ell(bx + 6 * u, by + 3 * u, 6 * u, 6 * u, "#c9ccd2", 1.4 * u); p.ell(bx + 6 * u, by + 3 * u, 2.2 * u, 2.2 * u, "#5a6070", 0); }
+-            if (o.jersey) { for (const [yy, ww] of [[torsoBot - 0.22 * HH, 0.1 * HH], [torsoBot - 0.36 * HH, 0.045 * HH]]) p.band([[tcx - 2 * T.a, yy], [tcx + 2 * T.a, yy]], o.jersey, ww, 0);
+-                p.band([[tcx - 2 * T.a, chin + 0.03 * HH], [tcx + 2 * T.a, chin + 0.03 * HH]], o.jersey, 0.07 * HH, 0);
+-                if (o.num) { p.ell(tcx, chin + 0.32 * HH, 15 * u, 15 * u, o.jersey, 1.6 * u); p.ell(tcx, chin + 0.32 * HH, 7 * u, 7 * u, o.jacket, 0); } }
+             if (o.lanyard) { const L = torsoBot - chin, bx = tcx + 24 * u, by = chin + 0.5 * L;
+                 p.stroke([[tcx - 20 * u, chin - 0.04 * HH], [bx - 4 * u, by - 14 * u]], 2.4 * u, o.lanyard); p.stroke([[tcx + 22 * u, chin - 0.04 * HH], [bx + 2 * u, by - 14 * u]], 2.4 * u, o.lanyard);
+                 p.poly([[bx - 12 * u, by - 15 * u], [bx + 12 * u, by - 15 * u], [bx + 12 * u, by + 17 * u], [bx - 12 * u, by + 17 * u]], "#ffffff", 1.6 * u);
+                 p.poly([[bx - 12 * u, by - 15 * u], [bx + 12 * u, by - 15 * u], [bx + 12 * u, by - 6 * u], [bx - 12 * u, by - 6 * u]], o.lanyard, 0);
+                 p.ell(bx, by + 3 * u, 5 * u, 5 * u, "#c9ccd2", 0); }
+-            if ((!o.collar || !o.lapel) && !o.hoodie && !o.puffer && !o.jersey) for(let i = 0; i < 4; i++){
++            if ((!o.collar || !o.lapel) && !o.hoodie && !o.puffer) for(let i = 0; i < 4; i++){
+                 const y = chin + 0.12 * HH + i * 0.2 * HH;
+                 if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
+                 p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK);
+@@ -1957,26 +1881,11 @@
+             for (const [dx, dy, r] of [[-0.3, 0.12, 5], [0.35, 0.42, 4], [-0.12, 0.7, 5], [0.28, 0.85, 4]]) p.ell(ax + dx * sw, yb + dy * (yk - yb), r * u, r * 0.6 * u, o.smudge || '#6a6e78', 0);
+         }
+     }
+-    // knees-up sitting (Dec 31, pudding-cups): seat far lower than the legs are long, so the knees rise above the hips, in front of the torso
+-    if (mode === "sit" && opts.kneesUp) {
+-        const L = Bd.legs * HH, kneeY = Math.min(hipY - 6 * u, sole - 0.74 * L);
+-        for (const side of [-1, 1]){
+-            const h = [300 + side * 16 * u, hipY], k = [300 + side * 27 * u, kneeY], f = [300 + side * 34 * u, sole - 8 * u];
+-            p.stroke([k, f], legW + 3, INK); p.stroke([k, f], legW, legCol);
+-            footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
+-            p.ell(k[0], k[1] + 4 * u, 13 * u, 15 * u, o.pants, 2.2 * u); // knee (thigh foreshortened toward the camera); the shin hangs from it to the foot
+-        }
+-    }
+     const drawFrontArms = ()=>{ for (const a of arms)if (a.front) {
+         drawArm(a);
+-        if (a === arms[0] && arms.length > 1) { if (opts.prop0 && BAGEL[opts.prop0]) drawBagel(p, a.pts[2][0], a.pts[2][1], u, opts.prop0, opts.prop0Ang || 0, opts.bites0 || 0); continue; }
++        if (a === arms[0] && arms.length > 1) continue;
+         const [hx, hy] = a.pts[2];
+-        if (BAGEL[prop]) { drawBagel(p, hx, hy, u, prop, opts.propAng || 0, opts.bites || 0); }
+-        else if (prop === "whistle") { const c = [hx + 1 * u, hy - 9 * u]; p.poly([[c[0] - 8 * u, c[1] - 5 * u], [c[0] + 6 * u, c[1] - 5 * u], [c[0] + 9 * u, c[1] + 4 * u], [c[0] - 8 * u, c[1] + 5 * u]], "#ffd84a", 1.8 * u); p.ell(c[0] - 3 * u, c[1], 2.4 * u, 2.4 * u, "#2a1630", 0); p.dot(hx, hy, 5.5 * u); }
+-        else if (prop === "hstick") { const g = opts.stickEnd || [hx + 40 * u, sole - 2 * u], dx = g[0] - hx, dy = g[1] - hy, L = Math.hypot(dx, dy), ex = hx - dx / L * 14 * u, ey = hy - dy / L * 14 * u, bl = opts.stickDir || 1;
+-            p.band([[ex, ey], g], "#2a1630", 4.2 * u, 1.6 * u, "round"); p.band([[g[0] - 2 * u * bl, g[1] - 1 * u], [g[0] + 24 * u * bl, g[1] + 1 * u]], "#2a1630", 5.5 * u, 1.6 * u, "round");
+-            p.band([[hx - dx / L * 10 * u, hy - dy / L * 10 * u], [hx + dx / L * 16 * u, hy + dy / L * 16 * u]], "#f2f0ea", 4.2 * u, 0); p.dot(hx, hy, 5.5 * u); if (o.gloves) { p.dot(hx, hy, 9.5 * u); p.dot(hx, hy, 7.2 * u, o.gloves); } }
+-        else if (prop === "icecream") {
++        if (prop === "icecream") {
+             p.poly([
+                 [
+                     hx - 8 * u,
+@@ -2159,7 +2068,7 @@
+             for (const k of [-5, 0, 5]) { const t = R(2 + k, -48); p.stroke([t, [t[0] + k * 0.3 * u, t[1] + 20 * u]], 2.2 * u, "#f2c14e"); }
+             p.dot(hx, hy, 5.5 * u);
+ 
+-        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1","puff1","olive1","candyk","david","granb","kindmax","larab","pretz1","pretzh","pretz3","fudge","fudgeh","gator"].includes(prop)) {
++        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1","puff1","olive1","candyk","david","granb","kindmax","larab","pretz1","pretzh","fudge","fudgeh","gator"].includes(prop)) {
+             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+             const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
+             const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"], frap: ["#6b3e22", "#f4ecd8"], ppcafe: ["#f4ecd8", "#7a4a2f"], clif: ["#3b3f52", "#e8833a"], fbar: ["#7cc36a", "#ffffff"], mgbar: ["#fff1d6", "#56a85e"], pnbar: ["#c98a4a", "#e8483f"], tnbar: ["#4f8fd6", "#f2c14e"], candyk: ["#6b3e22", "#e8483f"], david: ["#f4f1ea", "#1f2937"], granb: ["#e9d3a5", "#4f8fd6"], kindmax: ["#2a1630", "#f2a02c"], larab: ["#c98a4a", "#f4ecd8"], gator: ["#23232b", "#f26b1d"] }[prop] || ["#e0a24a", "#6b3e22"];
+@@ -2217,11 +2126,6 @@
+                 Q([[-11, -24], [11, -24], [11, -2], [-11, -2]], "#e3b96a", 2 * u);
+                 for (const [a2, b2] of [[-5, -18], [3, -18], [-5, -9], [3, -9], [-1, -13.5]]) { const c = R(a2, b2); p.ell(c[0], c[1], 1.6 * u, 1.6 * u, "#b07a34", 0); }
+             } else if (prop === "puff1") { const c = R(1, -12); p.poly([[c[0] - 13 * u, c[1] + 3 * u], [c[0] - 8 * u, c[1] - 6 * u], [c[0] + 2 * u, c[1] - 4 * u], [c[0] + 12 * u, c[1] - 7 * u], [c[0] + 14 * u, c[1] + 1 * u], [c[0] + 6 * u, c[1] + 6 * u], [c[0] - 4 * u, c[1] + 4 * u]], "#ff8a1a", 1.8 * u); p.ell(c[0] - 3 * u, c[1] - 1 * u, 2 * u, 1.4 * u, "#ffc25a", 0); p.ell(c[0] + 6 * u, c[1] + 1 * u, 1.6 * u, 1.2 * u, "#ffc25a", 0);
+-            } else if (prop === "pretz3") { // handful of three tiny twists (Dec 31, swim-pretzels)
+-                for (const [ox, oy, sc] of [[-6, -18, 0.62], [7, -16, 0.62], [0, -9, 0.66]]) { const c = R(1 + ox, oy), arc = (x, y, r, a0, a1) => { const pts = []; for (let i = 0; i <= 12; i++) { const a = a0 + (a1 - a0) * i / 12; pts.push([c[0] + (x + r * Math.cos(a)) * sc * u, c[1] + (y + r * Math.sin(a)) * sc * u]); } return pts; };
+-                  const L3 = [arc(0, 2, 12, 0.1 * Math.PI, 0.9 * Math.PI), arc(-6, -2, 6.5, 0, 2 * Math.PI), arc(6, -2, 6.5, 0, 2 * Math.PI)];
+-                  for (const L of L3) p.stroke(L, 6.4 * sc * u, "#2a1630"); for (const L of L3) p.stroke(L, 4.2 * sc * u, "#b5702f");
+-                  for (const [a2, b2] of [[-12.5, -2], [12.5, -3]]) p.ell(c[0] + a2 * sc * u, c[1] + b2 * sc * u, 1.1 * sc * u, 0.8 * sc * u, "#ffffff", 0); }
+             } else if (prop === "pretz1" || prop === "pretzh") { const c = R(1, -14), half = prop === "pretzh";
+                 const arc = (x, y, r, a0, a1) => { const pts = []; for (let i = 0; i <= 14; i++) { const a = a0 + (a1 - a0) * i / 14; pts.push([c[0] + (x + r * Math.cos(a)) * u, c[1] + (y + r * Math.sin(a)) * u]); } return pts; };
+                 const knotLines = half ? [arc(0, 2, 12, 0.15 * Math.PI, 0.85 * Math.PI), arc(-6, -1, 6.5, 0.1 * Math.PI, 1.1 * Math.PI)] : [arc(0, 2, 12, 0.1 * Math.PI, 0.9 * Math.PI), arc(-6, -2, 6.5, 0, 2 * Math.PI), arc(6, -2, 6.5, 0, 2 * Math.PI)];
+@@ -2242,33 +2146,6 @@
+                 for (const [a2, b2] of [[-5, -4], [4, -7], [6, 3], [-2, 5], [0, -1]]) p.ell(c[0] + a2 * u, c[1] + b2 * u, 2.2 * u, 1.8 * u, prop === "qcookie" ? "#f4ecd8" : "#4a2a18", 0);
+             }
+             p.dot(hx, hy, 5.5 * u);
+-        } else if (prop === "taco" || prop === "burrito" || prop === "spat") { // Dec 31, taco-truck: small soft taco / big wrapped burrito (opts.barLeft 0..1, bitten end up) / griddle spatula
+-            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+-            const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
+-            const left = opts.barLeft ?? 1;
+-            if (prop === "taco") {
+-                const L = 10 + 46 * left, top = -2 - L, n = 14, shell = [];
+-                for (let i = 0; i <= n; i++) { const t = i / n, y = -2 - L * t, full = (y + 2) / -56; shell.push([-7 + 21 * Math.sqrt(Math.max(0, Math.sin(Math.PI * Math.min(1, full * 56 / 56))) ), y]); }
+-                const out = [[-8, -2], ...shell.map(([x, y]) => [x, y]), [-8, top]];
+-                Q(out, "#f2deb0", 2 * u);
+-                for (let i = 0; i < 6; i++) { const y = -6 - i * (L - 6) / 6; if (y < top + 3) break; Q([[-8, y + 2], [-13, y - 2], [-10, y - 6], [-7, y - 6]], i % 2 ? "#6fbf4a" : "#8a5530", 1.2 * u); }
+-                for (let i = 0; i < 4; i++) { const y = -10 - i * 12; if (y < top + 4) break; const c = R(-11, y); p.ell(c[0], c[1], 2.6 * u, 2.2 * u, "#d6332f", 0); }
+-                if (left < 0.99) { const c = R(-1, top + 1); p.ell(c[0], c[1], 7 * u, 3 * u, "#8a5530", 1.4 * u); }
+-                for (const k of [0.35, 0.7]) { const y = -2 - L * k; if (y > top + 3) Q([[2, y], [8, y - 1]], null, 1 * u); }
+-            } else if (prop === "burrito") {
+-                const L = 18 + 62 * left, top = -L, w = 13, O = -8; // body shifted up 8 so the hand grips just under the paper
+-                Q([[-w, 2], [w, 2], [w, top + 6], [w - 4, top], [-w + 4, top], [-w, top + 6]], "#f0d9a4", 2.2 * u);
+-                for (const k of [0.45, 0.75]) { const y = 2 + (top - 2) * k; p.stroke([R(-w + 3, y), R(w - 3, y - 6)], 1.2 * u, "#c9a466"); }
+-                if (left < 0.99) { const c = R(0, top + 2); p.ell(c[0], c[1], (w - 2) * u, 5 * u, "#f6f1e4", 1.4 * u); for (const [a2, b2, cl] of [[-6, 0, "#8a5530"], [3, -1, "#8a5530"], [8, 1, "#3a2a22"], [-1, 2, "#6fbf4a"], [-10, 1, "#d6332f"]]) { const q = R(a2, top + 2 + b2); p.ell(q[0], q[1], 2.8 * u, 1.8 * u, cl, 0); } }
+-                Q([[-w - 1.5, -5], [w + 1.5, -5], [w + 1.5, -30], [0, -36], [-w - 1.5, -28]], "#ffffff", 2 * u);
+-                p.stroke([R(-w, -20), R(w - 2, -24)], 1 * u, "#d0cec8");
+-            } else {
+-                Q([[-2.5, 10], [2.5, 10], [2.5, -26], [-2.5, -26]], "#3a2a22", 1.6 * u);
+-                Q([[-1.5, -26], [1.5, -26], [1.5, -34], [-1.5, -34]], "#9aa0a8", 1.2 * u);
+-                Q([[-12, -34], [12, -34], [13, -56], [-13, -56]], "#c9ccd2", 1.8 * u);
+-                for (const k of [-6, 0, 6]) p.stroke([R(k, -38), R(k, -52)], 1 * u, "#8a9098");
+-            }
+-            p.dot(hx, hy, 5.5 * u);
+         } else if (prop === "ricec") { // plain rice cake (Dec 30, eat-a-ton): puffed disc held at its lower edge; opts.bites = bite notches taken from the top
+             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+             const nb = opts.bites || 0, pts = [];
+@@ -2313,6 +2190,10 @@
+             p.poly([[hx - 19.5 * u, hy - 30 * u], [hx + 19.5 * u, hy - 30 * u], [hx + 20 * u, hy - 18 * u], [hx - 20 * u, hy - 18 * u]], c2, 0);
+             p.ell(hx, hy - 6 * u, 8 * u, 6 * u, c2, 1.4 * u);
+             p.dot(hx, hy, 5.5 * u);
++        } else if (prop === "cheez1") { // one small orange square cheese cracker (Jan 1, weather-cheezits): pinched at its lower corner, docker hole in the middle
++            p.poly([[hx, hy - 2 * u], [hx + 9 * u, hy - 11 * u], [hx, hy - 20 * u], [hx - 9 * u, hy - 11 * u]], "#f08a2c", 1.8 * u);
++            p.ell(hx, hy - 11 * u, 1.6 * u, 1.6 * u, "#b4541a", 0);
++            p.dot(hx, hy, 5.5 * u);
+         } else if (prop === "sardcr" || prop === "chkcr") {
+             p.poly([[hx - 13 * u, hy - 14 * u], [hx + 13 * u, hy - 14 * u], [hx + 13 * u, hy + 2 * u], [hx - 13 * u, hy + 2 * u]], "#e9c46a", 2 * u);
+             p.ell(hx, hy - 17 * u, 11 * u, 4 * u, prop === "chkcr" ? "#f0d2a8" : "#9fb4c7", 1.6 * u);
+@@ -2548,10 +2429,6 @@
+         for (const sd of [-1, 1]) { p.ell(cx + sd * H.a * 1.02, hc + 2 * u, 12 * u, 17 * u, o.headset, 2.6 * u); p.ell(cx + sd * H.a * 1.02, hc + 2 * u, 5 * u, 9 * u, '#2b2e36', 0); }
+         p.stroke([[cx - H.a * 1.02, hc + 12 * u], [cx - H.a * 0.62, hc + H.b * 0.78]], 3.2 * u, '#2b2e36'); p.dot(cx - H.a * 0.6, hc + H.b * 0.8, 4 * u, o.headset);
+     }
+-    if (o.goggles) { const gx = 300 + 7 * u * facing; // swim goggles (Dec 31): strap + two tinted lenses with a shine
+-        p.stroke([[gx - 1.05 * H.a, hc - 2 * u], [gx + 1.05 * H.a, hc - 2 * u]], 3.4 * u, o.gogStrap || "#2a1630");
+-        for (const sd of [-1, 1]) { p.ell(gx + sd * 13 * u, hc, 11.5 * u, 9.5 * u, o.goggles, 2.8 * u); p.ell(gx + sd * 13 * u - 4 * u, hc - 3 * u, 3 * u, 2 * u, "rgba(255,255,255,0.7)", 0); }
+-        p.stroke([[gx - 2 * u, hc], [gx + 2 * u, hc]], 2.8 * u); }
+     if (o.glasses) for (const sd of [
+         -1,
+         1
+@@ -2641,11 +2518,6 @@
+         });
+         lean = 4 + 3 * Math.cos(2 * two * phase);
+         nearFwd = nL.x / (S / 2);
+-    } else if (mode === "glide") { // skating glide (bagel-thin): knees bent, one blade pushed back, body leaning forward; opts.stride2 -1..1 swaps legs smoothly
+-        hipY = ankY - 0.86 * legLen; const k2 = opts.stride2 || 0;
+-        legs.push({ ank: [300 + (0.12 - 0.42 * Math.max(0, k2)) * legLen, ankY - 6 * u * Math.max(0, k2)], pitch: rad(-6) * Math.max(0, k2), near: false },
+-            { ank: [300 + (0.12 - 0.42 * Math.max(0, -k2)) * legLen, ankY - 6 * u * Math.max(0, -k2)], pitch: rad(-6) * Math.max(0, -k2), near: true });
+-        lean = opts.lean ?? 17;
+     } else if (mode === "push") {
+         hipY = ankY - 0.87 * legLen;
+         legs.push({
+@@ -2734,7 +2606,6 @@
+             L.ank[0] + 13 * u * c,
+             L.ank[1] + 13 * u * s + 0.5 * u
+         ], 7.5 * u, L.near ? footCol : footCol === INK ? INK : shade(footCol, 0.82));
+-        if (o.skates) skateBlade(p, [L.ank[0] - 3 * u * c, L.ank[1] - 3 * u * s], [L.ank[0] + 13 * u * c, L.ank[1] + 13 * u * s + 0.5 * u], u);
+     }
+     p.rot = lean ? [
+         rad(lean),
+@@ -2804,15 +2675,6 @@
+                 chin - 0.36 * HH
+             ]
+         ];
+-    } else if (mode === "glide") {
+-        const hN = [S[0] + 0.32 * HH, S[1] + 0.6 * HH], hF = [S[0] + 0.12 * HH, S[1] + 0.46 * HH];
+-        near = [S, [S[0] + 0.02 * HH, S[1] + 0.36 * HH], hN];
+-        far = [S, [S[0] - 0.04 * HH, S[1] + 0.3 * HH], hF];
+-        if (opts.stick !== false) { // stick from the top hand through the low hand to a blade on the ice ahead (drawn in the leaned frame)
+-            const th = -rad(lean), un = (q)=>[300 + (q[0] - 300) * Math.cos(th) - (q[1] - hipY) * Math.sin(th), hipY + (q[0] - 300) * Math.sin(th) + (q[1] - hipY) * Math.cos(th)];
+-            const g = un([300 + 0.95 * HH, sole - 3 * u]), dx = g[0] - hF[0], dy = g[1] - hF[1], L = Math.hypot(dx, dy), e0 = [hF[0] - dx / L * 10 * u, hF[1] - dy / L * 10 * u];
+-            far.stick = { e0, g, bl: un([300 + 0.95 * HH + 26 * u, sole - 2 * u]) };
+-        }
+     } else if (mode === "push") {
+         const reach = 0.55 * HH + 0.45 * HH * pose;
+         let hN = [
+@@ -2889,9 +2751,7 @@
+                 torsoBot - 0.32 * HH
+             ]
+         ], o.sash, 0.13 * HH, 1.8 * u);
+-        if (o.jersey) { for (const [yy, ww] of [[torsoBot - 0.22 * HH, 0.1 * HH], [torsoBot - 0.36 * HH, 0.045 * HH]]) p.band([[tcx - 2 * T.a, yy], [tcx + 2 * T.a, yy]], o.jersey, ww, 0);
+-            p.band([[tcx - 2 * T.a, chin + 0.03 * HH], [tcx + 2 * T.a, chin + 0.03 * HH]], o.jersey, 0.07 * HH, 0); }
+-        if (!o.dress && !o.jersey) for(let i = 0; i < 3; i++){
++        if (!o.dress) for(let i = 0; i < 3; i++){
+             const y = chin + 0.16 * HH + i * 0.24 * HH;
+             p.dot(tcx + 0.8 * T.a, y, 3 * u, INK);
+             p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
+@@ -2908,10 +2768,8 @@
+             B1
+         ], "#8d949c", 2.4 * u, 1.2 * u, "round");
+     }
+-    if (far && far.stick) { const K = far.stick; p.band([K.e0, K.g], "#2a1630", 4.2 * u, 1.6 * u, "round"); p.band([K.g, K.bl], "#2a1630", 5.5 * u, 1.6 * u, "round"); p.band([K.e0, lerp2(K.e0, K.g, 0.12)], "#f2f0ea", 4.2 * u, 0); }
+     p.stroke(curve(near[0], near[1], near[2]), 5.2 * u, armCol);
+     p.dot(near[2][0], near[2][1], 5.5 * u);
+-    if (o.gloves) { for (const hh of [near[2], far ? far[2] : null]) if (hh) { p.dot(hh[0], hh[1], 9.5 * u); p.dot(hh[0], hh[1], 7.2 * u, o.gloves); } }
+     const hx = 300 + 4 * u;
+     hairBack(p, o, H, hx, hc, light, thick, ow, true);
+     hatBehind(p, o, H, hx, hc, light, thick, ow, true);

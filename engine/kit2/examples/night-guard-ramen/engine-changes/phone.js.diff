@@ -1,0 +1,10 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/phone.js	2026-12-30 13:33:14.495995670 -0600
++++ web/phone.js	2026-12-31 01:54:15.970334229 -0600
+@@ -40,6 +40,7 @@
+   gator: ['bar', '#23232b', '#f26b1d'], thinbag: ['bag', '#f6f1e4', '#e8833a'], hpbag: ['bag', '#f6f1e4', '#2f6fb3'], jalbag: ['bag', '#f6f1e4', '#56a85e'], rustbag: ['bag', '#e9d3a5', '#7a4a2f'], cuke: ['cuke', '#3f8f4f', '#a5dc8f'],
+   palm: ['pouch', '#f4f1e2', '#3f8f4f'], banza: ['box', '#f2c14e', '#e8483f'], redlen: ['box', '#e8833a', '#f4ecd8'], bprot: ['box', '#2f6fb3', '#f2c46a'], // palmini (Dec 31)
+   cbt: ['pouch', '#f6f2e6', '#3f9a4f'], bzt: ['pouch', '#fbf3df', '#e8483f'], sft: ['pouch', '#ffffff', '#2f6fb3'], hst: ['pouch', '#f4ecd8', '#c98a4a'], // Dec 31 tortilla packs
++  immi: ['pouch', '#1f2228', '#f2833a'], immic: ['cup', '#f4ecd8', '#f2833a'], mpack: ['pouch', '#e8483f', '#f2c14e'], // night-guard-ramen (Jan 1)
+   winky: ['cup', '#1f2f5e', '#f2c14e'], reina: ['cup', '#f4ecd8', '#6b3e22'], hebbp: ['cup', '#ffffff', '#ffd84a'], ppot: ['tub', '#fbf3df', '#6b3e22'], snackp: ['cup', '#ffffff', '#7a4a2f'],
+ };
+ export function productIcon(g, kind, x, y, s = 1) {

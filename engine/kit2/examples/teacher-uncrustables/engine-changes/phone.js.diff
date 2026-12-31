@@ -1,0 +1,20 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/phone.js	2026-12-30 13:33:14.495995670 -0600
++++ web/phone.js	2026-12-31 01:54:50.618380290 -0600
+@@ -6,6 +6,8 @@
+ const POS = {};
+ // ---------------- product icons ----------------
+ const ICONS = {
++  uncr: ['uncr', '#d99a4e', '#7a3fb8'], uncrs: ['uncr', '#d99a4e', '#e8483f'], uncrh: ['uncr', '#d99a4e', '#5a321c'], uncrp: ['uncr', '#d99a4e', '#2f6fb3'], // teacher-uncrustables (Jan 1): crimped round sandwich, jam colour dot
++
+   atkins: ['bar', '#5a3420', '#e8483f'], fudgeb: ['box', '#7a4a2f', '#d63a3a'], kindd: ['bar', '#2a2a2a', '#f2c14e'], fiberb: ['bar', '#7a4a2f', '#56a85e'],
+   hebnog: ['box', '#fff6dc', '#b3263f'], bordnog: ['box', '#ffffff', '#2f6fb3'], calinog: ['bottle', '#f4f1ea', '#2a9d8f'], abnog: ['box', '#4f8fd6', '#ffffff'],
+   tunacan: ['can', '#3d7cc9', '#ffd84a'], puff: ['bar', '#f4ecd8', '#e8483f'], vburger: ['box', '#3f8f4f', '#f2c14e'], grillers: ['box', '#e8833a', '#ffffff'], oatbite: ['bag', '#f4ecd8', '#c98a4a'], mintcookie: ['box', '#56a85e', '#6b3e22'], naked: ['bottle', '#5fb84a', '#fff6d6'], clifb: ['bar', '#3b3f52', '#e8833a'],
+@@ -55,6 +57,8 @@
+   else if (shape === 'jar') { g.fillStyle = c1; rr(g, -26, -22, 52, 56, 12); g.fill(); g.stroke(); g.fillStyle = c2; rr(g, -22, -34, 44, 14, 4); g.fill(); g.stroke(); g.fillStyle = '#fff'; rr(g, -18, -6, 36, 22, 4); g.fill(); }
+   else if (shape === 'can') { g.fillStyle = c1; rr(g, -20, -34, 40, 68, 8); g.fill(); g.save(); g.clip(); g.fillStyle = c2; g.fillRect(-20, -6, 40, 14); g.restore(); g.stroke(); }
+   else if (shape === 'bottle') { g.fillStyle = c1; g.beginPath(); g.moveTo(-10, -36); g.lineTo(10, -36); g.lineTo(10, -22); g.lineTo(20, -10); g.lineTo(20, 34); g.lineTo(-20, 34); g.lineTo(-20, -10); g.lineTo(-10, -22); g.closePath(); g.fill(); g.save(); g.clip(); g.fillStyle = c2; g.fillRect(-20, 0, 40, 16); g.restore(); g.stroke(); }
++  else if (shape === 'uncr') { g.fillStyle = c1; g.beginPath(); for (let i = 0; i <= 72; i++) { const t = i / 72 * Math.PI * 2, w = 1 + 0.05 * Math.cos(t * 18); g.lineTo(32 * w * Math.cos(t), 30 * w * Math.sin(t)); } g.closePath(); g.fill(); g.stroke();
++    g.fillStyle = '#f2c879'; g.beginPath(); g.ellipse(0, 0, 24, 22, 0, 0, 7); g.fill(); g.fillStyle = c2; g.beginPath(); g.arc(8, 6, 5, 0, 7); g.fill(); g.fillStyle = '#fbe2a8'; g.beginPath(); g.ellipse(-9, -9, 7, 4, -0.4, 0, 7); g.fill(); }
+   else if (shape === 'disc') { g.fillStyle = c1; g.beginPath(); g.ellipse(0, 0, 34, 26, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = c2; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(-18 + (i % 4) * 12, -8 + Math.floor(i / 4) * 14, 3, 0, 7); g.fill(); } }
+   else if (shape === 'cuke') { g.rotate(-0.45); g.fillStyle = c1; rr(g, -40, -14, 80, 28, 14); g.fill(); g.stroke(); g.fillStyle = c2; for (const k of [-24, -8, 8, 24]) { g.beginPath(); g.ellipse(k, -2, 4, 2.4, 0, 0, 7); g.fill(); } }
+   else if (shape === 'pod') { g.fillStyle = '#7cc36a'; g.beginPath(); g.ellipse(0, 0, 38, 18, -0.4, 0, 7); g.fill(); g.stroke(); for (const k of [-18, 0, 18]) { g.beginPath(); g.arc(k * 0.92, -k * 0.4, 9, 0, 7); g.fillStyle = '#a5dc8f'; g.fill(); } }

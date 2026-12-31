@@ -1,0 +1,11 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/phone.js	2026-12-30 13:33:14.495995670 -0600
++++ web/phone.js	2026-12-31 01:52:50.026683972 -0600
+@@ -14,7 +14,7 @@
+   ahoy: ['bag', '#2f6fb3', '#d9a05a'], oreo: ['bag', '#2f3f8f', '#ffffff'], qcookie: ['box', '#3b3f52', '#d9a05a'], llcookie: ['box', '#f2a02c', '#7a3b1f'],
+   nesq: ['bottle', '#ffd24a', '#7a4a2f'], fshake: ['bottle', '#ffffff', '#2f6fb3'], tmoo: ['bottle', '#f4f1ea', '#7a4a2f'], mmilk: ['bottle', '#2a1630', '#e8483f'],
+   krisp: ['box', '#4f8fd6', '#ffd24a'], pgran: ['bag', '#2a1630', '#e9c46a'], pegran: ['bag', '#f4ecd8', '#56a85e'], nvgran: ['bag', '#56a85e', '#e9c46a'],
+-  jerky: ['pouch', '#8a4a2a', '#f2c14e'], chips: ['bag', '#f2a02c', '#e8483f'], candy: ['bar', '#7a3b1f', '#e8483f'], cracker: ['box', '#f08a2c', '#ffd24a'],
++  jerky: ['pouch', '#8a4a2a', '#f2c14e'], chips: ['bag', '#f2a02c', '#e8483f'], candy: ['bar', '#7a3b1f', '#e8483f'], cracker: ['box', '#f08a2c', '#ffd24a'], cheez: ['box', '#f08a2c', '#d63a3a'], cheezp: ['box', '#f08a2c', '#3f8f4f'], cheezt: ['box', '#c8641e', '#d63a3a'], cheezr: ['box', '#f08a2c', '#4f8fd6'],
+   gummy: ['bag', '#f06ea9', '#ffd24a'], yogurt: ['cup', '#ffffff', '#5fb3a6'], cottage: ['tub', '#ffffff', '#4f8fd6'], tuna: ['pouch', '#9fb4c7', '#2f6fb3'],
+   edamame: ['pod'], pb: ['jar', '#c98a4a', '#e8483f'], trail: ['bag', '#c9a36a', '#7a4a2f'], granola: ['box', '#e9c46a', '#7a4a2f'], bagel: ['bagel'],
+   chickpea: ['bag', '#f2c14e', '#d17a22'], pretzel: ['bag', '#d9a05a', '#2a9d8f'], water: ['can', '#8fd0f2', '#2f6fb3'], sauce: ['jar', '#d64545', '#2a9d8f'],

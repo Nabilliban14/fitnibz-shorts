@@ -1,0 +1,11 @@
+# Weather Cheez-Its — shot plan (cutting, Type B; 30 fps; voice 29.47 s → N = 884, end card +54)
+| # | frames | VO | picture |
+|---|--------|----|---------|
+| 1 | 0–94 | Grace is cutting, and she does the weather at five. | TV weather studio wide: Grace (NEW: black curly hair, emerald blazer, white collar) left of the weather map, clicker raised toward it; ON AIR light lit. Chip CUTTING. |
+| 2 | 95–176 | Every commercial break, she eats Cheez-Its. | Desk zone: light box now reads COMMERCIAL; Grace behind the anchor desk, hand dips into the orange CHEESY SQUARES box (fictional pack) → cracker to the mouth (computed bites 132, 154). Chip BACK IN 2:00 → 1:58. |
+| 3 | 177–335 | One serving is twenty-seven crackers. A hundred fifty calories, three grams of protein. | Closer at the desk, slow bites (196, 234, 272, 308); serving card: 1 SERVING = 27 CRACKERS, 27 squares pop in, then 150 CAL · 3g PROTEIN as said. |
+| 4 | 336–425 | Grace has never once stopped at twenty-seven. | Angled desk medium, quick bites every 18 f; counter CRACKER #27 → #41 (PAST 1 SERVING); nervous at the end. |
+| 5 | 426–700 | So she opens Fitnibz … seven grams of protein. | Grace with her phone at the desk (box still there); phone overlay: search "cheez-it" → Filters → Macros → Goal Presets → Cutting → Done → Sort by Protein → Cheez-It Protein (140 cal · 7g) on top, Original / Extra Toasty / Reduced Fat (3 g) below → sheet, "Meets every filter", San Felipe H-E-B (logo) $3.87 Aisle 6, B7. |
+| 6 | 701–780 | Same orange squares. More than double the protein. | Next break (chip NEXT BREAK): same desk, same-shape box with a green PROTEIN band; she eats from it (716, 738); pill SAME ORANGE SQUARES → box; stamp ×2+ PROTEIN on "double". |
+| 7 | 781–883 | Tonight's forecast: scattered crumbs. | Back on air at the map; clicker beep at 839 → map switches to SCATTERED CRUMBS with cracker-crumb icons; a few orange crumbs on her blazer; grin on the last word. |
+Data (PlanetScale read-only): Cheez-It Original 12.4 oz (id 117452) 27 crackers (30 g) = 150 cal, 3 g protein; Cheez-It Original Protein 7.3 oz (id 352213509, H-E-B 16912528) 29 crackers (30 g) = 140 cal, 7 g protein; San Felipe H-E-B (5895 San Felipe St, Houston) $3.87, Aisle 6, B7. Extra Toasty 150/3, Reduced Fat 140/3.

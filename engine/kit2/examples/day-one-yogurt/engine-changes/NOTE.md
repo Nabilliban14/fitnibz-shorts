@@ -1,0 +1,1 @@
+toon.js: lib-latest/lib/toon.js (Dec 31 merge) does not parse — the bagel-thin helmet block was spliced into the middle of the cap block, and the swim-pretzels pvest block is also broken. This video used the last parsing version (git 3c752a5:engine/kit2/lib-latest/lib/toon.js) unchanged; the diff file shows the full difference.

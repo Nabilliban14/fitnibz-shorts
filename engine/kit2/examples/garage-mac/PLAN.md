@@ -1,0 +1,11 @@
+# Garage Mac — shot plan (bulking, Type B; 30 fps; voice 31.48 s → N = 944, end card +54)
+| # | frames | VO | picture |
+|---|--------|----|---------|
+| 1 | 0–136 | Kenji is bulking, and he builds furniture in his garage every Saturday. | Daytime garage woodshop (roll-up door half open onto a sunny driveway, pegboard + hand saw, lumber, sawdust). Kenji (black top-knot, safety glasses pushed up, denim shirt, tan canvas apron) sands the half-built side table on his bench with a red sanding block. Chips BULKING, SATURDAY. |
+| 2 | 137–316 | Lunch is half a box of Kraft mac and cheese. Two hundred fifty calories, nine grams of protein. | Medium: he eats from a blue bowl (computed fork bites with dips, level drops), blue MAC & CHEESE box on the bench. Chip HALF A BOX → card HALF A BOX OF MAC 250 CAL · 9g PROTEIN. |
+| 3 | 317–421 | The box says that's one serving. He believed the box. | Bowl on the bench; he picks the box up and holds it beside his head; pill "1 SERVING"; trusting nod + grin on "believed". |
+| 4 | 422–724 | So he opens Fitnibz. Goal Presets, Bulking. Sort by Calories. Goodles. Three hundred twenty calories, sixteen grams of protein a serving. | Phone (top-left): search "mac and cheese" → Filters → Macros → Goal Presets → Bulking → Done → Sort by Calories (Goodles 320 on top, Kraft 250 last) → Goodles Ched Over Heels sheet 320 cal · 16g protein, Meets every filter, SoCo H-E-B $3.13 Aisle 7, B12. Phone off by 718. |
+| 5 | 725–781 | Same bowl. Same fork. | Pink PROTEIN MAC box on the bench; same blue bowl + fork, a bite; pills SAME BOWL / SAME FORK. |
+| 6 | 782–839 | Almost double the protein. | Stamp ≈2× PROTEIN + card PROTEIN PER SERVING 9g → 16g; a bite. |
+| 7 | 840–943 | The table he's building still wobbles. That one's on him. | He carries the bowl over and sets it on the new side table; it rocks on its short leg (wobble marks + knocks); he looks at the camera and shrugs. |
+Data (PlanetScale read-only, Dec 31): Kraft Macaroni & Cheese Dinner 5.5 oz (161205) 250 cal / 9 g per 70 g dry; Goodles 16g Protein Ched Over Heels 9 oz (179005, H-E-B 13736011) 320 / 16 per 1 cup (104 g); Annie's 15g Protein Super Mac 280 / 15; Banza 16g Protein Cheddar Shells 260 / 16. SoCo H-E-B (2400 S. Congress Ave., Austin) $3.13, Aisle 7, B12.
