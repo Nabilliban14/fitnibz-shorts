@@ -244,6 +244,13 @@
    "17:00": "cutting",
    "19:00": "bulking",
    "22:00": "bulking"
+  },
+  "2027-01-01": {
+   "09:00": "cutting",
+   "12:00": "bulking",
+   "17:00": "cutting",
+   "19:00": "bulking",
+   "22:00": "bulking"
   }
  },
  "format_log": {
@@ -327,5 +334,6 @@
  "_note_2026-12-28": "pool_next 18->21: took halal, anti-inflammatory, ibs. Format: sports-commentary (anti-inflammatory, 19:00); time-loop next.",
  "_note_2026-12-29": "pool_next 21->24: took bone-health, vegan, low-fat. Format: time-loop (low-fat, 22:00); wild-doc next (format_next wraps 8->0).",
  "_note_2026-12-30": "Type B batch (Nabil Dec 29: type B only until he asks for Type A). Cutting/bulking only, even date: 9 bulking, 12 cutting, 5 bulking, 7 cutting, 10 cutting. pool_next and format_next left unchanged (rotation pool paused).",
- "_note_2026-12-31": "Type B batch (odd date: 9 AM cutting, 12 PM bulking, 5 PM cutting, 7 PM bulking, 10 PM bulking). Cutting + bulking only; pool_next and format_next unchanged (rotation pool paused). Five original stories: daycare pudding cups, taco-truck tortillas, swim-lesson pretzels, hockey-rink bagel thins, bike-shop Palmini."
+ "_note_2026-12-31": "Type B batch (odd date: 9 AM cutting, 12 PM bulking, 5 PM cutting, 7 PM bulking, 10 PM bulking). Cutting + bulking only; pool_next and format_next unchanged (rotation pool paused). Five original stories: daycare pudding cups, taco-truck tortillas, swim-lesson pretzels, hockey-rink bagel thins, bike-shop Palmini.",
+ "_note_2027-01-01": "Type B batch (odd date: 9 AM cutting, 12 PM bulking, 5 PM cutting, 7 PM bulking, 10 PM bulking). Cutting + bulking only; pool_next and format_next unchanged (rotation pool paused). Five original stories: New Year's-morning yogurt cup, third-grade-teacher Lunchables, weather-anchor Cheez-Its, garage-gym almond-milk shake, museum night-guard frozen bowl."
 }
