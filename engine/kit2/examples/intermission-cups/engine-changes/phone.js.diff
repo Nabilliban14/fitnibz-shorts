@@ -1,0 +1,10 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/phone.js	2026-12-31 11:33:41.795515892 -0600
++++ web/phone.js	2027-01-01 01:52:11.637975225 -0600
+@@ -6,6 +6,7 @@
+ const POS = {};
+ // ---------------- product icons ----------------
+ const ICONS = {
++  reesek: ['bar', '#f2862b', '#7a3a1e'], reesem: ['bag', '#f2862b', '#7a3a1e'], skdip: ['box', '#f4ecd8', '#5a3420'], qpbc: ['box', '#ffffff', '#7a4a2f'], qpbm: ['bag', '#ffffff', '#5a3420'],
+   atkins: ['bar', '#5a3420', '#e8483f'], fudgeb: ['box', '#7a4a2f', '#d63a3a'], kindd: ['bar', '#2a2a2a', '#f2c14e'], fiberb: ['bar', '#7a4a2f', '#56a85e'],
+   hebnog: ['box', '#fff6dc', '#b3263f'], bordnog: ['box', '#ffffff', '#2f6fb3'], calinog: ['bottle', '#f4f1ea', '#2a9d8f'], abnog: ['box', '#4f8fd6', '#ffffff'],
+   tunacan: ['can', '#3d7cc9', '#ffd84a'], puff: ['bar', '#f4ecd8', '#e8483f'], vburger: ['box', '#3f8f4f', '#f2c14e'], grillers: ['box', '#e8833a', '#ffffff'], oatbite: ['bag', '#f4ecd8', '#c98a4a'], mintcookie: ['box', '#56a85e', '#6b3e22'], naked: ['bottle', '#5fb84a', '#fff6d6'], clifb: ['bar', '#3b3f52', '#e8833a'],

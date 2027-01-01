@@ -1,0 +1,11 @@
+# Fuel for Act Two — shot plan (cutting, Type B; 30 fps; voice 29.96 s → N = 899, end card +54)
+| # | frames | VO | picture |
+|---|--------|----|---------|
+| 1 | 0–146 | Harper is cutting, and she stage-manages the Saturday show at her community theater. | Backstage wide: black-brick wall, dark INTERMISSION box sign + clock, the calling desk (binder, blue gooseneck lamp, cue light), king-size PB cup pack. Harper (auburn hair in a ponytail, black crew clothes, headset) at the desk. Chips CUTTING, SATURDAY SHOW. |
+| 2 | 147–303 | Every intermission, a king-size Reese's. Four hundred calories, eight grams of protein. | INTERMISSION lights up (short flash). She takes cups from the open pack one by one (hand to the cup, lift), computed bites at the mouth, chews. Chip EVERY INTERMISSION; card KING-SIZE REESE'S 400 CAL · 8g PROTEIN. |
+| 3 | 304–372 | She calls it fuel for act two. | Toast with the third cup raised high, then a bite. Chip FUEL FOR ACT 2. |
+| 4 | 373–425 | Act two is forty minutes. | Clock + sign framed; she glances up at the clock, takes the last cup, bites. Chip ACT 2 = 40 MIN. |
+| 5 | 426–713 | So she opens Fitnibz … eleven grams of protein. | Phone (top-left): search "peanut butter cups" → Filters → Macros → Goal Presets → Cutting (Reese's rows drop) → Sort by Protein → Quest Peanut Butter Cups (200 cal · 11g) → Meets every filter, Far West H-E-B $9.72 Aisle 6, A2. Captions moved below her face for this shot. |
+| 6 | 714–800 | Still peanut butter cups. Half the calories. | The protein PB cup box on the desk; she takes a cup, bites. Chip STILL PB CUPS; card CALORIES PER PACK 400 → 200. |
+| 7 | 801–898 | Act two is still too long. That one's on the playwright. | Wider: the lit stage beyond the wing, an actor in a top hat mid-monologue. Harper checks her wrist, looks worried, then shrugs. Chip ACT 2 · STILL GOING. |
+Data (PlanetScale read-only, Jan 1): Reese's King Size 2.8 oz (120718, H-E-B 1247932) 79 g = 400 cal, 8 g; Quest 11g Protein PB Cup Twin Packs (172046, H-E-B 5208566) 2 cups 42 g = 200 cal, 11 g; Reese's Miniatures 6 pc 260/6; SkinnyDipped PB cup 80/2; Quest Mini PB Cups 4 cups 150/8. Far West H-E-B (7025 Village Center Dr., Austin) $9.72 (4 ct), Aisle 6, A2.

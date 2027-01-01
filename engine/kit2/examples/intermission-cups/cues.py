@@ -1,0 +1,25 @@
+import sys, math; sys.path.insert(0, 'tools')
+from sfxlib import *
+# Fuel for Act Two (Jan 2): muffled audience, cue-light click, intermission applause + sign pop, wrapper crinkle, cup pickups + chews,
+# toast sparkle, clock ticks on "forty minutes", phone pops/typing/taps/ding, chip pops, clock ticks in act two, shrug boing, end card.
+N = 899
+ONE.append((lib('audience-laugh', 'a', 0.12, 2.0), F(18)))
+ONE.append((tick() * 0.5, F(60))); ONE.append((tick() * 0.4, F(110)))
+for f in [6, 92, 150, 226, 264, 316, 376, 718, 758, 768, 810]: ONE.append((lib('ui-pop', 'ab'[f % 2], 0.4), F(f)))
+for f in [147, 304, 373, 426, 714, 801]: ONE.append((whoosh(0.3, True) * 0.35, F(f)))
+ONE.append((lib('applause', 'a', 0.22, 2.4), F(140)))
+ONE.append((thump(300, 0.08) * 0.4, F(148)))
+ONE.append((lib('bag-crinkle', 'a', 0.3, 0.8), F(156)))
+for p in [160, 246, 300, 382, 722]: ONE.append((lib('bag-crinkle', 'b', 0.18, 0.35), F(p - 2)))
+for b in [188, 214, 262, 278, 348, 402, 748]: ONE.append((lib('chew', 'ab'[b % 2], 0.3, 0.6), F(b + 8)))
+ONE.append((sparkle(0.5, 5) * 0.35, F(318)))
+for f in range(378, 425, 15): ONE.append((tick() * 0.45, F(f)))
+ONE.append((lib('ui-pop', 'a', 0.4), F(440)))
+ONE.append((lib('phone-typing', 'a', 0.35, 0.6), F(458)))
+for f in [454, 480, 492, 516, 530, 550, 592]: ONE.append((tap(), F(f)))
+ONE.append((lib('ui-pop', 'b', 0.4), F(596)))
+ONE.append((lib('ding-correct', 'a', 0.45), F(662))); ONE.append((sparkle(0.6, 6) * 0.4, F(664)))
+for f in range(812, 866, 15): ONE.append((tick() * 0.45, F(f)))
+ONE.append((lib('boing', 'a', 0.3, 0.7), F(868)))
+ONE.append((whoosh(0.4, True, 500, 6000), F(N))); ONE.append((pop(), F(N + 5))); ONE.append((sparkle(0.9, 8), F(N + 12)))
+save()

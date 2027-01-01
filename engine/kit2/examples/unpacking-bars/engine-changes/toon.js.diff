@@ -1,0 +1,33 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/lib/toon.js	2026-12-31 11:33:41.795192543 -0600
++++ web/lib/toon.js	2027-01-01 01:51:36.303110483 -0600
+@@ -2159,7 +2159,7 @@
+             for (const k of [-5, 0, 5]) { const t = R(2 + k, -48); p.stroke([t, [t[0] + k * 0.3 * u, t[1] + 20 * u]], 2.2 * u, "#f2c14e"); }
+             p.dot(hx, hy, 5.5 * u);
+ 
+-        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1","puff1","olive1","candyk","david","granb","kindmax","larab","pretz1","pretzh","pretz3","fudge","fudgeh","gator"].includes(prop)) {
++        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1","puff1","olive1","candyk","david","granb","kindmax","larab","pretz1","pretzh","pretz3","fudge","fudgeh","gator","magbar","enbar","forks2"].includes(prop)) {
+             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+             const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
+             const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"], frap: ["#6b3e22", "#f4ecd8"], ppcafe: ["#f4ecd8", "#7a4a2f"], clif: ["#3b3f52", "#e8833a"], fbar: ["#7cc36a", "#ffffff"], mgbar: ["#fff1d6", "#56a85e"], pnbar: ["#c98a4a", "#e8483f"], tnbar: ["#4f8fd6", "#f2c14e"], candyk: ["#6b3e22", "#e8483f"], david: ["#f4f1ea", "#1f2937"], granb: ["#e9d3a5", "#4f8fd6"], kindmax: ["#2a1630", "#f2a02c"], larab: ["#c98a4a", "#f4ecd8"], gator: ["#23232b", "#f26b1d"] }[prop] || ["#e0a24a", "#6b3e22"];
+@@ -2182,6 +2182,21 @@
+                 }
+                 if ((opts.barLeft ?? 1) < 1) for (let i = 0; i < 3; i++) { const c = R(-5 + i * 5, top); p.ell(c[0], c[1], 2.6 * u, 2.2 * u, "#4a2a18", 0); }
+                 if (prop === "bbar") { const c = R(0, -40); p.ell(c[0], c[1], 5 * u, 3 * u, "#7a4a2f", 0); }
++            } else if (prop === "magbar" || prop === "enbar") { // Jan 2, unpacking-bars: ice cream bar on a wooden stick; opts.barLeft shrinks it from the top (bites)
++                const left = Math.max(0, opts.barLeft ?? 1), top = -8 - 36 * left;
++                Q([[-2.2, 6], [2.2, 6], [2.2, -10], [-2.2, -10]], "#e6c48e", 1.6 * u);
++                if (left > 0.03) {
++                    const body = prop === "magbar" ? "#4a2a18" : "#8a5a36";
++                    Q([[-9, -8], [9, -8], [9, top + 3], [6, top], [-6, top], [-9, top + 3]], body, 2.2 * u);
++                    if (prop === "magbar") { Q([[-6, -11], [-3.5, -11], [-3.5, Math.min(-12, top + 5)], [-6, Math.min(-12, top + 5)]], "#7a4a2f", 0); }
++                    else { for (const k of [-14, -24, -34]) if (k > top + 3) p.band([R(-8, k + 3), R(-2, k - 1), R(3, k + 2), R(8, k - 2)], "#e3b067", 2 * u, 0, "round"); }
++                    if (left < 1) for (let i = 0; i < 3; i++) { const c = R(-5 + i * 5, top + 1); p.ell(c[0], c[1], 2.8 * u, 2.2 * u, prop === "magbar" ? "#f4ecd8" : "#c98a4a", 0); }
++                }
++            } else if (prop === "forks2") { // Jan 2: two forks fanned in one hand
++                for (const a2 of [-0.18, 0.18]) { const c2 = Math.cos(a2), s2 = Math.sin(a2), F = (x, y) => R(x * c2 - y * s2, x * s2 + y * c2);
++                    p.band([F(0, 6), F(0, -26)], "#2a1630", 4.4 * u, 0, "round"); p.band([F(0, 6), F(0, -26)], "#c9ccd2", 2.4 * u, 0, "round");
++                    p.poly([F(-4.5, -26), F(4.5, -26), F(4.5, -30), F(-4.5, -30)].map((q) => q), "#c9ccd2", 1.6 * u);
++                    for (const k of [-3.5, -1.2, 1.2, 3.5]) { p.band([F(k, -29), F(k, -42)], "#2a1630", 2.4 * u, 0, "round"); p.band([F(k, -29), F(k, -42)], "#c9ccd2", 1.2 * u, 0, "round"); } }
+             } else if (prop === "nesq" || prop === "fshake" || prop === "frap" || prop === "ppcafe") {
+                 Q([[-11, -32], [11, -32], [11, 4], [-11, 4]], C[0], 2.4 * u);
+                 Q([[-6, -42], [6, -42], [11, -32], [-11, -32]], C[0], 2.2 * u);
