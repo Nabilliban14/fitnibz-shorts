@@ -3216,7 +3216,7 @@
   "accounts": "TikTok + Instagram",
   "date": "2027-01-02",
   "type": "B",
-  "status": "drafted, awaiting approval"
+  "status": "approved (\"post all\", Jan 1) and scheduled"
  },
  {
   "slot": "12:00",
@@ -3243,7 +3243,8 @@
   "accounts": "TikTok + Instagram + YouTube",
   "date": "2027-01-02",
   "type": "B",
-  "status": "drafted, awaiting approval"
+  "status": "approved (\"post all\", Jan 1) and scheduled",
+  "youtube_id": "wKi9fDZN_KI"
  },
  {
   "slot": "17:00",
@@ -3271,7 +3272,8 @@
   "accounts": "TikTok + Instagram + YouTube",
   "date": "2027-01-02",
   "type": "B",
-  "status": "drafted, awaiting approval"
+  "status": "approved (\"post all\", Jan 1) and scheduled",
+  "youtube_id": "3YZolXMZNW8"
  },
  {
   "slot": "19:00",
@@ -3298,7 +3300,8 @@
   "accounts": "TikTok + Instagram + YouTube + X",
   "date": "2027-01-02",
   "type": "B",
-  "status": "drafted, awaiting approval"
+  "status": "approved (\"post all\", Jan 1) and scheduled",
+  "youtube_id": "KzuSaSafb5k"
  },
  {
   "slot": "22:00",
@@ -3325,6 +3328,6 @@
   "accounts": "TikTok + Instagram",
   "date": "2027-01-02",
   "type": "B",
-  "status": "drafted, awaiting approval"
+  "status": "approved (\"post all\", Jan 1) and scheduled"
  }
 ]
