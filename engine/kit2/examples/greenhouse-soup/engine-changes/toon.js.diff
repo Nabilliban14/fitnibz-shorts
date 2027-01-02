@@ -1,0 +1,95 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/lib/toon.js	2026-12-31 11:33:41.795192543 -0600
++++ web/lib/toon.js	2027-01-02 01:58:08.205833323 -0600
+@@ -1363,6 +1363,64 @@
+     return { x: 300 + 8 * u * facing, y: hc + 20 * u, u };
+ };
+ export { HAIR_STYLES };
++
++// ---- greenhouse-soup (Jan 3): steel thermos whose cup is its own lid, the thermos cup (soup inside), a green watering can with a live stream ----
++export const GHP = { thermos: 1, tcup: 1, wcan: 1 };
++const SOUP = { light: { broth: "#e9b949", bits: [["#f7e3a0", 2.2], ["#fff3cf", 3.2]] }, chunky: { broth: "#efd9a6", bits: [["#fffaf0", 4.6], ["#d9a066", 2.6], ["#f08a3c", 1.8], ["#fffaf0", 4.2]] } };
++const ROT = (hx, hy, ang, u) => { const c = Math.cos(ang), s = Math.sin(ang); return (dx, dy) => [hx + (dx * c - dy * s) * u, hy + (dx * s + dy * c) * u]; };
++/** thermos cup: hand (grip) at the cup body; rim y -12 (half-width 12), base y +8 (half-width 10); lvl 0..1 soup */
++export const drawTcup = (p, hx, hy, u0, ang = 0, lvl = 0, soup = "light", hand = true) => { const u = u0 * 1.2;
++    const R = ROT(hx, hy, ang, u), up = Math.cos(ang) > 0.2;
++    p.poly([R(-12, -12), R(12, -12), R(10, 8), R(-10, 8)], "#2f6f5e", 2.2 * u);
++    p.poly([R(-12, -12), R(12, -12), R(11.7, -8), R(-11.7, -8)], "#c9d1d9", 1.4 * u); // steel rim band
++    p.stroke([R(-6, -5), R(-5, 5)], 1.6 * u, "#4f9a83");
++    if (up) { // the opening seen from slightly above, soup inside
++        const c = R(0, -12); p.ell(c[0], c[1], 11.5 * u, 2.6 * u, "#1d3b33", 1.2 * u, 0, 360, ang * 57.3);
++        if (lvl > 0.02) { const S = SOUP[soup] || SOUP.light, cs = R(0, -12 + 0.6 + 2.2 * (1 - lvl)), rx = 10.6 * u;
++            p.ell(cs[0], cs[1], rx, 2.1 * u, S.broth, 0, 0, 360, ang * 57.3);
++            S.bits.forEach(([col, r], i) => { const b = R(-6 + i * 4.2, -12 + 0.6 + 2.2 * (1 - lvl)); p.ell(b[0], b[1], r * 0.5 * u, r * 0.28 * u, col, 0.8 * u); }); } }
++    if (hand) p.dot(hx, hy, 5.5 * u0);
++};
++/** thermos: hand (grip) at the body centre; base y +24, shoulder -20, mouth -26; lid = the cup screwed on upside down */
++export const drawThermos = (p, hx, hy, u0, ang = 0, lid = 1, steam = 0, hand = true, f = 0) => { const u = u0 * 1.2;
++    const R = ROT(hx, hy, ang, u);
++    p.poly([R(-12, 24), R(12, 24), R(12, -16), R(8, -21), R(-8, -21), R(-12, -16)], "#aeb8c2", 2.2 * u);
++    p.poly([R(-12, 2), R(12, 2), R(12, 12), R(-12, 12)], "#2f6f5e", 1.2 * u); // grip band
++    p.stroke([R(-7, 20), R(-7, -14)], 2.2 * u, "#e4eaef"); // highlight
++    p.poly([R(-8, -21), R(8, -21), R(7.5, -26), R(-7.5, -26)], "#56616b", 1.6 * u); // threaded neck
++    if (lid) drawTcup(p, ...R(0, -38), u, ang + Math.PI, 0, "light", false);
++    else { const m = R(0, -26); p.ell(m[0], m[1], 7.5 * u, 2 * u, "#1d2226", 1.2 * u, 0, 360, ang * 57.3);
++        if (steam > 0.02) { const g = p.g; g.save(); g.globalAlpha = 0.7 * steam; for (let i = 0; i < 3; i++) { const pts = []; for (let t = 0; t <= 1.001; t += 0.1) { const yy = -30 - 22 * t, xx = (i - 1) * 4 + 3 * Math.sin(t * 7 + f * 0.25 + i * 2); pts.push(R(xx, yy)); } p.stroke(pts, 2.2 * u, "#ffffff"); } g.restore(); } }
++    if (hand) p.dot(hx, hy, 5.5 * u0);
++};
++export const thermosMouth = (hx, hy, u, ang = 0) => ROT(hx, hy, ang, u * 1.2)(0, -26);
++/** soup stream from the thermos mouth into the cup: a falling band (gold broth or creamy chunky) with bits in it */
++export const drawPour = (p, a, b, u, k = 1, soup = "light", f = 0) => {
++    const S = SOUP[soup] || SOUP.light, n = 14, pts = [];
++    for (let i = 0; i <= n; i++) { const t = i / n * k, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t * t - 10 * u * Math.sin(Math.PI * t) * 0.3; pts.push([x, y]); }
++    p.band(pts, S.broth, (soup === "chunky" ? 5.2 : 3.6) * u, 1.1 * u, "round");
++    if (soup === "chunky") for (let j = 0; j < 2; j++) { const t = ((f * 0.13 + j * 0.5) % 1) * k, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t * t; p.ell(x, y, 3.2 * u, 2.6 * u, "#fffaf0", 1 * u); }
++    else for (let j = 0; j < 2; j++) { const t = ((f * 0.17 + j * 0.5) % 1) * k, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t * t; p.ell(x, y, 2.6 * u, 1.2 * u, "#f7e3a0", 0.8 * u); }
++};
++/** watering can: hand on the top handle; body y 0..30 below it, spout out to +x ending in a rose; ang tilts the spout down; streamY (card y) = where the water lands */
++export const drawWcan = (p, hx, hy, u, ang = 0, streamY = null, f = 0) => {
++    const R = ROT(hx, hy, ang, u);
++    p.band([R(4, 34), R(30, 12)], "#2f7a3f", 3.4 * u, 1.2 * u, "round"); // spout: from the bottom front of the body up to the rose
++    const rose = R(31, 11); p.ell(rose[0], rose[1], 3.2 * u, 4.8 * u, "#2f7a3f", 1.4 * u, 0, 360, ang * 57.3 - 40);
++    p.poly([R(-20, 10), R(6, 10), R(8, 38), R(-22, 38)], "#3f9a4f", 2.2 * u);
++    p.stroke([R(-16, 16), R(-16, 32)], 2 * u, "#6fc27a");
++    const hc = R(-7, 10); p.arc(hc[0], hc[1], 11 * u, 11 * u, 180 + ang * 57.3, 360 + ang * 57.3, 3.6 * u, INK); p.arc(hc[0], hc[1], 11 * u, 11 * u, 180 + ang * 57.3, 360 + ang * 57.3, 1.8 * u, "#2f7a3f"); // top handle (the hand holds it)
++    if (streamY != null && streamY > rose[1] + 4 * u) { const d = [Math.cos(ang - 0.55), Math.sin(ang - 0.55)];
++        for (let i = -1; i <= 1; i++) { const x0 = rose[0] + d[0] * 3 * u + i * 1.8 * u, y0 = rose[1] + d[1] * 3 * u, x1 = x0 + i * 3.5 * u + 4 * u;
++            p.band([[x0, y0], [x1, streamY]], "#bfe3ff", 1.5 * u, 0.6 * u, "round");
++            for (let j = 0; j < 3; j++) { const t = ((f * 0.11 + j / 3 + i * 0.17) % 1 + 1) % 1; p.ell(x0 + (x1 - x0) * t, y0 + (streamY - y0) * t, 1.8 * u, 2.5 * u, "#d8efff", 0.9 * u); } }
++        p.ell(rose[0] + d[0] * 3 * u + 4 * u, streamY, 8 * u, 2.2 * u, "#bfe3ff", 0.9 * u); }
++    p.dot(hx, hy, 5.5 * u);
++};
++/** things resting on the seat / beside the card: [{ kind: 'thermos', dx (m), y (m, surface height), lid, steam }] */
++export const drawItems = (p, items, u, f = 0) => { for (const it of items || []) { const x = 300 + it.dx / 0.00216, yb = 975 - it.y / 0.00216;
++    if (it.kind === "thermos") drawThermos(p, x, yb - 24 * 1.2 * u, u, 0, it.lid ?? 1, it.steam || 0, false, f);
++    if (it.kind === "tcup") drawTcup(p, x, yb - 8 * 1.2 * u, u, 0, it.lvl || 0, it.soup, false); } };
+ export const bodyFront = (p, o, opts)=>{
+     const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
+@@ -1376,6 +1434,7 @@
+     const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+     const legW = 5.8 * u, footW = 7.5 * u;
+     p.rot = null;
++    if (opts.items) drawItems(p, opts.items, u, opts.fr || 0);
+     if (mode === "sit" && opts.kneesUp) {
+         /* knees drawn later, in front of the torso (very low seat: Dec 31, pudding-cups) */
+     } else if (mode === "sit") {
+@@ -1969,9 +2028,17 @@
+     }
+     const drawFrontArms = ()=>{ for (const a of arms)if (a.front) {
+         drawArm(a);
+-        if (a === arms[0] && arms.length > 1) { if (opts.prop0 && BAGEL[opts.prop0]) drawBagel(p, a.pts[2][0], a.pts[2][1], u, opts.prop0, opts.prop0Ang || 0, opts.bites0 || 0); continue; }
++        if (a === arms[0] && arms.length > 1) { if (opts.prop0 === "thermos") drawThermos(p, a.pts[2][0], a.pts[2][1], u, opts.prop0Ang || 0, opts.lid ?? 0, opts.steam || 0, true, opts.fr || 0); else if (opts.prop0 && BAGEL[opts.prop0]) drawBagel(p, a.pts[2][0], a.pts[2][1], u, opts.prop0, opts.prop0Ang || 0, opts.bites0 || 0); continue; }
+         const [hx, hy] = a.pts[2];
+-        if (BAGEL[prop]) { drawBagel(p, hx, hy, u, prop, opts.propAng || 0, opts.bites || 0); }
++        if (GHP[prop]) {
++            if (prop === "thermos") drawThermos(p, hx, hy, u, opts.propAng || 0, opts.lid ?? 0, opts.steam || 0, true, opts.fr || 0);
++            if (prop === "wcan") drawWcan(p, hx, hy, u, opts.propAng || 0, opts.streamY ?? null, opts.fr || 0);
++            if (prop === "tcup") { drawTcup(p, hx, hy, u, opts.propAng || 0, opts.lvl || 0, opts.soup || "light");
++                if (opts.pour > 0 && opts.prop0 === "thermos") { const a0 = arms[0].pts[2], m = thermosMouth(a0[0], a0[1], u, opts.prop0Ang || 0), c = ROT(hx, hy, opts.propAng || 0, u * 1.2)(0, -11);
++                    drawPour(p, m, c, u, opts.pour, opts.soup || "light", opts.fr || 0); drawTcup(p, hx, hy, u, opts.propAng || 0, opts.lvl || 0, opts.soup || "light"); }
++                if (opts.drop > 0) { const r = ROT(hx, hy, opts.propAng || 0, u * 1.2)(-11, -12), d = opts.drop; p.ell(r[0] - 2 * u * d, r[1] + 3 * u + 6 * u * d, 1.8 * u, (2.2 + 1.2 * d) * u, "#e9b949", 0.9 * u); } }
++        }
++        else if (BAGEL[prop]) { drawBagel(p, hx, hy, u, prop, opts.propAng || 0, opts.bites || 0); }
+         else if (prop === "whistle") { const c = [hx + 1 * u, hy - 9 * u]; p.poly([[c[0] - 8 * u, c[1] - 5 * u], [c[0] + 6 * u, c[1] - 5 * u], [c[0] + 9 * u, c[1] + 4 * u], [c[0] - 8 * u, c[1] + 5 * u]], "#ffd84a", 1.8 * u); p.ell(c[0] - 3 * u, c[1], 2.4 * u, 2.4 * u, "#2a1630", 0); p.dot(hx, hy, 5.5 * u); }
+         else if (prop === "hstick") { const g = opts.stickEnd || [hx + 40 * u, sole - 2 * u], dx = g[0] - hx, dy = g[1] - hy, L = Math.hypot(dx, dy), ex = hx - dx / L * 14 * u, ey = hy - dy / L * 14 * u, bl = opts.stickDir || 1;
+             p.band([[ex, ey], g], "#2a1630", 4.2 * u, 1.6 * u, "round"); p.band([[g[0] - 2 * u * bl, g[1] - 1 * u], [g[0] + 24 * u * bl, g[1] + 1 * u]], "#2a1630", 5.5 * u, 1.6 * u, "round");

@@ -1,0 +1,58 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/lib/toon.js	2026-12-31 11:33:41.795192543 -0600
++++ web/lib/toon.js	2027-01-02 04:46:04.579040217 -0600
+@@ -598,7 +598,9 @@
+ const halfLid = (k)=>k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k;
+ const eyeKind = (k, lid)=>lid >= 1 && k !== "happy" && k !== "squeeze" && k !== "spiral" ? "dash" : lid > 0 ? halfLid(k) : k;
+ const lidOf = (b)=>b === true ? 1 : Number(b) || 0;
+-const eye = (p, kind, x, ey, u, side, look, skin)=>{
++let EYE_UP = 0; // opts.lookUp (Jan 3, observatory-cookie): pupils rise to look at the sky
++const eye = (p, kind, x, ey0, u, side, look, skin)=>{
++    const ey = (kind === "dot" || kind === "small") ? ey0 - EYE_UP * 3.2 * u : ey0;
+     const lx = x + look * 3 * u, lw = 3.8 * u;
+     switch(kind){
+         case "dot":
+@@ -1364,6 +1366,7 @@
+ };
+ export { HAIR_STYLES };
+ export const bodyFront = (p, o, opts)=>{
++    EYE_UP = opts.lookUp || 0;
+     const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
+     const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+@@ -2152,6 +2155,36 @@
+             if (lv > 0.02) { const top = -24 - 18 * lv; Q([[-8.5, -24.5], [-12.4, -32], [-12.4, Math.min(-32, top)], [12.4, Math.min(-32, top)], [12.4, -32], [8.5, -24.5]], opts.glassFill || "#f3e3b8", 0); }
+             const hl = R(-9, -40), hl2 = R(-9, -30); p.stroke([hl, hl2], 1.8 * u, "rgba(255,255,255,0.9)");
+             p.dot(hx, hy, 5.5 * u);
++        } else if (prop === "othin" || prop === "bigcookie") { // Jan 3, observatory-cookie: thin chocolate sandwich cookie (dark wafers, white creme line)
++            // and a big round chocolate-chip cookie; held by the lower edge, bite point on the top edge; opts.barLeft 1..0 bites a notch from the top
++            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
++            const big = prop === "bigcookie", rx = big ? 17 : 10, ry = big ? 14 : 7, cy = big ? -18 : -11, th = big ? 3.4 : 3.2, left = Math.max(0, Math.min(1, opts.barLeft ?? 1));
++            if (left > 0.04) {
++                const bR = rx * 0.62, bites = left < 1 ? [[0, cy - ry - bR * 0.55 + (1 - left) * 2 * ry]] : [];
++                if (left < 1 && left > 0.45) bites.push([rx * 0.45, cy - ry - bR * 0.7 + (1 - left) * 2 * ry]);
++                const shape = (oy, sx = 1) => { const pts = []; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; let x = rx * sx * Math.cos(a), y = cy + oy + ry * sx * Math.sin(a);
++                    for (const [bx, by] of bites) { const dx = x - bx, dy = y - by, d = Math.hypot(dx, dy); if (d < bR) { const k = bR / Math.max(d, 1e-3); x = bx + dx * k; y = by + dy * k; } }
++                    pts.push(R(x, y)); } return pts; };
++                if (big) {
++                    p.poly(shape(th), "#a8652e", 2 * u);
++                    const top = shape(0); p.poly(top, "#d9974f", 2 * u);
++                    p.clip(top, () => { for (const [a2, b2] of [[-10, -6], [6, -11], [12, 2], [-3, 7], [-14, 5], [2, -2], [9, 11], [-7, -14], [15, -6]]) { const c = R(a2, cy + b2); p.ell(c[0], c[1], 2.8 * u, 2.2 * u, "#3b1f14", 0); }
++                        const h1 = R(-8, cy - 10); p.ell(h1[0], h1[1], 6 * u, 3 * u, "rgba(255,225,170,0.35)", 0); });
++                    p.poly(top, null, 2 * u);
++                } else {
++                    p.poly(shape(th * 1.2), "#24140f", 1.6 * u);
++                    p.poly(shape(th * 0.6, 0.97), "#fbf7ec", 1.2 * u);
++                    const top = shape(0); p.poly(top, "#3a2219", 1.6 * u);
++                    p.clip(top, () => { const c = R(0, cy); p.ell(c[0], c[1], rx * 0.62 * u, ry * 0.62 * u, "rgba(150,105,80,0.45)", 1.0 * u); const h1 = R(-4, cy - 3); p.ell(h1[0], h1[1], 3 * u, 1.4 * u, "rgba(255,255,255,0.25)", 0); });
++                }
++            }
++            p.dot(hx, hy, 5.5 * u);
++        } else if (prop === "flashl") { // flashlight (Jan 1 night-guard-ramen; Jan 3: opts.lit = lens colour, e.g. red night-vision light): barrel, wider head, lens at the top
++            const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
++            p.band([R(0, 10), R(0, -24)], "#2a2d35", 10 * u, 1.6 * u, "round");
++            p.poly([R(-7, -22), R(7, -22), R(9, -38), R(-9, -38)], "#3b3f4a", 1.6 * u);
++            const L0 = R(0, -38); p.ell(L0[0], L0[1], 8.5 * u, 3.2 * u, opts.lit === false ? "#c9ccd2" : (typeof opts.lit === "string" ? opts.lit : "#fff3b0"), 1.4 * u, 0, 360, A * 180 / Math.PI);
++            p.dot(hx, hy, 5.5 * u);
+         } else if (prop === "noodfork") {
+             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+             p.band([R(0, 4), R(2, -40)], "#c9ccd2", 3 * u, 1.2 * u, "round");

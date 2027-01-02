@@ -1,0 +1,24 @@
+# Only Thing Not Growing — shot plan (bulking, Type B, Jan 3 12:00 PM; 30 fps; voice 30.20 s → N = 912, end card +54 = 966 frames, 32.2 s)
+| # | frames | VO | picture |
+|---|--------|----|---------|
+| 1 | 0–141 | Luca is bulking, and his lunch is a thermos of Progresso Light soup. | NEW set: glass greenhouse at midday (white frames, faint glass, hills outside), potting bench behind, Luca (NEW: lanky, wavy sandy-blond hair, light stubble, rust long-sleeve, olive apron, tan pants, green rubber boots) seated on a wooden crate (op.seat 0.42). Left hand holds the steel thermos, right hand twists the cup-lid off (18–58), lifts and flips it upright (58–74), pours golden broth with noodle bits from the thermos mouth into the cup (74–116, level rises), sets the thermos on the crate beside him and lets go (116–138). Chip BULKING (y 190, clear of his hair). Captions for this shot sit at y 1560 so they never cover the thermos as he sets it down. |
+| 2 | 142–218 | Two cups: a hundred forty calories. | Medium: two sips, rim computed onto the open mouth (biteHand 'tcup', peaks ~159/195); card PROGRESSO LIGHT · 2 CUPS · 140 CAL · 10g PROTEIN. |
+| 3 | 219–339 | He works in a greenhouse. The plants get fed every two hours. | Centre aisle, static camera: he strolls toward camera with the green watering can held out over the right bench; water leaves the rose and lands on the seedling trays. Chips 10:00 FEED / 12:00 FEED. |
+| 4 | 340–392 | Luca gets the soup. | Back on the crate (medium): the empty cup at the lips in the same computed sip pose as shot 2 (biteHand, rim on the lips, base low on the hand side), one last drop 356–378, then the cup lowers (380–388) and a nervous look. Pill JUST THE SOUP. |
+| 5 | 393–457 | He waters four hundred plants a day, | High wide over both benches; Luca small in the aisle, watering. Counter chip → 400 PLANTS. |
+| 6 | 458–527 | and he's the only thing in here not growing. | Beside the row of tall staked tomatoes (2.35 m, taller than him); they stretch from 93 % to full height as he looks up, nervous. Chips FED EVERY 2 HRS / LUCA: 140 CAL SOUP (joke on the soup). |
+| 7 | 528–735 | So he asks Nibz, in Fitnibz, for a soup with more calories. Campbell's Chunky chicken and dumplings. | On the crate with the phone (thermos lid back on, on the crate). Phone (top-left, one opaque sliding layer): Home → tap Chat → "Talk to Nibz about groceries" → types "I'm bulking. Soup with more calories?" → thinking dots → "Try a heartier soup. These have more calories per serving:" + cards Campbell's Chunky Chicken & Dumplings (310 cal · 12g protein), Progresso Light Chicken & Dumpling (70 cal · 5g protein per cup) → tap Chunky → sheet 15.25 oz bowl, Meets every filter, Far West H-E-B (real logo) In stock, Aisle 5, B6, $1.98. Phone off by 724. |
+| 8 | 736–809 | Three hundred ten calories, same thermos. | Next day, same crate, same thermos: pours thick creamy soup with dumplings into the same cup, sets the thermos down, sips (peak ~791). Chips NEXT DAY, SAME THERMOS; card PER LUNCH 140 cal → 310 CAL. Fanfare sting on the swap. |
+| 9 | 810–911 | The tomatoes are still winning. It's closer. | Beside the tall tomatoes, holding the cup of chunky soup; raises it on "It's closer", proud nod, grin. Chip TOMATOES 1 · LUCA 0.5. |
+
+Product data (PlanetScale, read-only, Jan 2): Progresso Light Chicken & Dumpling Soup 18.5 oz (id 175465, H-E-B 1280657) = 70 cal / 5 g protein per cup (thermos of 2 cups = 140 cal / 10 g); Campbell's Chunky Creamy Chicken & Dumplings Soup 15.25 oz bowl (id 170848, H-E-B 569229) = 310 cal / 12 g; Far West H-E-B (store 96): Aisle 5, B6, $1.98, in stock.
+
+Music: cozy-vlog_cozy-vlog-stroll (0–18 s) → cute-lofi_bunny-cloud-drift (17.6 s → end card) + sting_triumphant-tiny-fanfare-b at 24.45 s (the swap). Voice Adam. Mix: music −5.6 dB vs voice, −14.6 LUFS, TP −1.6 dBFS.
+
+Engine changes (engine-changes/, diffs against lib-latest + full copies):
+- toon.js: greenhouse props — `thermos` (steel thermos whose cup is its own lid: `lid`, `steam`, tilts with propAng / `prop0Ang`; usable as `prop0` in the left hand), `tcup` (thermos cup with `lvl` 0..1 and `soup` 'light' | 'chunky'; `pour` draws the stream from the left-hand thermos mouth into the cup; `drop` = last drop), `wcan` (watering can held by its top handle, tilt with propAng, `streamY` = card y where the water lands), and `opts.items` (things resting beside a seated card, e.g. the thermos on the crate). Thermos + cup are drawn at 1.2× u.
+- kit.js: BITE.tcup [-11, -14.4] (left rim of the cup).
+- align.py: OOV progresso, luca.
+- main.js, phone.js: unchanged.
+
+Review fixes (Jan 3): shot 4 cup no longer tips over the eye (reviewer must-fix); top chips in the wide crate shots (BULKING, NEXT DAY, SAME THERMOS) moved to y 190 after the checker caught them touching the head box once the wide camera moved closer; shot-1 captions lowered. Checker 0 on all 912 frames after the fixes.

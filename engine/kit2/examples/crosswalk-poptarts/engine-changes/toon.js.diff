@@ -1,0 +1,118 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/lib/toon.js	2026-12-31 11:33:41.795192543 -0600
++++ web/lib/toon.js	2027-01-02 05:21:15.983558384 -0600
+@@ -1355,6 +1355,65 @@
+ };
+ /** Mouth anchor of a front card in card design units (x right, y down; sole at 975) plus the unit u.
+  *  Use it to put a held food's bite point exactly at the mouth (see kit.js biteHand). */
++
++// ---- Jan 3 (crosswalk-poptarts): toaster pastries + silver foil pouch ----
++// drawTart: flat pastry held at its bottom edge (hand at 0,0), 26 u wide, 36 u tall; kind 'ptart' (pale crust, white frosting, pink sprinkles)
++// or 'lpast' (golden crust, pink frosting stripe, optional wrapper round the lower third); left 0..1 = pastry left (bitten from the top, hand end stays);
++// clipY (card y) hides everything below that line (the part still inside the pouch)
++export const TART_H = 36;
++export const drawTart = (p, hx, hy, u, kind, A = 0, left = 1, o2 = {})=>{
++    const ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy)=>[hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
++    const top = 4 - TART_H * left, gold = kind === 'lpast';
++    const body = ()=>{
++        if (left > 0.02) {
++            const pts = [R(-13, 4), R(13, 4)];
++            if (left < 0.995) { for (let i = 0; i <= 12; i++) { const x = 13 - i * 26 / 12, d = Math.abs(Math.sin(i * Math.PI / 4)); pts.push(R(x, top + 4 * d)); } }
++            else { pts.push(R(13, top + 3), R(11, top), R(-11, top), R(-13, top + 3)); }
++            p.poly(pts, gold ? '#d9953f' : '#efc88e', 2.2 * u);
++            const ft = top + 4.5, fb = -1;
++            if (ft < fb - 2) {
++                if (!gold) { p.poly([R(-9.5, fb), R(9.5, fb), R(9.5, ft), R(-9.5, ft)], '#fdf4f6', 0);
++                    for (const [a, b, c] of [[-6, -5, '#e0457b'], [4, -8, '#f06ea9'], [-2, -13, '#d63a5a'], [6, -17, '#e0457b'], [-6, -20, '#f06ea9'], [1, -24, '#d63a5a'], [5, -27, '#f06ea9'], [-4, -28, '#e0457b'], [0, -4, '#f06ea9']]) { if (b < ft + 1.5 || b > fb - 1) continue; const q = R(a, b); p.ell(q[0], q[1], 1.6 * u, 1.1 * u, c, 0); } }
++                else { const cy = (y)=>Math.max(y, top + 1.5); // ONE pink frosting stripe across the golden crust, no sprinkles (review Jan 3)
++                    p.poly([R(-11, cy(-9)), R(11, cy(-16)), R(11, cy(-21)), R(-11, cy(-14))], '#f59ac0', 1.2 * u);
++                    for (const [a, b] of [[-7, -25], [0, -27], [7, -25], [-7, -4], [7, -4]]) { if (b < top + 2) continue; const q = R(a, b); p.ell(q[0], q[1], 0.9 * u, 0.9 * u, '#b87a30', 0); } }
++            }
++        }
++        if (gold && o2.wrap) { const wt = Math.max(-3, top + 1); // wrapper only round the held end p.poly([R(-14.5, 6), R(14.5, 6), R(14.5, wt + 2), R(9, wt - 2), R(4, wt + 1), R(-2, wt - 2), R(-8, wt + 1), R(-14.5, wt - 1)], '#7a57c2', 2 * u);
++            p.band([R(-14, 2), R(14, 2)], '#c9ccd2', 1.6 * u, 0); }
++    };
++    if (o2.clipY !== undefined) p.clip([[hx - 80 * u, o2.clipY], [hx + 80 * u, o2.clipY], [hx + 80 * u, hy - 120 * u], [hx - 80 * u, hy - 120 * u]], body); else body();
++};
++// drawPouch: silver foil two-pastry pouch held at its bottom (hand at 0,0): 32 u wide, 42 u tall. o2.open 0..1 (top torn, the torn strip folds down
++// the back-right and stays attached), o2.n pastries peeking from the opening (0..2), o2.crumple 0..1 (empty pouch squashed)
++export const POUCH = { w: 32, h: 42, open: -34 };
++/** strip corners (pouch u, hand at 0,0) at tear progress k; [1] is the free end the tearing hand pinches */
++export const pouchStrip = (k)=>{ const W2 = POUCH.w / 2, oy = POUCH.open, top = -POUCH.h + 4, a = -Math.min(1, k) * 4.6, hx = -W2, hy = oy;
++    const rot = (x, y)=>{ const dx = x - hx, dy = y - hy; return [hx + dx * Math.cos(a) - dy * Math.sin(a), hy + dx * Math.sin(a) + dy * Math.cos(a)]; };
++    return [rot(-W2, oy), rot(W2, oy), rot(W2, top), rot(-W2, top)]; };
++export const drawPouch = (p, hx, hy, u, A = 0, o2 = {})=>{
++    const ca = Math.cos(A), sa = Math.sin(A), cr = o2.crumple || 0, R = (dx, dy)=>{ const y = dy * (1 - 0.3 * cr), x = dx * (1 - 0.12 * cr) + cr * 0.12 * y; return [hx + (x * ca - y * sa) * u, hy + (x * sa + y * ca) * u]; };
++    const op = o2.open || 0, n = o2.n ?? 2, W2 = POUCH.w / 2, top = -POUCH.h + 4, oy = POUCH.open;
++    // pastries peeking out of the opening (behind the foil front)
++    if (op > 0.6) for (let i = n - 1; i >= 0; i--) { const dx = i ? -3 : 2, dy = i ? -3 : 0;
++        p.poly([R(-11 + dx, oy + 4), R(11 + dx, oy + 4), R(11 + dx, oy - 6 + dy), R(9 + dx, oy - 8 + dy), R(-9 + dx, oy - 8 + dy), R(-11 + dx, oy - 6 + dy)], '#efc88e', 1.8 * u);
++        p.poly([R(-8 + dx, oy + 2), R(8 + dx, oy + 2), R(8 + dx, oy - 5 + dy), R(-8 + dx, oy - 5 + dy)], '#fdf4f6', 0);
++        for (const a of [-5, 0, 5]) { const q = R(a + dx, oy - 2 + dy); p.ell(q[0], q[1], 1.3 * u, 0.9 * u, a ? '#e0457b' : '#f06ea9', 0); } }
++    // foil body (crimped bottom; top crimp while sealed, jagged tear once open)
++    const pts = [];
++    for (let i = 0; i <= 10; i++) pts.push(R(-W2 + i * POUCH.w / 10, 6 + (i % 2 ? 2 : 0)));
++    const tTop = op > 0.02 ? oy : top;
++    for (let i = 0; i <= 10; i++) { const x = W2 - i * POUCH.w / 10; pts.push(R(x, tTop - (op > 0.02 ? (i % 2 ? 1.5 : -0.5) : (i % 2 ? 2 : 0)))); }
++    p.poly(pts, '#c9ccd2', 2.2 * u);
++    p.poly([R(-W2 + 3, 4), R(-W2 + 7, 4), R(-W2 + 7, tTop + 3), R(-W2 + 3, tTop + 3)], '#eef0f3', 0);
++    p.poly([R(W2 - 9, 4), R(W2 - 7, 4), R(W2 - 7, tTop + 3), R(W2 - 9, tTop + 3)], '#a9adb6', 0);
++    if (!cr) { p.poly([R(-W2 + 1, -12), R(W2 - 1, -18), R(W2 - 1, -26), R(-W2 + 1, -20)], '#f06ea9', 0); // pink band across the foil (no logo)
++        for (const [a, b2] of [[-6, -8], [5, -30]]) { const q = R(a, b2); p.ell(q[0], q[1], 2.2 * u, 1.2 * u, '#ffffff', 0); } }
++    else for (const [a, b, c2] of [[-8, -12, -2], [4, -20, 9], [-5, -26, 3]]) p.stroke([R(a, b), R(c2, b + 4)], 1.3 * u, '#9ea3ad');
++    // the torn strip: hinged at the left end of the opening; as it tears it swings up and over to the left and hangs there (still attached)
++    if (op > 0.02) { const st = pouchStrip(op), q = st.map(([x, y])=>R(x, y)); p.poly(q, '#b9bdc6', 1.8 * u); }
++    p.dot(hx, hy, 5.5 * u); if (o2.gloves) { p.dot(hx, hy, 9.5 * u); p.dot(hx, hy, 7.2 * u, o2.gloves); }
++};
+ export const mouthAnchor = (o, opts = {})=>{
+     const { mode = "march", facing = 0, seed = 1 } = opts;
+     const Bd = BUILD[o.build ?? "adult"], H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975;
+@@ -1764,8 +1823,10 @@
+         p.gradFill(sp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+         p.inkRing(sp, ow * 0.9, thick);
+     } else {
++        if (o.backpack) p.poly(rrect(tcx - 1.22 * T.a, chin + 0.04 * HH, tcx + 1.22 * T.a, torsoBot - 0.02 * HH, 10 * u), o.backpack, 2.2 * u); // school backpack behind the torso (Jan 3, crosswalk-poptarts)
+         p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+         p.clip(tp, ()=>{
++            if (o.backpack) for (const sd of [-1, 1]) p.band([[tcx + sd * 0.62 * T.a, chin - 0.04 * HH], [tcx + sd * 0.72 * T.a, chin + 0.62 * (torsoBot - chin)]], shade(o.backpack, 0.78), 5.5 * u, 1.2 * u);
+             if (o.puffer) for (let i = 0; i < 6; i++) { const y = chin + 0.08 * HH + i * 0.2 * HH; p.stroke([[tcx - 1.4 * T.a, y], [tcx - 0.3 * T.a, y + 3 * u], [tcx + 0.3 * T.a, y + 3 * u], [tcx + 1.4 * T.a, y]], 1.8 * u, shade(o.jacket, 0.72)); }
+             if (o.puffer) p.band([[tcx + 2 * u * facing, chin - 0.05 * HH], [tcx + 2 * u * facing, torsoBot + 0.1 * HH]], shade(o.jacket, 0.6), 1.6 * u, 0);
+             if (o.hoodie) { const px0 = tcx - 0.62 * T.a, px1 = tcx + 0.62 * T.a, py0 = torsoBot - 0.42 * HH, py1 = torsoBot - 0.06 * HH;
+@@ -1829,7 +1890,9 @@
+             if (o.vest) { const L = torsoBot - chin;
+                 for (const sd of [-1, 1]) { p.poly([[tcx + sd * 17 * u, chin - 0.06 * HH], [tcx + sd * 1.6 * T.a, chin - 0.06 * HH], [tcx + sd * 1.6 * T.a, torsoBot + 0.1 * HH], [tcx + sd * 21 * u, torsoBot + 0.1 * HH]], o.vest, 1.8 * u);
+                     for (const k of [0.42, 0.7]) p.band([[tcx + sd * 19 * u, chin + k * L], [tcx + sd * 1.6 * T.a, chin + k * L]], "#e9eef3", 0.06 * HH, 1.2 * u); }
+-                const bx = tcx - 34 * u, by = chin + 0.2 * L; p.poly([[bx, by - 9 * u], [bx + 8 * u, by - 5 * u], [bx + 6 * u, by + 5 * u], [bx, by + 10 * u], [bx - 6 * u, by + 5 * u], [bx - 8 * u, by - 5 * u]], "#e8c45a", 1.6 * u); }
++                if (o.vpocket) { const px0 = tcx + 24 * u, py0 = chin + 0.5 * L; p.poly(rrect(px0, py0, px0 + 26 * u, py0 + 22 * u, 3 * u), shade(o.vest, 0.9), 1.6 * u); // vest pocket (Jan 3)
++                    if (o.vpocket > 1) p.poly([[px0 + 5 * u, py0 + 2 * u], [px0 + 9 * u, py0 - 9 * u], [px0 + 19 * u, py0 - 7 * u], [px0 + 21 * u, py0 + 2 * u]], "#c9ccd2", 1.4 * u); } // folded wrapper tucked in
++                if (!o.noBadge) { const bx = tcx - 34 * u, by = chin + 0.2 * L; p.poly([[bx, by - 9 * u], [bx + 8 * u, by - 5 * u], [bx + 6 * u, by + 5 * u], [bx, by + 10 * u], [bx - 6 * u, by + 5 * u], [bx - 8 * u, by - 5 * u]], "#e8c45a", 1.6 * u); } }
+             if (o.collar) {
+                 const vx = tcx + 2 * u * facing, top = chin - 0.06 * HH, vb = chin + (o.lapel ? 0.55 : 0.3) * HH;
+                 p.poly([
+@@ -1969,9 +2032,14 @@
+     }
+     const drawFrontArms = ()=>{ for (const a of arms)if (a.front) {
+         drawArm(a);
+-        if (a === arms[0] && arms.length > 1) { if (opts.prop0 && BAGEL[opts.prop0]) drawBagel(p, a.pts[2][0], a.pts[2][1], u, opts.prop0, opts.prop0Ang || 0, opts.bites0 || 0); continue; }
++        if (a === arms[0] && arms.length > 1) { if (opts.prop0 && BAGEL[opts.prop0]) drawBagel(p, a.pts[2][0], a.pts[2][1], u, opts.prop0, opts.prop0Ang || 0, opts.bites0 || 0);
++            else if (opts.prop0 === 'tpouch') drawPouch(p, a.pts[2][0], a.pts[2][1], u, opts.prop0Ang || 0, { ...(opts.pouch || {}), gloves: o.gloves });
++            continue; }
+         const [hx, hy] = a.pts[2];
+         if (BAGEL[prop]) { drawBagel(p, hx, hy, u, prop, opts.propAng || 0, opts.bites || 0); }
++        else if (prop === 'ptart' || prop === 'lpast') { drawTart(p, hx, hy, u, prop, opts.propAng || 0, opts.barLeft ?? 1, { wrap: opts.wrap, clipY: opts.fromPouch && arms[0] ? arms[0].pts[2][1] + POUCH.open * u : undefined }); p.dot(hx, hy, 5.5 * u);  if (o.gloves) { p.dot(hx, hy, 9.5 * u); p.dot(hx, hy, 7.2 * u, o.gloves); } }
++        else if (prop === 'tpouch') drawPouch(p, hx, hy, u, opts.propAng || 0, { ...(opts.pouch || {}), gloves: o.gloves });
++        else if (prop === 'wrapf') { const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy)=>[hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u]; p.poly([R(-7, 3), R(8, 4), R(9, -8), R(2, -11), R(-6, -9)], '#7a57c2', 1.8 * u); p.band([R(-6, -2), R(8, -1)], '#c9ccd2', 1.4 * u, 0); p.dot(hx, hy, 5.5 * u);  if (o.gloves) { p.dot(hx, hy, 9.5 * u); p.dot(hx, hy, 7.2 * u, o.gloves); } }
+         else if (prop === "whistle") { const c = [hx + 1 * u, hy - 9 * u]; p.poly([[c[0] - 8 * u, c[1] - 5 * u], [c[0] + 6 * u, c[1] - 5 * u], [c[0] + 9 * u, c[1] + 4 * u], [c[0] - 8 * u, c[1] + 5 * u]], "#ffd84a", 1.8 * u); p.ell(c[0] - 3 * u, c[1], 2.4 * u, 2.4 * u, "#2a1630", 0); p.dot(hx, hy, 5.5 * u); }
+         else if (prop === "hstick") { const g = opts.stickEnd || [hx + 40 * u, sole - 2 * u], dx = g[0] - hx, dy = g[1] - hy, L = Math.hypot(dx, dy), ex = hx - dx / L * 14 * u, ey = hy - dy / L * 14 * u, bl = opts.stickDir || 1;
+             p.band([[ex, ey], g], "#2a1630", 4.2 * u, 1.6 * u, "round"); p.band([[g[0] - 2 * u * bl, g[1] - 1 * u], [g[0] + 24 * u * bl, g[1] + 1 * u]], "#2a1630", 5.5 * u, 1.6 * u, "round");
+@@ -2872,8 +2940,11 @@
+         p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm);
+         p.dot(far[2][0], far[2][1], 5.5 * u);
+     }
++    if (o.backpack) { const bx0 = tcx - 1.6 * T.a, bx1 = tcx - 0.45 * T.a, by0 = chin + 0.02 * HH, by1 = torsoBot - 0.04 * HH; // school backpack on the back (Jan 3)
++        p.poly(rrect(bx0, by0, bx1, by1, 9 * u), o.backpack, 2.2 * u); p.poly(rrect(bx0 - 4 * u, by0 + 0.5 * (by1 - by0), bx0 + 0.55 * (bx1 - bx0), by1 - 5 * u, 5 * u), shade(o.backpack, 0.82), 1.8 * u); }
+     p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+     p.clip(tp, ()=>{
++        if (o.backpack) p.band([[tcx - 0.25 * T.a, chin - 0.02 * HH], [tcx - 0.45 * T.a, torsoBot - 0.25 * HH]], shade(o.backpack, 0.7), 4.5 * u, 1.2 * u);
+         if (o.belt) p.band([
+             [
+                 tcx - 0.65 * T.a,

@@ -1,0 +1,88 @@
+--- /home/claude/fitnibz-shorts/engine/kit2/lib-latest/lib/toon.js	2026-12-31 11:33:41.795192543 -0600
++++ web/lib/toon.js	2027-01-02 05:31:25.853311069 -0600
+@@ -805,6 +805,7 @@
+             break;
+     }
+ };
++let LIPS = null;
+ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache, stout = false)=>{
+     const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
+     const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
+@@ -827,6 +828,7 @@
+     }
+     const mx = cx + 8 * u * facing, my = cy + 20 * u;
+     mouth(p, F.mouth, mx, my, u);
++    if (LIPS && ["dash", "smile", "smileWide", "smirk"].includes(F.mouth)) p.ell(mx, my + 2.6 * u, 4 * u, 1.7 * u, LIPS, 0); // o.lips: lipstick accent (dealership-frap)
+     if (moustache) for (const s of [
+         -1,
+         1
+@@ -1363,6 +1365,33 @@
+     return { x: 300 + 8 * u * facing, y: hc + 20 * u, u };
+ };
+ export { HAIR_STYLES };
++// dealership-frap (Jan 3): glass coffee bottles (tan Frappuccino-style "frapg" / dark mocha protein coffee "sbcp", white cap), water bottle,
++// car key fob, a loose bottle cap. Drawn in the prop hand (op.prop) or the other hand (op.prop0 with op.prop0Ang). o.capOff / o.empty via opts.
++export const DEALER_PROPS = ["frapg", "sbcp", "wbottle", "keys", "cap"];
++const drawDealerProp = (p, hx, hy, u, prop, A, opts = {})=>{
++    const ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
++    const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
++    if (prop === "wbottle") {
++        Q([[-9, 6], [9, 6], [9, -34], [4, -42], [-4, -42], [-9, -34]], "#cfeaf7", 2.2 * u);
++        Q([[-9, -22], [9, -22], [9, -10], [-9, -10]], "#ffffff", 0); Q([[-9, -18], [9, -18], [9, -14], [-9, -14]], "#4f8fd6", 0);
++        Q([[-5, -42], [5, -42], [5, -49], [-5, -49]], "#2f6fb3", 1.8 * u);
++        p.stroke([R(-6, -30), R(-6, 0)], 1.8 * u, "rgba(255,255,255,0.9)");
++    } else if (prop === "keys") {
++        p.ell(hx + 2 * u, hy - 4 * u, 5 * u, 5 * u, null, 1.8 * u);
++        p.poly([[hx - 1 * u, hy - 2 * u], [hx + 11 * u, hy - 2 * u], [hx + 11 * u, hy + 18 * u], [hx - 1 * u, hy + 18 * u]], "#23232b", 1.8 * u);
++        p.ell(hx + 5 * u, hy + 5 * u, 2.6 * u, 2.6 * u, "#e8483f", 0);
++        p.poly([[hx - 7 * u, hy], [hx - 3 * u, hy], [hx - 3 * u, hy + 15 * u], [hx - 7 * u, hy + 13 * u]], "#c9ccd2", 1.4 * u);
++    } else if (prop === "cap") { // the same white cap, pinched between finger and thumb: drawn over the hand dot so it never reads as a dark square
++        p.dot(hx, hy, 5.5 * u); Q([[-6, -13], [6, -13], [6, -5], [-6, -5]], "#ffffff", 1.8 * u); return;
++    } else {
++        const body = prop === "sbcp" ? "#4a2c1c" : opts.empty ? "#ead9c2" : "#c89b6d", band = prop === "sbcp" ? "#c89b6d" : "#f4ecd8", stripe = prop === "sbcp" ? "#f4ecd8" : "#6b3e22";
++        Q([[-11, 6], [11, 6], [11, -24], [5, -33], [5, -42], [-5, -42], [-5, -33], [-11, -24]], body, 2.4 * u);
++        Q([[-11, -14], [11, -14], [11, -2], [-11, -2]], band, 0); Q([[-11, -9], [11, -9], [11, -6], [-11, -6]], stripe, 0);
++        if (!opts.capOff) Q([[-6, -41], [6, -41], [6, -48], [-6, -48]], "#ffffff", 1.8 * u);
++        p.stroke([R(-7, -22), R(-7, 2)], 1.8 * u, "rgba(255,255,255,0.75)");
++    }
++    p.dot(hx, hy, 5.5 * u);
++};
+ export const bodyFront = (p, o, opts)=>{
+     const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
+@@ -1917,6 +1946,9 @@
+             if (o.jersey) { for (const [yy, ww] of [[torsoBot - 0.22 * HH, 0.1 * HH], [torsoBot - 0.36 * HH, 0.045 * HH]]) p.band([[tcx - 2 * T.a, yy], [tcx + 2 * T.a, yy]], o.jersey, ww, 0);
+                 p.band([[tcx - 2 * T.a, chin + 0.03 * HH], [tcx + 2 * T.a, chin + 0.03 * HH]], o.jersey, 0.07 * HH, 0);
+                 if (o.num) { p.ell(tcx, chin + 0.32 * HH, 15 * u, 15 * u, o.jersey, 1.6 * u); p.ell(tcx, chin + 0.32 * HH, 7 * u, 7 * u, o.jacket, 0); } }
++            if (o.namebadge) { const L = torsoBot - chin, bx = tcx + 26 * u, by = chin + 0.3 * L; // gold name badge on the chest (dealership-frap)
++                p.poly([[bx - 10 * u, by - 4 * u], [bx + 10 * u, by - 4 * u], [bx + 10 * u, by + 4 * u], [bx - 10 * u, by + 4 * u]], o.namebadge, 1.4 * u);
++                p.stroke([[bx - 6 * u, by], [bx + 6 * u, by]], 1.2 * u, "#8a6a1a"); }
+             if (o.lanyard) { const L = torsoBot - chin, bx = tcx + 24 * u, by = chin + 0.5 * L;
+                 p.stroke([[tcx - 20 * u, chin - 0.04 * HH], [bx - 4 * u, by - 14 * u]], 2.4 * u, o.lanyard); p.stroke([[tcx + 22 * u, chin - 0.04 * HH], [bx + 2 * u, by - 14 * u]], 2.4 * u, o.lanyard);
+                 p.poly([[bx - 12 * u, by - 15 * u], [bx + 12 * u, by - 15 * u], [bx + 12 * u, by + 17 * u], [bx - 12 * u, by + 17 * u]], "#ffffff", 1.6 * u);
+@@ -1969,13 +2001,14 @@
+     }
+     const drawFrontArms = ()=>{ for (const a of arms)if (a.front) {
+         drawArm(a);
+-        if (a === arms[0] && arms.length > 1) { if (opts.prop0 && BAGEL[opts.prop0]) drawBagel(p, a.pts[2][0], a.pts[2][1], u, opts.prop0, opts.prop0Ang || 0, opts.bites0 || 0); continue; }
++        if (a === arms[0] && arms.length > 1) { if (opts.prop0 && BAGEL[opts.prop0]) drawBagel(p, a.pts[2][0], a.pts[2][1], u, opts.prop0, opts.prop0Ang || 0, opts.bites0 || 0); else if (DEALER_PROPS.includes(opts.prop0)) drawDealerProp(p, a.pts[2][0], a.pts[2][1], u, opts.prop0, opts.prop0Ang || 0, { capOff: opts.capOff0, empty: opts.empty0 }); continue; }
+         const [hx, hy] = a.pts[2];
+         if (BAGEL[prop]) { drawBagel(p, hx, hy, u, prop, opts.propAng || 0, opts.bites || 0); }
+         else if (prop === "whistle") { const c = [hx + 1 * u, hy - 9 * u]; p.poly([[c[0] - 8 * u, c[1] - 5 * u], [c[0] + 6 * u, c[1] - 5 * u], [c[0] + 9 * u, c[1] + 4 * u], [c[0] - 8 * u, c[1] + 5 * u]], "#ffd84a", 1.8 * u); p.ell(c[0] - 3 * u, c[1], 2.4 * u, 2.4 * u, "#2a1630", 0); p.dot(hx, hy, 5.5 * u); }
+         else if (prop === "hstick") { const g = opts.stickEnd || [hx + 40 * u, sole - 2 * u], dx = g[0] - hx, dy = g[1] - hy, L = Math.hypot(dx, dy), ex = hx - dx / L * 14 * u, ey = hy - dy / L * 14 * u, bl = opts.stickDir || 1;
+             p.band([[ex, ey], g], "#2a1630", 4.2 * u, 1.6 * u, "round"); p.band([[g[0] - 2 * u * bl, g[1] - 1 * u], [g[0] + 24 * u * bl, g[1] + 1 * u]], "#2a1630", 5.5 * u, 1.6 * u, "round");
+             p.band([[hx - dx / L * 10 * u, hy - dy / L * 10 * u], [hx + dx / L * 16 * u, hy + dy / L * 16 * u]], "#f2f0ea", 4.2 * u, 0); p.dot(hx, hy, 5.5 * u); if (o.gloves) { p.dot(hx, hy, 9.5 * u); p.dot(hx, hy, 7.2 * u, o.gloves); } }
++        else if (DEALER_PROPS.includes(prop)) drawDealerProp(p, hx, hy, u, prop, opts.propAng || 0, opts);
+         else if (prop === "icecream") {
+             p.poly([
+                 [
+@@ -2530,7 +2563,9 @@
+         p.shadedFill(bp, o.sbeard, mul(o.sbeard, SH_FELT), light, H.a, 0.35); p.poly(bp, null, ow * 0.7);
+         p.ell(bx, by + 4 * u, 13 * u, 6 * u, skin, 0);
+     }
++    LIPS = o.lips || null;
+     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
++    LIPS = null;
+     if (o.wreath || o.diadem) { // laurel wreath / gold diadem around the hairline (Dec 23)
+         let x0 = 1e9, x1 = -1e9, y0 = 1e9; for (const [x, y] of hp) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); }
+         const rx = (x1 - x0) / 2 * 1.02, cxh = (x0 + x1) / 2, ry = (hc - y0) * 0.78, cy0 = hc - 2 * u;

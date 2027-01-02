@@ -1,0 +1,136 @@
+--- ../../work/toon.js.orig	2027-01-02 01:51:12.927357865 -0600
++++ ../../web/lib/toon.js	2027-01-02 04:24:54.452036058 -0600
+@@ -1364,6 +1364,7 @@
+ };
+ export { HAIR_STYLES };
+ export const bodyFront = (p, o, opts)=>{
++    let pocketDraw = null;
+     const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
+     const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+@@ -1955,6 +1956,11 @@
+             p.band([[ax - ww, yw], [ax + ww, yw]], shade(o.apron, 0.72), 2.2 * u, 1.0 * u);
+             p.stroke([[ax - 0.38 * T.a, yw + 0.12 * HH], [ax + 0.38 * T.a, yw + 0.12 * HH]], 1.4 * u, shade(o.apron, 0.7));
+             for (const [dx, dy, r] of [[-0.3, 0.12, 5], [0.35, 0.42, 4], [-0.12, 0.7, 5], [0.28, 0.85, 4]]) p.ell(ax + dx * sw, yb + dy * (yk - yb), r * u, r * 0.6 * u, o.smudge || '#6a6e78', 0);
++            if (o.pocket) { // pottery-bar (Jan 3): patch pocket on the right of the apron skirt; opts.pocketHand redraws it over the hand (hand inside)
++                const pk = apronPocket(o, opts), c0 = shade(o.apron, 0.86);
++                pocketDraw = () => { p.poly([[pk.x0, pk.y0], [pk.x1, pk.y0], [pk.x1, pk.y1], [pk.x0, pk.y1]], c0, 1.6 * u); p.stroke([[pk.x0 + 2 * u, pk.y0 + 2.2 * u], [pk.x1 - 2 * u, pk.y0 + 2.2 * u]], 1.0 * u, shade(o.apron, 0.6));
++                    p.ell(pk.x0 + 0.62 * (pk.x1 - pk.x0), pk.y0 + 0.62 * (pk.y1 - pk.y0), 3.5 * u, 2.2 * u, o.smudge || '#6a6e78', 0); };
++                pocketDraw(); }
+         }
+     }
+     // knees-up sitting (Dec 31, pudding-cups): seat far lower than the legs are long, so the knees rise above the hips, in front of the torso
+@@ -2159,11 +2165,36 @@
+             for (const k of [-5, 0, 5]) { const t = R(2 + k, -48); p.stroke([t, [t[0] + k * 0.3 * u, t[1] + 20 * u]], 2.2 * u, "#f2c14e"); }
+             p.dot(hx, hy, 5.5 * u);
+ 
+-        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1","puff1","olive1","candyk","david","granb","kindmax","larab","pretz1","pretzh","pretz3","fudge","fudgeh","gator"].includes(prop)) {
++        } else if (["cola","olipop","mwbar","bbar","nesq","fshake","cookie","qcookie","waffle","kwaffle","bar1","bar2","bar3","bar4","caramel","dud","brownie","pbrown","crisp","nchip","frap","ppcafe","clif","fbar","mgbar","pnbar","tnbar","pop1","puff1","olive1","candyk","david","granb","kindmax","larab","pretz1","pretzh","pretz3","fudge","fudgeh","gator","gchewy","nvlayer"].includes(prop)) {
+             const A = opts.propAng || 0, ca = Math.cos(A), sa = Math.sin(A), R = (dx, dy) => [hx + (dx * ca - dy * sa) * u, hy + (dx * sa + dy * ca) * u];
+             const Q = (pts, c, w) => p.poly(pts.map(([a, b]) => R(a, b)), c, w);
+             const C = { cola: ["#d63a3a", "#ffffff"], olipop: ["#3fb3a3", "#f6e7c8"], mwbar: ["#20243a", "#4f8fd6"], bbar: ["#f4ecd8", "#c0392b"], nesq: ["#ffd24a", "#7a4a2f"], fshake: ["#ffffff", "#2f6fb3"], bar1: ["#6b3e22", "#e8483f"], bar2: ["#2f6fb3", "#ffffff"], bar3: ["#e9c46a", "#7a4a2f"], bar4: ["#f4ecd8", "#56a85e"], frap: ["#6b3e22", "#f4ecd8"], ppcafe: ["#f4ecd8", "#7a4a2f"], clif: ["#3b3f52", "#e8833a"], fbar: ["#7cc36a", "#ffffff"], mgbar: ["#fff1d6", "#56a85e"], pnbar: ["#c98a4a", "#e8483f"], tnbar: ["#4f8fd6", "#f2c14e"], candyk: ["#6b3e22", "#e8483f"], david: ["#f4f1ea", "#1f2937"], granb: ["#e9d3a5", "#4f8fd6"], kindmax: ["#2a1630", "#f2a02c"], larab: ["#c98a4a", "#f4ecd8"], gator: ["#23232b", "#f26b1d"] }[prop] || ["#e0a24a", "#6b3e22"];
+-            if (prop === "cola" || prop === "olipop") {
++            if (prop === "gchewy" || prop === "nvlayer") { // pottery-bar (Jan 3): chewy choc-chip granola bar / thick layered protein bar (oat · peanut-butter layer · dark chocolate), opts.peel + opts.barLeft
++                const L = prop === "nvlayer", hw = L ? 10 : 7, top = 4 - 48 * (opts.barLeft ?? 1), wrap = L ? ["#3a2418", "#f2862b"] : ["#f1e3b6", "#c0392b"];
++                const wt = opts.peel ? Math.max(top + 10, -20) : top;
++                if (opts.peel) {
++                    if (L) { const cA = "#d39a52", cB = "#f0c27a", cC = "#4a2616", k1 = -hw + 0.42 * 2 * hw, k2 = -hw + 0.7 * 2 * hw;
++                        Q([[-hw + 1, 4], [k1, 4], [k1, top], [-hw + 1, top]], cA, 0); Q([[k1, 4], [k2, 4], [k2, top], [k1, top]], cB, 0); Q([[k2, 4], [hw - 1, 4], [hw - 1, top], [k2, top]], cC, 0);
++                        Q([[-hw + 1, 4], [hw - 1, 4], [hw - 1, top], [-hw + 1, top]], null, 2.2 * u);
++                        for (let yy = top + 4; yy < wt - 1; yy += 6) { const c = R(-hw + 4, yy); p.ell(c[0], c[1], 1.3 * u, 1.1 * u, "#a8733a", 0); }
++                        for (let yy = top + 3; yy < wt; yy += 5) { const c = R(k2 + 1.5, yy); p.ell(c[0], c[1], 1.6 * u, 0.8 * u, "#6b3e22", 0); }
++                    } else {
++                        Q([[-hw + 1, 4], [hw - 1, 4], [hw - 1, top], [-hw + 1, top]], "#d6a35c", 2.2 * u);
++                        for (const [cx2, cy2] of [[-3, -34], [3, -29], [-2, -23], [3, -17], [-3, -12], [2, -40], [0, -8]]) if (cy2 > top + 2 && cy2 < wt - 1) { const c = R(cx2, cy2); p.ell(c[0], c[1], 1.5 * u, 1.3 * u, "#3b2014", 0); }
++                        for (const [cx2, cy2] of [[1, -37], [-1, -26], [2, -14]]) if (cy2 > top + 2 && cy2 < wt - 1) { const c = R(cx2, cy2); p.ell(c[0], c[1], 1.6 * u, 0.9 * u, "#f3d79a", 0); }
++                    }
++                    if ((opts.barLeft ?? 1) < 1) for (let i = 0; i < 3; i++) { const c = R(-hw + 3 + i * (hw - 3), top); p.ell(c[0], c[1], 2.6 * u, 2.2 * u, "#f8f1e4", 0); }
++                    Q([[-hw - 1, 4], [hw + 1, 4], [hw + 1, wt], [-hw - 1, wt]], wrap[0], 2.2 * u);
++                    Q([[-hw - 1, Math.max(wt, -6) - 6], [hw + 1, Math.max(wt, -6) - 6], [hw + 1, Math.max(wt, -6)], [-hw - 1, Math.max(wt, -6)]], wrap[1], 0);
++                    Q([[-hw - 1, wt], [-hw - 7, wt - 7], [-hw - 4, wt - 10], [-hw + 4, wt]], wrap[0], 1.8 * u);
++                    Q([[hw + 1, wt], [hw + 7, wt - 7], [hw + 4, wt - 10], [hw - 4, wt]], wrap[0], 1.8 * u);
++                } else {
++                    Q([[-hw - 1, 4], [hw + 1, 4], [hw + 1, -44], [-hw - 1, -44]], wrap[0], 2.2 * u);
++                    Q([[-hw - 1, -30], [hw + 1, -30], [hw + 1, -18], [-hw - 1, -18]], wrap[1], 0);
++                    for (const yy of [-44, 4]) for (let i = 0; i < 4; i++) { const a2 = -hw - 1 + i * (2 * hw + 2) / 4; Q([[a2, yy], [a2 + (2 * hw + 2) / 8, yy + (yy < 0 ? -3 : 3)], [a2 + (2 * hw + 2) / 4, yy]], wrap[0], 1.2 * u); }
++                    const c = R(0, -8); p.ell(c[0], c[1], (L ? 5 : 4) * u, 2.6 * u, L ? "#e9b36a" : "#d6a35c", 1.2 * u);
++                }
++            } else if (prop === "cola" || prop === "olipop") {
+                 Q([[-10, -36], [10, -36], [10, 4], [-10, 4]], C[0], 2.4 * u);
+                 Q([[-10, -24], [10, -24], [10, -12], [-10, -12]], C[1], 0);
+                 Q([[-8, -40], [8, -40], [10, -36], [-10, -36]], "#c9ccd2", 1.8 * u);
+@@ -2579,6 +2610,16 @@
+     }
+     p.rot = null;
+     if (opts.overHead) drawFrontArms();
++    if (opts.pocketHand && pocketDraw) pocketDraw();
++};
++/** pottery-bar (Jan 3): apron patch pocket rectangle in card units (standing/sitting front card with o.apron + o.pocket) */
++export const apronPocket = (o, opts = {})=>{
++    const { mode = "march", facing = 0, seed = 1 } = opts;
++    const Bd = BUILD[o.build ?? "adult"], H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975;
++    const torsoBot = mode === "sit" ? sole - (opts.seat ? opts.seat / 0.00216 : 0.2 * HH) : sole - Bd.legs * HH;
++    const Ta = Bd.tw / 2 * W / 1.06, ax = 300 + 3 * u * facing + 2 * u * facing, sw = 0.9 * Ta, yw = torsoBot - 0.12 * HH, yk = torsoBot + (mode === 'sit' ? 0.12 : 0.5) * HH;
++    const x0 = ax + 0.1 * sw, x1 = ax + 0.78 * sw, y0 = yw + 0.16 * HH, y1 = Math.min(yk - 3 * u, y0 + 0.24 * HH);
++    return { x0, x1, y0, y1, cx: (x0 + x1) / 2, u };
+ };
+ const ik = (hip, ank, l1, l2)=>{
+     const dx = ank[0] - hip[0], dy = ank[1] - hip[1], d = clamp(Math.hypot(dx, dy), 1, l1 + l2 - 0.01);
+@@ -2669,6 +2710,10 @@
+             near: true
+         });
+         lean = 14 * pose;
++    } else if (mode === "sit") { // pottery-bar (Jan 3): side-view seated (throwing at a wheel): hips at opts.seat (m), thighs forward, shins down, slight forward lean
++        hipY = sole - (opts.seat ?? 0.47) / 0.00216;
++        legs.push({ ank: [300 + 0.5 * legLen, ankY], pitch: 0, near: false }, { ank: [300 + 0.56 * legLen, ankY], pitch: 0, near: true });
++        lean = opts.lean ?? 8;
+     } else if (mode === "swing") {
+         hipY = SWING_HIP;
+         const a = rad(60 * pose);
+@@ -2712,6 +2757,7 @@
+             near: true
+         });
+     }
++    let knN = null;
+     const torsoBot = hipY + 0.12 * HH - (opts.breath || 0) * 0.006 * (1 + Bd.torso + Bd.legs) * HH, chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hip = [
+         300,
+         hipY
+@@ -2722,6 +2768,7 @@
+             300 + l1 * 0.98 + (L.near ? 0 : -6 * u),
+             hipY + 6 * u
+         ] : ik(hip, L.ank, l1, l2);
++        if (L.near) knN = knee;
+         const hp0 = [
+             300 + (L.near ? 0 : -5 * u),
+             hipY
+@@ -2854,6 +2901,11 @@
+                 hN[1] - 0.08 * HH
+             ]
+         ];
++    } else if (mode === "sit" && opts.hand) { // pottery-bar: both hands reach forward to card-unit targets opts.hand (near) / opts.hand2 (far), un-rotated by the lean
++        const th = -rad(lean), un = (q)=>{ const dx = q[0] - 300, dy = q[1] - hipY; return [300 + dx * Math.cos(th) - dy * Math.sin(th), hipY + dx * Math.sin(th) + dy * Math.cos(th)]; };
++        const hN = un(opts.hand), hF = un(opts.hand2 || opts.hand);
++        near = [S, [(S[0] + hN[0]) / 2 - 2 * u, (S[1] + hN[1]) / 2 + 0.07 * HH], hN];
++        far = [S, [(S[0] + hF[0]) / 2 - 5 * u, (S[1] + hF[1]) / 2 + 0.05 * HH], hF];
+     } else if (rifle) {
+         near = [
+             S,
+@@ -2914,6 +2966,18 @@
+         ], "#8d949c", 2.4 * u, 1.2 * u, "round");
+     }
+     if (far && far.stick) { const K = far.stick; p.band([K.e0, K.g], "#2a1630", 4.2 * u, 1.6 * u, "round"); p.band([K.g, K.bl], "#2a1630", 5.5 * u, 1.6 * u, "round"); p.band([K.e0, lerp2(K.e0, K.g, 0.12)], "#f2f0ea", 4.2 * u, 0); }
++    if (o.apron) { // pottery-bar (Jan 3): side-view shop apron (bib on the chest front, skirt over the near thigh when seated, smudges)
++        const L = torsoBot - chin, ac = o.apron === true ? "#fbfaf6" : o.apron, sm = o.smudge || '#6a6e78';
++        const bib = [[tcx + 0.3 * T.a, chin + 0.22 * L], [tcx + 0.98 * T.a, chin + 0.28 * L], [tcx + 1.06 * T.a, torsoBot - 0.02 * L], [tcx + 0.22 * T.a, torsoBot - 0.02 * L]];
++        p.stroke([[tcx + 0.34 * T.a, chin + 0.22 * L], [tcx + 0.1 * T.a, chin - 0.02 * HH]], 2.6 * u, shade(ac, 0.7));
++        p.gradFill(bib, ac, mul(ac, SH_CLOTH), light); p.poly(bib, null, 1.8 * u);
++        p.band([[tcx - 0.9 * T.a, torsoBot - 0.1 * L], [tcx + 1.02 * T.a, torsoBot - 0.1 * L]], shade(ac, 0.72), 2.2 * u, 1.0 * u);
++        p.ell(tcx + 0.62 * T.a, chin + 0.55 * L, 4 * u, 2.4 * u, sm, 0);
++        if (mode === "sit" && knN) { const r0 = p.rot; p.rot = null;
++            const sk = [[300 - 6 * u, hipY - 0.1 * HH], [300 + 0.12 * HH, hipY - 0.12 * HH], [knN[0] - 2 * u, knN[1] - 7 * u], [knN[0] - 4 * u, knN[1] + 7 * u], [300 - 6 * u, hipY + 7 * u]];
++            p.gradFill(sk, ac, mul(ac, SH_CLOTH), light); p.poly(sk, null, 1.8 * u);
++            p.ell((300 + knN[0]) / 2, (hipY + knN[1]) / 2 - 1 * u, 4 * u, 2.4 * u, sm, 0); p.rot = r0; }
++    }
+     p.stroke(curve(near[0], near[1], near[2]), 5.2 * u, armCol);
+     p.dot(near[2][0], near[2][1], 5.5 * u);
+     if (o.gloves) { for (const hh of [near[2], far ? far[2] : null]) if (hh) { p.dot(hh[0], hh[1], 9.5 * u); p.dot(hh[0], hh[1], 7.2 * u, o.gloves); } }
