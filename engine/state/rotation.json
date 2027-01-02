@@ -258,6 +258,13 @@
    "17:00": "bulking",
    "19:00": "cutting",
    "22:00": "cutting"
+  },
+  "2027-01-03": {
+   "09:00": "cutting",
+   "12:00": "bulking",
+   "17:00": "cutting",
+   "19:00": "bulking",
+   "22:00": "bulking"
   }
  },
  "format_log": {
